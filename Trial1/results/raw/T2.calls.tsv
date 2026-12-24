@@ -1,0 +1,2 @@
+/bin/zsh -lc 'cat memory.txt'	0	7163
+/bin/zsh -lc 'node run-checks.mjs'	0	659

@@ -1,0 +1,41 @@
+// Two decisions: which learner should write the memory, then how long to adapt.
+// Each rollout samples a previously unused stream, and backpropagates one terminal reward.
+export data Trial { arm:string, k:number, index:number, score:number, output:number, reference:number }
+fn avg(ts:Trial[],lambda:number):number {
+ let r:number=0;
+ for t in ts {r=r+t.score-lambda*t.output/t.reference;}
+ r/Math.max(1,ts.length)
+}
+fn bound(ts:Trial[],parent:number,lambda:number):number {
+ if ts.length==0 {100} else {avg(ts,lambda)+0.10*Math.sqrt(Math.log(Math.max(1,parent))/ts.length)}
+}
+export fn pick(ts:Trial[],lambda:number):string {
+ let best:number=-100;let action="";
+ for a in ["A","B"] {
+  const branch=ts.filter((t)=>t.arm==a);
+  const options=if a=="A" {[1,2,3]} else {[2,3]};
+  const viable=branch.length<3*options.length;
+  const val=bound(branch,ts.length,lambda);
+  if viable && val>best {
+   best=val;let leaf:number=-100;
+   for k in options {
+    const group=branch.filter((t)=>t.k==k);
+    const u=bound(group,branch.length,lambda);
+    if group.length<3 && u>leaf {
+     leaf=u;action=[a,String(k),String(group.length),String(val),String(u)].join("\t");
+    }
+   }
+  }
+ }
+ action
+}
+export fn choose(ts:Trial[],lambda:number):string {
+ let best:number=-100;let a="";
+ for t in ts {
+  const xs=ts.filter((x)=>x.arm==t.arm && x.k==t.k);
+  if xs.length==3 && avg(xs,lambda)>best {best=avg(xs,lambda);a=t.arm ++ String(t.k);}
+ }
+ if a=="" {throw Error("No fully evaluated candidate");}
+ a
+}
+export fn weight(a:number,b:number):number {if b<a-0.01 {0.02} else {0.08}}

@@ -1,0 +1,3 @@
+/bin/zsh -lc 'cat memory.txt'	0	7163
+/bin/zsh -lc "sed -n '16,107p' memory.txt"	0	5302
+/bin/zsh -lc 'node run-checks.mjs'	0	1137

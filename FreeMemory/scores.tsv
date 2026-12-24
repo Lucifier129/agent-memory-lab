@@ -1,0 +1,9 @@
+source	sub	exact	stale	novel	novelRight	abstain
+factconsolidation_mh_6k	91	91	0	0	0	1
+factconsolidation_sh_6k	100	100	26	0	0	0
+factconsolidation_mh_32k	78	78	0	38	31	4
+factconsolidation_sh_32k	96	96	37	5	5	1
+factconsolidation_mh_64k	83	83	0	41	33	3
+factconsolidation_sh_64k	96	96	36	8	7	1
+factconsolidation_mh_262k	58	58	1	50	27	4
+factconsolidation_sh_262k	94	94	26	6	5	1

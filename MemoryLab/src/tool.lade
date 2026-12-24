@@ -1,0 +1,33 @@
+import {Kernel,empty,indexGraph,validate,apply,build,rebuild,probes,Cache} from "./model";
+import {edit,choose} from "./policy";
+import {audit} from "./audit";
+import {facts,at} from "./roles";
+export fn demonstrate(k:Kernel,pos:string,gap:number,cost:number,h:number,lock:(c:Cache)=>void):string {
+  if !["root","shared","middle","tail","near","multi"].includes(pos) || ![16,64,256].includes(gap) || ![1,64].includes(h) || cost<0 || cost>48 || cost%1!=0 {throw Error("use root/shared/middle/near/tail/multi, 16/64/256, 0..48, 1/64");}
+  const n=16384;
+  const mode=choose(n,gap,cost,pos,h);
+  const g=build(k,n,41789);
+  const c=empty(k,g);
+  c.gap=gap;
+  c.probes=probes(k,cost);
+  if mode=="D" {indexGraph(g,c);validate(g,c);lock(c);}
+  rebuild(k,g,c);
+  const change=edit(g,pos,41789);
+  const old=c.cells.slice(0);
+  const t=apply(k,g,c,mode,change,false);
+  const a=audit(k,g,c,change,old);
+  if a.wrong!=0 || a.missed!=0 {throw Error("bad update");}
+  return ["mode=" ++ mode,"checked=" ++ String(t.checked),"reused=" ++ String(a.reused),"mismatches=" ++ String(a.wrong),"before=" ++ k.text(old[n-1]),"after=" ++ k.text(c.cells[n-1])].join(" ");
+}
+export fn query(lines:string[],id:string,v:number):string {
+  if v<0 || v%1!=0 || !facts().some((f)=>f.id==id) {throw Error("invalid version or id");}
+  let last:number=0;
+  for item in lines {
+    const row=item.split(" ");
+    const q=Number(row[0].slice(1));
+    if row.length!=3 || row[0].charAt(0)!="V" || row[0].length!=4 || q<=last || q>999 || q%1!=0 || !facts().some((f)=>f.id==row[1]) {throw Error("invalid amendment");}
+    last=q;
+  }
+  const f=at(id,v,lines);
+  return [f.id,f.action,f.actor,f.ref].join(" ");
+}

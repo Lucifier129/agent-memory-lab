@@ -1,0 +1,5 @@
+{
+ "motivation":"Training step 5: C reused sameBlock but spent 647 output tokens vs 434 text, both exact. Step 6 reused historical functions but still wrote a temporary caller in both P books. Question: does packaging the API to remove caller boilerplate change marginal cost?",
+ "scope":"One separate matched engineering ablation, known task family from step 6, no future task passed to builders. Both groups get a dedicated consolidation turn on their own step-6 snapshot. P gains an optional directly callable CLI around its own functions. T improves plain-text instructions. Neither changes original trajectories. Any documentation improvements are part of the treatment bundle.",
+ "probes":"Exactly the four 9/10 checkpoint questions, two per book, no feedback. Compare P6+ and T6+ to P6 and T6 and each other, charge preparation separately. Count actual calls. No change to predeclared promotion rule. No more branches after this diagnostic."
+}

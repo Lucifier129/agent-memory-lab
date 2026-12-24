@@ -1,0 +1,34 @@
+import {Task,bit,keep,enumerate} from "./index";
+fn reduce(t:Task,known:string[],omit:string):string[] {
+ let v=enumerate(t.card);let j=0;
+ for id in t.card.ids {
+  if id!=omit && known[j]!="?" {v=keep(v,j,known[j]);}
+  j=j+1;
+ }
+ v
+}
+fn agree(xs:string[],j:number):string {
+ const b=bit(xs[0],j);
+ if xs.filter((x)=>bit(x,j)!=b).length==0 {b} else {"?"}
+}
+export fn consequences(t:Task,worlds:string[],name:string):string {
+ if worlds.length==0 || !worlds.includes(t.truth) {throw Error("unsound");}
+ let j=0;const unknown:string[]=[];
+ for id in t.card.ids {
+  if agree(worlds,j)=="?" {unknown.push(id);}
+  j=j+1;
+ }
+ [name,String(t.id),String(worlds.length),unknown.join(","),worlds.slice(0,3).join(" ")].join("\t")
+}
+export fn chain(a:Task,b:Task,x:string[],y:string[]):string[] {
+ const p=reduce(a,x,"");
+ const missing=reduce(a,x,"B024");
+ const q=reduce(b,y,"");
+ const removed=reduce(b,y,"B030");
+ const forward:string[]=[];
+ for id in b.card.ids {
+  const j=a.card.ids.indexOf(id);
+  forward.push(if j<0 {"?"} else {agree(missing,j)});
+ }
+ return ["case\ttask\tremaining\tundecided\tcompatibleExamples",consequences(a,p,"all + current probe"),consequences(a,missing,"remove B024"),consequences(b,q,"all"),consequences(b,removed,"remove B030"),consequences(b,reduce(b,forward,""),"invalidate from B024")];
+}

@@ -1,0 +1,10 @@
+当前目录是隔离的《西游记》研究环境。唯一原文 source.txt，每行 "B001 原文"，同一行算一块，编号连续。mem/index.md 是此前研究者编的入口，可能有误。按需自由选择检索、组合查询、算法和复核方式，工具调用次数不限。可用 rg/grep/sed/cat/cut/head/tail/wc/sort/uniq 等常规检索、筛选、统计，可写临时查询。需要写程序就用 Lade。只用当前目录，不联网，不读目录外文件，不委派，不询问用户。不要修改原文和工具。
+如需编程，在当前目录写 q.lade，执行 ./run 参数...，自动编译运行。示例
+export fn main(raw:string,args:string[]):string {
+  const ids:string[]=[];
+  for row in raw.trim().split("\n") {
+    if row.includes(args[0]) {ids.push(row.slice(0,4));}
+  }
+  ids.join(" ")
+}
+支持 const、let、while、for x in xs、if、else、return、Number(s)、String(i)、s.slice(0,4)、s.includes(t)、xs.length、xs.push(x)、xs.filter((x)=>x!="")、xs.join(",")。拼接字符串用 ++，无正则、对象字典或传统 for。可在 mem/lib.lade 写 export fn 后在 q.lade 用 import {函数名} from "./mem/lib"; 组合，所有 mem/*.lade 都会编译。临时文件不会传给下次。

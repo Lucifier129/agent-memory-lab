@@ -1,0 +1,90 @@
+import {solve as one} from "./p1";
+import {solve as two} from "./p2";
+import {solve as three} from "./p3";
+import {turns,tag} from "./text";
+import {Evidence,justify} from "./receipt";
+export fn actors():string[] {["悟空","师父","八戒","沙僧","师徒","外客"]}
+export fn prepare(raw:string):string[] {
+ const ids:string[]=[];
+ for r in raw.split("\n") {
+  if r=="" {continue;}
+  const id=r.slice(0,4);
+  if id!="B" ++ tag(ids.length+1).slice(1) {throw Error("Expected consecutive B001 ... B999 lines");}
+  ids.push(id);
+ }
+ if ids.length==0 || ids.length>999 {throw Error("Expected 1..999 source blocks");}
+ const index=turns(raw);
+ if index.length>999 {throw Error("Split corpus at 999 indexed utterances");}
+ index
+}
+export fn validate(tasks:string[],count:number):void {
+ if tasks.length==0 {throw Error("Missing request");}
+ for job in tasks {
+  const t=job.split("\t");
+  if t.length!=5 || !actors().includes(t[2]) || !actors().includes(t[3]) {throw Error("Expected lo hi starter responder gap");}
+  const a=Number(t[0]);const b=Number(t[1]);const k=Number(t[4]);
+  if !(a>=1 && a<=b && b<=count && k>=1 && k<=999 && a%1==0 && b%1==0 && k%1==0) {throw Error("Bad inclusive interval or gap");}
+ }
+}
+export fn calculate(index:string[],v:number,tasks:string[]):Evidence[] {
+ if v!=1 && v!=2 && v!=3 {throw Error("Unknown edition");}
+ validate(tasks,index.length);
+ const answers=if v==1 {one(index,tasks)} else if v==2 {two(index,tasks)} else {three(index,tasks)};
+ justify(index,tasks,answers)
+}
+export fn pairs(e:Evidence):string[] {
+ const empty:string[]=[];
+ if e.pairs=="-" {empty} else {e.pairs.split(",")}
+}
+export data Delta {removed:string[],added:string[],unchanged:string[]}
+export fn delta(before:Evidence,after:Evidence):Delta {
+ const a=pairs(before);const b=pairs(after);
+ Delta{removed:a.filter((x)=>!b.includes(x)),added:b.filter((x)=>!a.includes(x)),unchanged:b.filter((x)=>a.includes(x))}
+}
+export fn at(source:string,row:string):string {
+ const p=row.split("\t");const start=Number(p[1].slice(1));const end=Number(p[2].slice(1));
+ const passage=source.split("\n").filter((x)=>x!="").slice(start-1,end).map((x)=>x.slice(5)).join("");
+ const focus=p[3] ++ p[4] ++ "：「" ++ p[5] ++ "」";
+ if !passage.includes(focus) {throw Error("Stale citation " ++ p[0]);}
+ passage
+}
+export fn quotes(raw:string,rows:Evidence[]):string[] {
+ const refs:string[]=[];
+ for e in rows {
+  for ref in e.refs {
+   if !refs.includes(ref) {
+     const s=at(raw,ref);
+     refs.push(ref);
+   }
+  }
+ }
+ refs
+}
+// Search local intervals by width. Maximal separation of the three historical interpretations,
+// with an extra requirement that merely counting pairs would miss the change from 2 to 3.
+export fn probe(index:string[]):string[] {
+ let width=3;
+ while width<=Math.min(index.length,8) {
+  let lo=1;
+  while lo+width-1<=index.length {
+   const jobs:string[]=[];
+   for x in actors() {
+    for y in actors() {
+     jobs.push([String(lo),String(lo+width-1),x,y,String(width-1)].join("\t"));
+    }
+   }
+   const a=calculate(index,1,jobs);const b=calculate(index,2,jobs);const c=calculate(index,3,jobs);
+   let j=0;
+   while j<jobs.length {
+    if b[j].refs.length==c[j].refs.length && b[j].pairs!=c[j].pairs && a[j].pairs!=b[j].pairs && a[j].pairs!=c[j].pairs {
+     return [jobs[j]];
+    }
+    j=j+1;
+   }
+   lo=lo+1;
+  }
+  width=width+1;
+ }
+ const empty:string[]=[];
+ empty
+}

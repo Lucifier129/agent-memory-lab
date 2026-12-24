@@ -1,0 +1,81 @@
+import {facts,at,Fact} from "./roles";
+export data Request { name:string, id:string, atV:number }
+export data SetOfQuestions { history:string[], tasks:Request[] }
+data Seed {mut x:number}
+fn pad(x:number):string {if x<10 {return "00" ++ String(x);} if x<100 {return "0" ++ String(x);} String(x)}
+export fn batch(seed:number):SetOfQuestions {
+  const s=Seed{x:seed*7919+3571};
+  const rand=(n:number):number=>{
+    s.x=(s.x*48271)%2147483647;
+    Math.floor(n*s.x/2147483647)
+  };
+  const names=["孙悟空","沙僧","猪八戒","唐僧","清风","明月","镇元子","寿星","福星","禄星","东方朔","观音菩萨"];
+  const orig=facts();
+  const history:string[]=[];
+  for day in [1,2,3,4,5,6,7,8] {
+    const shuffled=orig.map((f)=>f.id);
+    while shuffled.length>0 {
+      const i=rand(shuffled.length);
+      const slot=shuffled[i];
+      shuffled[i]=shuffled[shuffled.length-1];
+      shuffled.pop();
+      const who=if rand(5)==0 {"RESET"} else {names[rand(names.length)]};
+      history.push(["V" ++ pad(history.length+1),slot,who].join(" "));
+    }
+  }
+  const tasks:Request[]=[];
+  let t=0;
+  while t<12 {
+    const id=orig[(t*7+seed)%15].id;
+    const atV=if t==0 {rand(10)} else {if t==1 {120} else {12+rand(109)}};
+    tasks.push(Request{name:"Q" ++ pad(t+1),id,atV});
+    t=t+1;
+  }
+  SetOfQuestions {history,tasks}
+}
+// Final changes per key up to the last completed 16-event checkpoint,
+// followed by the original uncollapsed tail. RESET is itself a cited event.
+fn snapshot(history:string[],limit:number):string[] {
+  const last:string[]=[];
+  for item in history {
+    const f=item.split(" ");
+    if Number(f[0].slice(1))<=limit {
+      const i=Number(f[1].slice(1))-1;
+      while last.length<=i {last.push("");}
+      last[i]=item;
+    }
+  }
+  const survivors=last.filter((x)=>x!="");
+  survivors.sort((a,b)=>Number(a.slice(1,4))-Number(b.slice(1,4)));
+  survivors
+}
+export fn rendered(arm:string,changes:string[],queries:Request[],wiki:string):string {
+  const result=[wiki,"以下为此改编本的变更。RESET 表示恢复原书人物，证据仍是该次 V 编号。"];
+  const checkpoint:string[][]=[];
+  if arm=="C" {
+    let t=0;
+    while t<=changes.length {checkpoint.push(snapshot(changes,t));t=t+16;}
+  }
+  for f in facts() {
+    const q=queries.filter((r)=>r.id==f.id);
+    if q.length>0 {
+      const r=q[0];
+      if arm=="W" {
+        const seq=changes.filter((a)=>a.split(" ")[1]==f.id);
+        result.push(f.id ++ " " ++ seq.map((a)=>a.slice(0,4) ++ "=" ++ a.split(" ")[2]).join(" "));
+      } else if arm=="C" || arm=="R" {
+        const cp=Math.floor(r.atV/16);
+        const seq=if arm=="C" {checkpoint[cp].concat(changes.slice(cp*16,r.atV))} else {changes};
+        const current=at(f.id,r.atV,seq);
+        result.push([f.id,"截至V" ++ pad(r.atV),current.actor,current.ref].join(" "));
+      } else if arm=="T" {
+        const seq=changes.filter((a)=>a.split(" ")[1]==f.id && Number(a.slice(1,4))<=r.atV);
+        result.push(f.id ++ " 截至V" ++ pad(r.atV) ++ " " ++ seq.map((a)=>a.slice(0,4) ++ "=" ++ a.split(" ")[2]).join(" "));
+      } else {throw Error(arm);}
+    }
+  }
+  result.join("\n")
+}
+export fn prompts(tasks:Request[]):string {
+  return tasks.map((r)=>[r.name,"V" ++ pad(r.atV),facts().filter((f)=>f.id==r.id)[0].action].join(" ")).join("\n");
+}

@@ -1,0 +1,186 @@
+export codata Kernel {
+  base: unknown,
+  action: (label:string) => unknown,
+  step: (x:unknown, op:unknown) => unknown,
+  join: (x:unknown, y:unknown) => unknown,
+  text: (x:unknown) => string,
+  now: () => number
+}
+export data Vertex { left:number, right:number, mut label:string, mut op:unknown }
+export data Dag { width:number, fork:number, firstJoin:number, vertices:Vertex[] }
+export data Change { ids:number[], labels:string[], before:string[], name:string }
+export data Cache { cells:unknown[], checked:number[], seen:number[], children:number[][], mut epoch:number }
+export data Stats { checked:number, visitedEdges:number, elapsed:number }
+export fn sizes(): number[] { [1024,8192,65536] }
+export fn seeds(): number[] { [107,859,2027] }
+export fn build(k:Kernel, n:number, seed:number): Dag {
+  const width = n/64 - 1;
+  const fork = (width + 1)/2;
+  const vertices: Vertex[] = [];
+  vertices.push(Vertex {left:-1,right:-1,label:"落BE1",op:k.action("落BE1")});
+  const ends:number[] = [];
+  let lane = 0;
+  let random: number = seed;
+  while lane < 64 {
+    const hub = lane - (lane % 8);
+    let parent: number = if lane == hub {0} else {hub*width + fork};
+    let i = 0;
+    let qty: number = 0;
+    while i < width {
+      if i % 2 == 0 {
+        random = (random * 48271) % 2147483647;
+        qty = 1 + random % 9;
+      }
+      const label = if i == width-1 { "摘BS" ++ String(1+lane%5) } else { (if i%2 == 0 {"落BE"} else {"復EB"}) ++ String(qty) };
+      vertices.push(Vertex {left:parent,right:-1,label,op:k.action(label)});
+      parent = vertices.length-1;
+      i = i+1;
+    }
+    ends.push(parent);
+    lane = lane + 1;
+  }
+  const firstJoin = vertices.length;
+  let j = 0;
+  while j < ends.length-1 {
+    vertices.push(Vertex {left:ends[j],right:ends[j+1],label:"both",op:k.base});
+    ends.push(vertices.length-1);
+    j = j+2;
+  }
+  if vertices.length != n {throw Error("size");}
+  Dag {width,fork,firstJoin,vertices}
+}
+fn patch(g:Dag, name:string, ids:number[], labels:string[]): Change {
+  const before:string[] = [];
+  let j = 0;
+  for id in ids {
+    const old = g.vertices[id].label;
+    if old == labels[j] || id >= g.firstJoin {throw Error("bad edit");}
+    before.push(old);
+    j = j+1;
+  }
+  Change {ids,labels,before,name}
+}
+export fn scenarios(g:Dag): Change[] {
+  const w = g.width;
+  const a = 13*w+1;
+  const hub = 8*w+1;
+  const mid = a + g.fork;
+  const many:number[] = [];
+  const edits:string[] = [];
+  let j = 1;
+  while j < 64 {
+    many.push(j*w + g.fork + 1);
+    edits.push("落BE10");
+    j = j + 8;
+  }
+  return [
+    patch(g,"root",[0],["落BE2"]),
+    patch(g,"hub-before",[hub+g.fork-2],["落BE10"]),
+    patch(g,"hub-after",[hub+g.fork],["落BE10"]),
+    patch(g,"early",[a],["落BE10"]),
+    patch(g,"mid",[mid],["落BE10"]),
+    patch(g,"late",[a+w-1],["摘BS6"]),
+    patch(g,"same-balance",[a,a+1],["落BE10","復EB10"]),
+    patch(g,"overdraft",[a,a+1],["復EB3","落BE3"]),
+    patch(g,"eight",many,edits)
+  ];
+}
+export fn empty(k:Kernel,g:Dag): Cache {
+  const cells:unknown[] = [];
+  const checked:number[] = [];
+  for v in g.vertices {cells.push(k.base);checked.push(0);}
+  Cache {cells,checked,seen:[],children:[],epoch:0}
+}
+export fn indexGraph(g:Dag,c:Cache): void {
+  for v in g.vertices {c.children.push([]);c.seen.push(0);}
+  let id = 0;
+  for v in g.vertices {
+    if v.left>=0 {c.children[v.left].push(id);}
+    if v.right>=0 {c.children[v.right].push(id);}
+    id = id+1;
+  }
+}
+fn compute(k:Kernel,g:Dag,c:Cache,id:number): void {
+  const v = g.vertices[id];
+  const x = if v.left < 0 {k.base} else {c.cells[v.left]};
+  c.cells[id] = if v.right < 0 {k.step(x,v.op)} else {k.join(x,c.cells[v.right])};
+  c.checked[id] = c.epoch;
+}
+export fn rebuild(k:Kernel,g:Dag,c:Cache): void {
+  let id = 0;
+  while id < g.vertices.length {
+    compute(k,g,c,id);
+    id = id+1;
+  }
+}
+fn checkpoints(k:Kernel,g:Dag,c:Cache,ids:number[]): number {
+  const begin:number[] = [];
+  let lane = 0;
+  while lane < 64 {begin.push(g.width); lane = lane+1;}
+  for id in ids {
+    if id == 0 {rebuild(k,g,c); return g.vertices.length;}
+    const b = Math.floor((id-1)/g.width);
+    const offset = (id-1)%g.width;
+    begin[b] = Math.min(begin[b],128 * Math.floor(offset/128));
+    if b%8 == 0 && offset < g.fork {
+      let child = b+1;
+      while child < b+8 {begin[child] = 0;child=child+1;}
+    }
+  }
+  let total:number = 0;
+  lane=0;
+  for pos in begin {
+    let id = lane*g.width + 1 + pos;
+    const limit = (lane+1)*g.width + 1;
+    while id < limit {
+      compute(k,g,c,id);
+      total = total+1;
+      id = id+1;
+    }
+    lane = lane+1;
+  }
+  let id = g.firstJoin;
+  while id < g.vertices.length {compute(k,g,c,id); id=id+1;}
+  total + g.vertices.length - g.firstJoin
+}
+export fn modify(k:Kernel,g:Dag,change:Change,undo:boolean): void {
+  const labels = if undo {change.before} else {change.labels};
+  let ix = 0;
+  for id in change.ids {
+    const v = g.vertices[id];
+    v.label = labels[ix];
+    v.op = k.action(v.label);
+    ix = ix+1;
+  }
+}
+export fn apply(k:Kernel,g:Dag,c:Cache,mode:string,change:Change,undo:boolean): Stats {
+  const start = k.now();
+  c.epoch = c.epoch+1;
+  modify(k,g,change,undo);
+  let checked:number = 0;
+  let visitedEdges:number = 0;
+  if mode == "F" {
+    rebuild(k,g,c);
+    checked = g.vertices.length;
+  } else if mode == "K" {
+    checked = checkpoints(k,g,c,change.ids);
+  } else if mode == "D" {
+    const queue:number[] = [];
+    for id in change.ids {
+      if c.seen[id] != c.epoch {c.seen[id]=c.epoch;queue.push(id);}
+    }
+    let i = 0;
+    while i < queue.length {
+      const id = queue[i];
+      for child in c.children[id] {
+        visitedEdges = visitedEdges+1;
+        if c.seen[child] != c.epoch {c.seen[child] = c.epoch;queue.push(child);}
+      }
+      i = i+1;
+    }
+    queue.sort((a,b) => a-b);
+    for id in queue {compute(k,g,c,id);}
+    checked = queue.length;
+  } else {throw Error(mode);}
+  Stats {checked,visitedEdges,elapsed:k.now()-start}
+}

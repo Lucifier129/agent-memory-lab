@@ -1,0 +1,19 @@
+import {batch,Request,SetOfQuestions} from "./reader";
+// Held-out stress test. Three full blocks of the identical generator,
+// new seeds, same number of questions, new cutoffs on the longer history.
+export fn longer(seed:number):SetOfQuestions {
+  const a=batch(seed);
+  const b=batch(seed+200);
+  const c=batch(seed+400);
+  const history:string[]=[];
+  for item in a.history.concat(b.history).concat(c.history) {
+    if history.length<120 {history.push(item);}
+    else {history.push("V" ++ String(history.length+1) ++ item.slice(4));}
+  }
+  const tasks:Request[]=[];
+  for t in a.tasks {
+    const atV=if t.name=="Q001" {t.atV} else {if t.name=="Q002" {360} else {t.atV*3}};
+    tasks.push(Request{name:t.name,id:t.id,atV});
+  }
+  SetOfQuestions {history,tasks}
+}

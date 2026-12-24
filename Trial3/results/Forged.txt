@@ -1,0 +1,9 @@
+Checking Forged (negative/Forged.agda).
+negative/Forged.agda:7.29-33: error: [UnequalTerms]
+The terms
+  22
+and
+  21
+are not equal at type Agda.Builtin.Nat.Nat
+when checking that the expression refl has type
+replay [] ≡ Agda.Builtin.Maybe.Maybe.just (stock 21 2 7)

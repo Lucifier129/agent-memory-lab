@@ -1,0 +1,15 @@
+stage	metric	other	C	C_percent_change
+1	input	285840	291521	2
+1	cached	180285	154931	-14.1
+1	noncached	105555	136590	29.4
+1	output	5086	1229	-75.8
+1	reasoning	4216	348	-91.7
+1	elapsed_ms	232747	161836	-30.5
+1	input_plus_output	290926	292750	0.6
+2	input	284119	288190	1.4
+2	cached	171199	173877	1.6
+2	noncached	112920	114313	1.2
+2	output	4687	1220	-74
+2	reasoning	3806	348	-90.9
+2	elapsed_ms	238451	165211	-30.7
+2	input_plus_output	288806	289410	0.2

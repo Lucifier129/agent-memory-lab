@@ -1,0 +1,13 @@
+import { top } from "./rank";
+export fn bundle(lines: string[], query: string[], audit: string[], k: number): string[] {
+  const keys: string[] = [];
+  for q in query { keys.push(q.split("\t")[1]); }
+  for a in audit { keys.push(a.split("\t")[3]); }
+  const selected: string[] = [];
+  for t in keys {
+    for row in top(lines,t,k) {
+      if !selected.includes(row) { selected.push(row); }
+    }
+  }
+  lines.filter((x) => selected.includes(x))
+}

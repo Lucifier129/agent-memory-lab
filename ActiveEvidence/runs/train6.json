@@ -1,0 +1,65 @@
+{
+  "id": "train6",
+  "i": 6,
+  "arm": "train",
+  "leaf": "large dense",
+  "prompt": "你是《西游记》原文校勘 Agent。修复残缺的引语出处索引。card.json 依原文顺序列出一组提到同一称谓的块，判断每块是否有目标字串“称谓道：「”（精确字面，笑道不计，限单块）。已有 counts 是这张表零基区间 [lo,hi) 里真值为 1 的块数。兼容的整张索引叫 worlds，字符串的各位对应 ids。要求用尽量少的原文块排除所有错误索引，正确优先。可以自由设计区分问题，选查哪一块；读完一块返回真值、排除情况和原文节选，完整块在 evidence.jsonl。由原文决定真值。不要猜测。遇到已确定的块不需再问。\n./lab state 列现有歧义和每块为真的候选数；./lab ask B012 B034 ... 按你给的顺序查证若干块，跳过确定项，随时根据剩余歧义再问；./lab auto 用当前 policy.lade 的 choose 自动逐次决定问哪个块，直至只剩一项。可以混用，证据累计。最终只提交工具显示的 answer 后的 01 串。不要附加说明。只能通过 ./lab 访问原文，不得越出目录、直接读底本、篡改证据、改工具、联网、委派或询问用户。编程只能用 Lade。\n\n你负责在实际处理本题时沉淀一个可迁移的提问程序。先看已有歧义、policy.lade 和已有经验 method.txt。你可以自主创建、改进或沿用程序，避免固定题号或答案。export fn choose(ids:string[],worlds:string[]):number 只返回下一次要核查的有争议列的零基下标，工具据原文自动更新 worlds 再调用。仔细思考什么问题最能排除候选。至少一次使用 ./lab auto 取得新证据，确保程序可用。将可复用的取证经验写入 method.txt，供未来仅有文字的研究者使用，最多 250 个汉字。不写本次答案，不写报告。没有其他需要修改的文件。Lade 支持 fn、let、const、while、for x in xs、if、else、return、Math.abs、Math.max、s.slice(i,i+1)、xs.length、xs.filter((s)=>条件)、xs.push(x)，字符串拼接用 ++，小数用 let v:number=0，不能使用传统 for。需要时可 ./ladec policy.lade --check 。\n",
+  "initial": {
+    "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+    "method": "每行是一张候选索引。余N行时，逐列数命中行数k，跳过k为0或N的列。选使|N−2k|最小的列，使本轮最坏情况下排除的行数最多。逐行相同或互补的列只查一列。若并列，可分别模拟两种回答，再看各分支下一问能怎样划分，优先选两问后最大剩余行数最小者。只在单块内逐字匹配称谓紧接“道：「”，笑道、叫道不计，多次命中仍记一。节选未见不能断定全块没有。按整块真值筛行，每问后重算，余一行即停。\n"
+  },
+  "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+  "method": "把候选索引逐行排齐。剩N行时，逐列数为1的行数k，跳过k为0或N的列。选|N−2k|最小者，保证本轮至少排除min(k,N−k)行。若各组都仅有一处异值，且各组异值位置的所有组合都出现，则各组可独立查。组内各位置等价，查到异值或只剩一个位置即停止查该组。一般情形并列时可模拟两种回答，优先选下一问后最坏剩余行数较少者。只认单块内称谓紧接“道：「”的完整字串，笑道不计，多次算一。节选未见不能判无。按整块真值筛行后重算，余一行即停。\n",
+  "answer": "1011111000001110",
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'cat policy.lade method.txt; ./lab state'",
+      "aggregated_output": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n每行是一张候选索引。余N行时，逐列数命中行数k，跳过k为0或N的列。选使|N−2k|最小的列，使本轮最坏情况下排除的行数最多。逐行相同或互补的列只查一列。若并列，可分别模拟两种回答，再看各分支下一问能怎样划分，优先选两问后最大剩余行数最小者。只在单块内逐字匹配称谓紧接“道：「”，笑道、叫道不计，多次命中仍记一。节选未见不能断定全块没有。按整块真值筛行，每问后重算，余一行即停。\ntarget 行者道：「   alternatives 12\nB113..B143=9\nB132..B140=3\nB115..B117=2\nB122..B143=5\nB122..B123=2\nB137..B143=3\npositive counts B113:12 B115:8 B116:8 B117:8 B118:12 B122:12 B123:12 B128:0 B131:0 B132:0 B135:0 B137:9 B138:9 B139:9 B140:9 B143:0\n1011111000001110 1011111000010110 1011111000011010 1011111000011100 1101111000001110 1101111000010110 1101111000011010 1101111000011100 1110111000001110 1110111000010110 1110111000011010 1110111000011100\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc \"cat > method.txt <<'EOF'\n把候选索引逐行排齐。剩N行时，逐列数为1的行数k，跳过k为0或N的列。选|N−2k|最小者，保证本轮至少排除min(k,N−k)行。若各组都仅有一处异值，且各组异值位置的所有组合都出现，则各组可独立查。组内各位置等价，查到异值或只剩一个位置即停止查该组。一般情形并列时可模拟两种回答，优先选下一问后最坏剩余行数较少者。只认单块内称谓紧接“道：「”的完整字串，笑道不计，多次算一。节选未见不能判无。按整块真值筛行后重算，余一行即停。\nEOF\n./lab auto\"",
+      "aggregated_output": "B115 0 12>4 幾次桃。那行者看不盡仙景，徑入蓬萊。正然\nB137 0 4>1 行者見了，笑道：「這個小賊在這\ntarget 行者道：「   alternatives 1\nanswer 1011111000001110\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "usage": {
+    "input_tokens": 53266,
+    "cached_input_tokens": 35080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 331,
+    "reasoning_output_tokens": 12
+  },
+  "start": 1798036184360,
+  "end": 1798036209768,
+  "evidence": [
+    {
+      "__typename": "Step",
+      "j": 1,
+      "id": "B115",
+      "pre": 12,
+      "yes": 8,
+      "post": 4,
+      "b": "0",
+      "quote": "B115 瑤臺影蘸天心冷，巨闕光浮海面高。五色煙霞含玉籟，九霄星月射金鰲。西池王母常來此，奉祝三仙幾次桃。那行者看不盡仙景，徑入蓬萊。正然走處，見白雲洞外，松陰之下，有三個老兒",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 11,
+      "id": "B137",
+      "pre": 4,
+      "yes": 3,
+      "post": 1,
+      "b": "0",
+      "quote": "B137 行者見了，笑道：「這個小賊在這裏哩。帝君處沒有桃子你偷吃！」東方朔朝上進禮，答道：「老賊，你來這裏怎的？我師父沒有仙丹你偷吃。」帝君叫道：「曼倩休亂言，看茶來也。」曼倩原是東方朔的道名，他急入裏取茶",
+      "how": "auto"
+    }
+  ]
+}

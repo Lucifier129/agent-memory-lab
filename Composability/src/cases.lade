@@ -1,0 +1,88 @@
+export data Test {book:string,shape:number,lo:number,hi:number,leaf:string,rule:string,rows:string[],body:string,key:string[],witnesses:string[]}
+fn block(n:number):string {"B" ++ (if n<10 {"00"} else if n<100 {"0"} else {""}) ++ String(n)}
+fn hit(s:string,t:string):boolean {
+ for x in t.split("|") {if s.includes(x) {return true;}}
+ false
+}
+fn description(g:number,fork:boolean,negative:boolean):string {
+ if g==7 {return "统计起点，要求后3块中至少有两个不同的块命中 A。不要求起点本身出现任何词。";}
+ if g==8 {return "统计命中 A 的起点，要求后3块中至少有两个不同的块各自同时命中 B 与 C。";}
+ if g==9 {return "统计命中 A 的起点，要求其后2块中存在一个命中 B 的中间块，从该中间块算起的后3块中至少有两个不同的块命中 C。";}
+ if g==10 {return "统计命中 A 且不含 D 的起点，要求其后3块中至少有两个不同的块满足下述条件：本块命中 B，且它后2块中存在一块命中 C。";}
+ const rel=if fork {"从起点算的后2块中须有一块 j 命中 B，另从起点算的后3块中须有一块 k 命中 C。j 和 k 可以是同一块。"} else {"从起点算的后2块中须有一块 j 命中 B，从 j 算的后3块中须有一块 k 命中 C。"};
+ const extra=if negative {"排除命中 D 的起点。"} else {""};
+ const add=if g==0 {""} else if g==1 {"j 还须命中 E。"} else if g==2 {"k 还须命中 E。"} else if g==3 {"起点还须命中 E，j 不可命中 F。"} else if g==4 {"j 还须命中 E，k 不可命中 F。"} else if g==5 {"k 还须命中 E，j 不可命中 F。"} else {"起点还须命中 E，k 还须命中 F。"};
+ "统计命中 A 的起点。" ++ extra ++ rel ++ add ++ "对每个起点只需有一组符合全部条件的 j、k。"
+}
+fn any2(bits:boolean[],x:number):boolean {
+ (x+1<bits.length && bits[x+1]) || (x+2<bits.length && bits[x+2])
+}
+fn oracle(lines:string[],lo:number,g:number,fork:boolean,negative:boolean,cols:string[]):string[] {
+ const flags=cols.map((c)=>lines.map((s)=>hit(s,c)));
+ const out:string[]=[];
+ let i=0;
+ while i<lines.length {
+   let matchOK=false;
+   if g<7 {
+     if flags[0][i] && (!negative || !flags[3][i]) && ((g!=3 && g!=6) || flags[4][i]) {
+       let j=i+1;
+       while j<=i+2 && j<lines.length {
+         if flags[1][j] && ((g!=1 && g!=4) || flags[4][j]) && ((g!=3 && g!=5) || !flags[5][j]) {
+           const base=if fork {i} else {j};
+           let k=base+1;
+           while k<=base+3 && k<lines.length {
+             if flags[2][k] && ((g!=2 && g!=5) || flags[4][k]) && (g!=4 || !flags[5][k]) && (g!=6 || flags[5][k]) {matchOK=true;}
+             k=k+1;
+           }
+         }
+         j=j+1;
+       }
+     }
+   } else if g==7 || (flags[0][i] && (g!=10 || !flags[3][i])) {
+     let base=i;
+     const stop=if g==9 {i+2} else {i};
+     if g==9 {base=i+1;}
+     while base<=stop && base<lines.length {
+       let j=base+1;let n=0;
+       while j<=base+3 && j<lines.length {
+         if (g==7 && flags[0][j]) || (g==8 && flags[1][j] && flags[2][j]) || (g==9 && flags[1][base] && flags[2][j]) || (g==10 && flags[1][j] && any2(flags[2],j)) {n=n+1;}
+         j=j+1;
+       }
+       if n>=2 {matchOK=true;}
+       base=base+1;
+     }
+   }
+   if matchOK {out.push(block(lo+i));}
+   i=i+1;
+ }
+ out
+}
+export fn makeTest(i:number,leaf:string,template:string,source:string,terms:string):Test {
+ const book=if i<10 || i%2==1 {"B"} else {"C"};
+ const lo=1+(13*i)%17;const hi=(if book=="B" {102} else {177})-((7*i)%13);
+ const lines=source.trim().split("\n").slice(lo-1,hi).map((s)=>s.slice(5));
+ const g=if i==0 {7} else if i<=4 {0} else if i<=6 {i-4} else if i<=18 {3+Math.floor((i-11)/2)} else {8+Math.floor((i-21)/2)};
+ const fork=leaf.startsWith("fork");const negative=leaf.endsWith("negative");
+ const rule=description(g,fork,negative);
+ const t=terms.trim().split("\n");const rows:string[]=[];const key:string[]=[];const witnesses:string[]=[];
+ let seed:number=55091+i*1597;
+ let attempts=0;
+ while rows.length<5 {
+   const group:string[]=[];
+   const size=if g==7 {1} else if g==8 || g==9 {3} else if g==10 {4} else if g==0 {if negative {4} else {3}} else if g<3 {5} else {6};
+   while group.length<size {
+     seed=(seed*48271)%2147483647;
+     const x=t[Math.floor(t.length*seed/2147483647)];
+     if !group.includes(x) {group.push(x);}
+   }
+   let ids=oracle(lines,lo,g,fork,negative,group);
+   attempts=attempts+1;
+   if attempts>400 {throw Error("no nontrivial group");}
+   if rows.length<4 && ids.length<2 {continue;}
+   if g>=1 && g<=6 && !negative {group[3]="*";}
+   rows.push(group.join(" "));witnesses.push(ids.join(" "));
+   key.push(if ids.length==0 {"0 - -"} else {String(ids.length) ++ " " ++ ids[0] ++ " " ++ ids[ids.length-1]});
+ }
+ const body=template.replace("LO",block(lo)).replace("HI",block(hi)).replace("RULE",rule ++ (if !negative && g>=1 && g<=6 {"第4列 D 为 * 占位，不参与条件。"} else {""})).replace("ROWS",rows.join("\n"));
+ Test{book,shape:g,lo,hi,leaf,rule,rows,body,key,witnesses}
+}

@@ -1,0 +1,20 @@
+
+// Post-scoring diagnostic. No references available when enumerating reachable values.
+fn visit(m:Index,s:string,d:number,seen:number[],values:string[]):void {
+ for e in resolve(m,s) {
+  if !seen.includes(e.rel) {
+   if d>=2 && !values.includes(e.dst) {values.push(e.dst);}
+   if d<4 && has(m,e.dst) {
+    const next=seen.slice(0);
+    next.push(e.rel);
+    visit(m,e.dst,d+1,next,values);
+   }
+  }
+ }
+}
+export fn inspect(m:Index,q:string):string[] {
+ const out:string[]=[];
+ const s=anchor(m,q);
+ if s!="" {visit(m,s,1,[],out);}
+ out
+}

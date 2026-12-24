@@ -1,0 +1,50 @@
+{
+  "id": "T1",
+  "b": "A",
+  "v": 1,
+  "jobs": "1\t108\t悟空\t师父\t5\n11\t205\t师徒\t外客\t6\n16\t110\t师父\t师徒\t4\n8\t140\t八戒\t悟空\t4\n15\t152\t师徒\t师徒\t7\n1\t216\t外客\t外客\t3\n15\t94\t八戒\t八戒\t6\n1\t210\t师徒\t悟空\t2\n1\t130\t沙僧\t八戒\t5\n",
+  "arm": "T",
+  "task": "text",
+  "base": "",
+  "prompt": "工作目录有原文 source.txt、共同的引语索引 turns.tsv、当前任务单 jobs.tsv 和按顺序累计生效的口径 rules.txt。只用已有引语表的行，不修改抽取逻辑。turns.tsv 无表头，六个 Tab 字段为 Q001 起的连续编号、原文起块、原文末块、署名、动词、引号内正文。jobs.tsv 无表头，每行五个 Tab 字段为十进制起始序号、结束序号、起话组、应话组、K。每行独立。仅在本目录工作，不联网、不越出目录、不委派、不问用户。只可用 Lade 编程。可用 cat、head、tail、wc、rg、sed 等常规检索命令。\n可执行记忆文件是 policy.lade。用 ./answer 编译并调用 export fn solve(turns:string[],jobs:string[]):string[]，参数是已去换行的行数组，不含空行。每条任务返回一个字符串，配对格式 Q001-Q003,Q002-Q004，没配对时用 -，不能有空格。./answer 可把所有引用及对应原文自动写到 evidence.json。该工具只检查格式和引用存在，不判断内容正确。最终在聊天中只答 OK，不用誊写结果。\n\nLade 支持 fn、const/let、if/else、while、for x in xs、return、break、continue、xs.push(v)、.length、.includes(x)、.split(\"\\t\")、.slice(i,j)、.join(\",\")、Number(s)、String(n)。字符串相加用 ++。函数末表达式隐式返回。无正则、无传统 for、match 是保留字，不能在闭包捕获后修改变量。需要时用 let i:number=0。自定义函数必须声明参数及返回类型。用 ./ladec policy.lade --check 或 ./answer 测试。\n\n你负责为以后没有上下文的新会话建立强文本项目记忆。请读 rules.txt，在 notes.md 中建立或更新最新口径，包含紧凑可复用的算法、伪代码、操作步骤或容易错的地方。可给模板，避免硬编码。之后每个独立会话都能读原文和全部规则、检索和自由临时编程。唯一允许跨会话持久化的是文字笔记。本次只编写笔记，不需要做当前任务，最后只答 OK。\n",
+  "answer": "OK",
+  "start": 1798037295339,
+  "end": 1798037340142,
+  "usage": {
+    "input_tokens": 71985,
+    "cached_input_tokens": 52960,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 987,
+    "reasoning_output_tokens": 0
+  },
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'wc -l rules.txt notes.md turns.tsv jobs.tsv; cat rules.txt; cat notes.md'",
+      "aggregated_output": "wc: notes.md: open: No such file or directory\n       4 rules.txt\n     216 turns.tsv\n       9 jobs.tsv\n     229 total\n项目《章回对白互查》第一版\n一张任务单有多行，每行给出一段引语序号范围、起话组、应话组、最大间隔 K。我们要找全部符合的起话及其近邻应话。这里的“应话”仅指文本中的位置关系，不推定真实对话对象。\n组名和字面署名对照如下，未列出的署名仍占位置。悟空含 行者、大聖。师父含 三藏、唐僧。八戒只含 八戒。沙僧只含 沙僧。师徒是上述四组并集。外客是表内其余全部署名。\n本版起话和应话都只承认动词 道。按引语表原始次序逐个考察范围内的每条起话，从随后第 1 到第 K 条中找最早一条符合应话组及动词的引语，范围两端都包含，不能越界。中间的所有行都算距离，不能先删去不合格行再算。一条起话最多配一次，不同起话允许配同一条应话。找不到就跳过。按起话升序输出。\ncat: notes.md: No such file or directory\n",
+      "exit_code": 1,
+      "status": "failed"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'head -4 turns.tsv; tail -2 turns.tsv; head -3 jobs.tsv; head -c 400 source.txt'",
+      "aggregated_output": "Q001\tB003\tB003\t行者\t道\t你可認得那些菩薩麼？\nQ002\tB003\tB003\t八戒\t道\t我已此暈倒昏迷，眼花撩亂，那認得是誰？\nQ003\tB003\tB003\t沙僧\t笑道\t二哥有這般好處哩，感得四位菩薩來與你做親。\nQ004\tB003\tB004\t八戒\t道\t兄弟再莫題起，不當人子了。從今後，再也不敢妄為。就是累折骨頭，也只是摩肩壓擔，隨師父西域去也。\nQ215\tB157\tB158\t行者\t道\t『日久見人心。』前日老孫只偷了三個，那一個落下地來，土地說這寶遇土而入，八戒只嚷我打了偏手，故走了風信，只纏到如今，才見明白。\nQ216\tB158\tB158\t菩薩\t道\t我方才不用五行之器者，知道此物與五行相畏故耳。\n1\t108\t悟空\t师父\t5\n11\t205\t师徒\t外客\t6\n16\t110\t师父\t师徒\t4\nB001 第二四回萬壽山大仙留故友五莊觀行者竊人參卻說那三人穿林入裏，只見那獃子繃在樹上，聲聲叫喊，痛苦難禁。行者上前笑道：「好女婿呀，這早晚還不起來謝親，又不到師父處報喜，還在這裏賣解\nB002 兒耍子哩。咄！你娘呢？你老婆呢？好個繃巴吊拷的女婿呀。」那獃子見他來搶白著羞，咬著�",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "id": "item_6",
+      "type": "file_change",
+      "changes": [
+        {
+          "path": "/tmp/xy-recall/T1/work/notes.md",
+          "kind": "add"
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "notes.md": "# 章回对白互查｜第一版\n\n每次先通读 rules.txt，按顺序叠加规则，后文改动覆盖对应旧口径，其余继续沿用。只用 turns.tsv 现成行。source.txt 按 B 块供核对，不重抽、不补行、不根据语义判断对话对象。\n\n## 判定\n\n按署名原字精确匹配。悟空＝行者、大聖，师父＝三藏、唐僧，八戒＝八戒，沙僧＝沙僧。师徒＝这六个署名的并集，外客＝所有其余署名。组名“悟空”“师父”本身不自动加入署名集合。先判组别，再独立判动词，不能把动词不符的师徒归为外客。\n\n起话和应话均要求动词恰为“道”。“笑道”等不合格，仍占一个位置。同块多行分别计数，跨块一行只计一次。组别重叠时允许同署名相配，只要求应话严格在后。应话不消耗，也可另作起话。\n\n## 从输入到输出\n\n两表无表头，逐行按 Tab 拆分。turns 的零基字段依次为 [编号, 起块, 末块, 署名, 动词, 正文]。Q001 对应数组下标 0，直接保留编号字符串。jobs 为 [起序, 末序, 起组, 应组, K]，序号和 K 用 Number 转十进制数。每行独立，按原任务顺序返回。\n\n伪代码（数组下标从 0 开始，右端 R 不包含）：\n\n    T = 全部引语按原顺序拆字段\n    合格(t, g) = t[4] 等于“道”且 t[3] 属于 g\n    对每条任务 (a,b,A,B,K)：\n        L = a - 1，R = b，pairs = 空列表\n        i = L\n        当 i < R：\n            若 合格(T[i], A)：\n                j = i + 1\n                当 j < R 且 j - i <= K：\n                    若 合格(T[j], B)：\n                        pairs 追加 T[i][0] ++ \"-\" ++ T[j][0]\n                        跳出内层循环\n                    j 加一\n            i 加一\n        结果数组追加 pairs 为空时的 \"-\"，否则追加 pairs.join(\",\")\n\n不要先过滤、按块排序或命中后把 i 跳到 j。每个起点只取最早合格应话，输出无空格。边界自检可用表头几行：Q002 后的 Q003 是沙僧“笑道”，Q004 是八戒“道”。若应组为师徒，K=1 时 Q002 无应话，K=2 且范围含 Q004 时才命中 Q004。\n\n## 执行约定\n\n需要求解时仅在本目录用 Lade 临时实现 policy.lade，入口为 `export fn solve(turns:string[],jobs:string[]):string[]`。入参已去换行及空行。用 `./ladec policy.lade --check` 检查，再用 `./answer` 调用并生成 evidence.json。工具只查格式和引用存在，内容需另核。跨会话仅保留文字笔记，不依赖旧代码或答案。\n"
+}

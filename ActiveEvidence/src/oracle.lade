@@ -1,0 +1,79 @@
+import {Task,Card,bit,enumerate,keep,possibilities,ones} from "./index";
+import {plan} from "./control";
+fn label(source:string,id:string,name:string):string {
+ const lines=source.split("\n").filter((s)=>s.slice(0,4)==id);
+ if lines.length!=1 {throw Error("ambiguous block");}
+ if lines[0].slice(5).split(name ++ "道：「").length>=2 {"1"} else {"0"}
+}
+// Independent mask traversal, using only interval sums. Check no missing compatible world.
+export fn verify(t:Task,raw:string):number {
+ const tt=t.card;
+ const key=tt.ids.map((id)=>label(raw,id,tt.name)).join("");
+ if key!=t.truth {throw Error("false key");}
+ const root=enumerate(tt);
+ if !root.includes(key) {throw Error("missed actual index");}
+ let count=0;let masks=1;
+ for id in tt.ids {masks=masks*2;}
+ let mask=0;
+ while mask<masks {
+  let k:number=mask;let bits="";let yes=0;
+  for id in tt.ids {
+   const b=k%2;
+   if b==1 {yes=yes+1;}
+   bits=String(b) ++ bits;k=Math.floor(k/2);
+  }
+  if yes==tt.counts[0].n {
+   let ok=true;
+   for r in tt.counts {
+    let hits=0;let j=r.lo;
+    while j<r.hi {if bits.slice(j,j+1)=="1" {hits=hits+1;}j=j+1;}
+    if hits!=r.n {ok=false;break;}
+   }
+   if ok {
+    if root[count]!=bits {throw Error("bad enumeration");}
+    count=count+1;
+   }
+  }
+  mask=mask+1;
+ }
+ if count!=root.length {throw Error("extra world");}
+ count
+}
+export data Value {total:number,worst:number,random:number}
+fn optimum(v:string[],memo:string[],vals:Value[]):Value {
+ if v.length==1 {return Value{total:0,worst:0,random:0};}
+ const key=v.join("");
+ const pos=memo.indexOf(key);
+ if pos>=0 {return vals[pos];}
+ let total:number=1000000;let worst:number=1000000;let random:number=0;
+ let n=0;let j=0;
+ while j<v[0].length {
+  const a=keep(v,j,"0");const b=keep(v,j,"1");
+  if a.length>0 && b.length>0 {
+   const x=optimum(a,memo,vals);const y=optimum(b,memo,vals);
+   total=Math.min(total,v.length+x.total+y.total);
+   worst=Math.min(worst,1+Math.max(x.worst,y.worst));
+   random=random+v.length+x.random+y.random;n=n+1;
+  }
+  j=j+1;
+ }
+ const item=Value{total,worst,random:random/n};
+ memo.push(key);vals.push(item);
+ item
+}
+fn cost(v:string[],mode:string):number {
+ if v.length==1 {return 0;}
+ const j=plan(v,v[0].length,mode);
+ v.length+cost(keep(v,j,"0"),mode)+cost(keep(v,j,"1"),mode)
+}
+export fn bound(t:Task):string {
+ const v=enumerate(t.card);
+ const memo:string[]=[];const vals:Value[]=[];
+ const best=optimum(v,memo,vals);
+ return [String(t.id),t.leaf,String(v.length),String(best.total/v.length),String(best.worst),String(best.random/v.length),String(cost(v,"first")/v.length),String(cost(v,"balanced")/v.length),String(memo.length)].join("\t");
+}
+export fn entropy(n:number,k:number):number {
+ if k==0 || k==n {return 0;}
+ const p=k/n;
+ (0-p*Math.log(p)-(1-p)*Math.log(1-p))/Math.log(2)
+}

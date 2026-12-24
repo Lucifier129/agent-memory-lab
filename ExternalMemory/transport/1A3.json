@@ -1,0 +1,65 @@
+{
+ "start": 1798074475218,
+ "end": 1798074590616,
+ "events": [
+  {
+   "type": "turn.started"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_0",
+    "type": "error",
+    "message": "Falling back from WebSockets to HTTPS transport. workspace routing discovery failed",
+    "severity": "warning"
+   }
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 1/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "workspace routing discovery failed"
+  },
+  {
+   "type": "turn.failed",
+   "error": {
+    "message": "workspace routing discovery failed"
+   }
+  }
+ ],
+ "request": "Maximize IoU of complement of persistent transmitter intervals band 0-168, 46 scans. Infer precise latent grid, likely generator widths/centers and whether 164 exists. Concise advice. scan center width power sorted\nScan 31. 140 MHz predicted at scan 16 now confirmed twice (139.4/5.4 and 140.7/5.2). Retaining 164 despite infer advice to omit until observed: exact 168=7x24 band and 13 consecutive alternating slots, narrow channels have 0-6 hits in 31 scans, so long silence plausible. Reassess if absent much longer. Broad widths average around 15 with large scatter, narrow around 5 (43 MHz may be closer to 4). Policy uses 2 prior hits on centers, 12 on widths and trims 0.08 MHz for availability IoU. Infer suggested integer centers plausible but unproven. Sort peaks numerically by second column next time. Weak narrow hits below -52 and widths under 3 likely clutter even near slots. Strong off-grid clutter also occurs (96.4/2.6, 118.9/1.8, 15.7/2.8). Watch for recurrent deviations. Power latest accepted, activity only current.\n39\t2.9\t0.8\t-41.9\n40\t5.0\t2.4\t-52.9\n24\t5.1\t10.6\t-45.5\n11\t5.8\t18.7\t-43.7\n40\t6.3\t15.3\t-39.0\n16\t6.6\t18.3\t-32.4\n17\t6.7\t13.6\t-37.4\n45\t6.7\t17.5\t-28.6\n39\t6.8\t16.2\t-42.6\n21\t7.2\t17.2\t-42.1\n22\t7.4\t15.6\t-41.9\n34\t7.9\t17.4\t-38.6\n8\t8.0\t13.9\t-40.9\n27\t8.1\t15.7\t-42.2\n9\t8.4\t12.1\t-33.2\n29\t8.8\t17.4\t-43.0\n39\t8.8\t1.2\t-44.7\n23\t9.0\t16.3\t-42.9\n32\t9.2\t16.9\t-38.4\n9\t10.8\t1.9\t-54.7\n9\t11.3\t3.1\t-53.2\n40\t15.4\t1.6\t-53.7\n19\t15.7\t2.8\t-40.1\n41\t16.5\t2.5\t-50.9\n39\t17.1\t2.0\t-54.8\n36\t17.3\t4.1\t-36.4\n22\t18.1\t5.0\t-40.8\n1\t19.0\t5.0\t-46.2\n42\t19.7\t4.4\t-42.3\n33\t20.6\t4.8\t-36.3\n45\t20.6\t5.4\t-37.0\n12\t22.4\t2.9\t-54.5\n43\t30.1\t12.8\t-44.3\n19\t30.4\t17.4\t-38.6\n3\t30.4\t12.7\t-41.3\n14\t30.5\t12.9\t-36.4\n15\t30.5\t11.6\t-47.6\n2\t30.8\t15.8\t-45.2\n7\t31.0\t15.0\t-34.6\n16\t31.1\t11.4\t-51.5\n32\t31.2\t15.9\t-44.8\n28\t31.3\t13.1\t-37.0\n26\t31.4\t16.6\t-41.6\n37\t31.4\t14.9\t-37.4\n46\t31.6\t16.1\t-40.0\n38\t31.7\t12.5\t-40.8\n6\t32.0\t18.4\t-47.1\n33\t32.1\t15.9\t-41.4\n18\t32.3\t14.8\t-39.0\n5\t33.4\t16.9\t-34.6\n46\t34.9\t3.3\t-53.9\n41\t35.8\t2.9\t-48.1\n25\t38.5\t3.7\t-56.0\n1\t40.5\t3.6\t-57.1\n29\t42.1\t5.1\t-34.5\n16\t42.6\t4.5\t-46.7\n1\t42.7\t4.6\t-41.4\n37\t42.8\t4.7\t-44.7\n31\t43.3\t3.5\t-41.2\n40\t43.3\t4.4\t-39.3\n5\t43.3\t3.0\t-37.6\n17\t43.8\t3.7\t-42.5\n44\t43.8\t5.7\t-47.8\n39\t44.1\t5.3\t-48.4\n30\t53.7\t13.7\t-45.4\n7\t54.0\t16.4\t-42.4\n39\t54.4\t17.2\t-31.0\n22\t54.8\t14.4\t-41.4\n24\t54.8\t13.2\t-41.4\n36\t54.8\t14.9\t-41.1\n4\t54.8\t18.5\t-37.5\n11\t54.9\t19.6\t-35.1\n38\t55.2\t13.0\t-44.3\n12\t55.4\t13.5\t-42.2\n17\t55.4\t17.6\t-33.7\n41\t55.7\t13.3\t-38.8\n21\t55.8\t16.5\t-31.2\n33\t55.9\t19.5\t-36.0\n23\t56.4\t19.1\t-37.4\n20\t56.5\t13.9\t-31.9\n27\t63.9\t4.3\t-55.7\n25\t65.6\t5.7\t-45.2\n37\t66.6\t4.9\t-43.7\n34\t66.9\t4.9\t-32.1\n36\t67.3\t5.9\t-40.6\n10\t68.1\t5.0\t-38.8\n44\t68.2\t5.1\t-38.9\n42\t68.8\t6.0\t-45.7\n35\t69.7\t4.7\t-36.0\n27\t79.0\t14.1\t-48.5\n12\t79.3\t15.4\t-31.6\n43\t79.3\t16.4\t-31.8\n25\t79.7\t15.2\t-38.0\n10\t79.8\t14.7\t-33.9\n18\t79.8\t16.7\t-39.0\n31\t79.8\t16.5\t-40.4\n15\t80.0\t15.2\t-48.7\n3\t80.0\t15.9\t-41.0\n20\t80.3\t16.3\t-40.4\n41\t81.4\t3.3\t-56.4\n19\t83.7\t1.8\t-44.3\n44\t84.2\t4.4\t-54.6\n22\t85.3\t1.3\t-54.6\n44\t90.1\t3.9\t-36.2\n19\t91.8\t5.1\t-41.6\n45\t92.0\t4.6\t-46.8\n4\t92.4\t5.0\t-41.4\n15\t92.6\t6.3\t-48.1\n22\t92.7\t4.7\t-43.9\n2\t96.4\t2.6\t-42.9\n1\t101.1\t15.7\t-49.3\n4\t101.8\t12.2\t-44.1\n31\t102.0\t12.7\t-43.7\n42\t102.0\t14.8\t-33.9\n13\t102.1\t16.1\t-37.3\n8\t102.4\t15.2\t-38.2\n8\t102.4\t2.2\t-49.3\n32\t103.1\t13.4\t-40.0\n41\t103.2\t15.6\t-38.7\n10\t103.5\t14.9\t-42.4\n30\t103.5\t12.7\t-38.6\n26\t103.6\t12.9\t-40.3\n38\t103.6\t17.9\t-31.5\n43\t103.6\t18.5\t-36.9\n40\t104.4\t14.8\t-30.3\n29\t104.9\t13.4\t-40.8\n2\t108.0\t2.8\t-54.6\n19\t116.0\t5.6\t-37.0\n23\t116.3\t5.2\t-36.3\n11\t116.8\t6.0\t-40.5\n21\t118.9\t1.8\t-40.1\n35\t126.2\t18.0\t-36.4\n42\t126.9\t15.1\t-36.8\n31\t127.3\t18.5\t-41.2\n16\t128.4\t15.0\t-42.5\n1\t129.3\t13.2\t-30.4\n3\t129.8\t3.0\t-56.2\n40\t135.7\t1.2\t-52.1\n27\t139.4\t5.4\t-39.3\n22\t140.7\t5.2\t-36.0\n44\t140.7\t5.7\t-41.4\n45\t150.8\t17.4\t-34.7\n30\t151.3\t14.7\t-45.6\n20\t151.7\t14.0\t-32.6\n11\t152.1\t12.6\t-29.4\n15\t153.0\t4.7\t-53.3\n25\t153.1\t19.0\t-40.8\n40\t154.6\t2.9\t-46.3\n"
+}

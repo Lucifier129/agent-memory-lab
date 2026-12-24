@@ -1,0 +1,26 @@
+import { Kernel,build,empty,indexGraph,rebuild,apply,scenarios } from "./model";
+export fn query(k:Kernel,mode:string,answer:boolean): string[] {
+  const g = build(k,65536,1901);
+  const c = empty(k,g);
+  if mode=="D" {indexGraph(g,c);}
+  rebuild(k,g,c);
+  const rows:string[] = [];
+  let i = 1;
+  for change in scenarios(g) {
+    for undo in [false,true] {
+      const prev = k.text(c.cells[g.vertices.length-1]);
+      apply(k,g,c,mode,change,undo);
+      const current = k.text(c.cells[g.vertices.length-1]);
+      const id = "Q" ++ String(100+i);
+      const wanted = 10 + (i*31)%9;
+      if answer {
+        const flag = if current == "X" {"X"} else {if Number(current.split("/")[0]) < wanted {"N"} else {"Y"}};
+        rows.push(id ++ " " ++ flag);
+      } else {
+        rows.push([id,prev,current,String(wanted)].join(" "));
+      }
+      i=i+1;
+    }
+  }
+  rows
+}

@@ -1,0 +1,1 @@
+操作顺序丢失。只知道从 B 开始，每个列出的操作恰好使用一次。根据公开示例恢复一个可迁移到其余五行的程序。bag.txt 是操作编号的无序清单，编号从 0 到 9，依次是 A &、A -、C &、C -、#1:2、#2:2、@1:2、@1:3、@-2:-1、@1:3:2。你可用 shell 循环，若需临时编程允许新建 q.lade 覆盖一般的禁止写入要求。./run 运行你导出的 export fn discover(bag:string,es:Example[]):string[]。从 "./core" 导入 Example、fits(code,es) 检验一个编号顺序、pieces(code) 把编号顺序转表达式。无需编程也可以直接用 ./kb run 尝试。

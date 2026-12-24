@@ -1,0 +1,15 @@
+import {Example} from "./core";
+import {indexed,candidates} from "./engine";
+export fn bag(code:string):string {
+ let s="";let d=0;
+ while d<10 {
+  let n=code.split(String(d)).length-1;
+  while n>0 {s=s ++ String(d);n=n-1;}
+  d=d+1;
+ }
+ s
+}
+export fn discover(b:string,es:Example[],plans:string):string[] {
+ const codes=indexed(b.length-3,plans).filter((c)=>bag(c)==b);
+ candidates(es,codes,[])
+}

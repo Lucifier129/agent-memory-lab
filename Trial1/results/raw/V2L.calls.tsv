@@ -1,0 +1,3 @@
+/bin/zsh -lc 'cat memory.txt'	0	7163
+/bin/zsh -lc "grep -E '开园|献客|入土|兜果|查数|推倒' memory.txt"	0	551
+/bin/zsh -lc 'node run-checks.mjs'	0	1137

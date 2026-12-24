@@ -1,0 +1,2 @@
+以前收集了一组《西游记》程序 past.txt。未来研究者只记得用过哪些操作和示例的输入输出，忘记了顺序。请自己设计并用 Lade 实现一个可持久化的求解函数，方便后续 Agent 直接复用，尽量简洁。仅在本目录内新建 order.lade，不联网、不读其他目录、不委派、不改动原有文件。
+接口 export fn discover(bag:string,es:Example[]):string[] 。bag 是操作编号构成的非空字符串，保留重复，次序任意，每个字符一个编号。以 B 为初始集合，返回使用这些操作恰好各一次且符合全部示例的所有不同的后缀表达式。可从 "./core" 导入 Example、fits(code,es) 检验给定顺序、pieces(code) 转表达式、ops()。可查看 core.lade 学习语法。只需处理 1 到 6 步。字符串拼接用 ++，xs.push(v)，xs.includes(v)，s.slice(i,j)，for x in xs，while，if，return，函数末表达式隐式返回，无传统 for，无正则。用 ./ladec *.lade --check 确认通过。最后答 OK。

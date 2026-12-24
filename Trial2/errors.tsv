@@ -1,0 +1,2 @@
+stage	batch	arm	id	expected	actual	first_blocked	operation	raw_tree	raw_earth	raw_spent	reachable
+1	8	F	D107	X	Y	21	復EB10	20	-1	11	false

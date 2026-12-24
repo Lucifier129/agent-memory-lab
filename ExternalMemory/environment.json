@@ -1,0 +1,22 @@
+{
+ "source": "https://github.com/pgasawa/continual-learning-bench/tree/5f8c50eb1e84b2eda2ef4faff757dfc812a0ea26",
+ "sqlite": "https://huggingface.co/datasets/continual-learning-bench/database-exploration",
+ "frontier": "https://github.com/letta-ai/frontiermemory/tree/475c3b4722daea2ceb7ce4154631106bd192fc51",
+ "frontierCheck": "PYTHONPATH=/path/to/frontiermemory/src python host/frontier.py /private/path/to/corpus [--fetch]",
+ "node": "v24.22.1",
+ "python": "Python 3.13.18",
+ "codex": "codex-cli 0.180.0-alpha.5.1",
+ "agent": "Installed Codex CLI default, low, ephemeral. Model version not in CLI JSON. Bounded one-child recursive tool. Both arms charged shared initial decisions in full.",
+ "ladeRepository": "75b2198cc578d1a44ed99f8c44a612257d021d99",
+ "ladeCompilerSHA256": "df4ee951f036f0bfa80f57e0faa69420bea0f54271ee03f7fc482888dd5607eb",
+ "offline": "CL=/absolute/cl-with-dbs ARCHIVE=/absolute/cl-with-final_results PY=/absolute/python3.13 COMPILER=/absolute/ladec ROOT=/absolute/lade bash verify.sh",
+ "observations": "results/ is the full run. subset/ is a partial-run sensitivity calculation only. Its scores.tsv rolls frozen policies forward beyond 45. Its paired.tsv ends at 45.",
+ "holdout": "Orders 3 and 4 not used in either search. Partial-run outcomes seen before primary completion. Both searches use the same 90 original scans and are correlated.",
+ "posthoc": "results/stop.tsv is a separate replay defined after partial outcomes, stopping all future calls after the first exact carry. No independent confirmation.",
+ "transport": "Zero-output connection errors archived separately. Missing child responses preserve the actual root program. First-scan timeout sensitivity in latency.tsv and paired.tsv.",
+ "data": "No gated dataset files. All benchmark material for local evaluation only.",
+ "support": "Post-hoc output filtering on frozen trajectories. For each reported interval, require a peak center within it at least once through the current scan. The results do not predict the effect of feeding the modified answers back to the agent.",
+ "archive": "Published traces, same task. Independent policies. All archived per-scan rewards must agree before inclusion. Macro averages systems equally, pooled weights by complete run. Baseline traces are separate.",
+ "cache": "cache.tsv compares from the cut to the end, next15.tsv restricts the same pair to the immediately following 15 observations. These are offline replays, not additional paid runs.",
+ "db": "Original db/env.py in db/original.py. Upstream evaluate already closes SQLite. The post-run cleanup guard changes no action or score. db.tsv uses upstream rounded per-instance rewards."
+}

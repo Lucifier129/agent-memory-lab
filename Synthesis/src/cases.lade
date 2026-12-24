@@ -1,0 +1,68 @@
+import {ops,desc,example,Example,pieces} from "./core";
+import {blocks,words,select} from "./lib";
+export data Problem {i:number,book:string,leaf:string,code:string,rule:string,lo:number,hi:number,demo:string[],examples:Example[],rows:string[],answers:string[],publicText:string}
+fn has(row:string,w:string):boolean {
+ for x in w.split("|") {if row.slice(5).includes(x) {return true;}}
+ false
+}
+// List-based oracle, independent of the original bit string DSL.
+export fn oracle(lines:string[],code:string,row:string):string {
+ const cols=words(row);let hits:number[]=[];let n=0;
+ for l in lines {if has(l,cols[1]) {hits.push(n);}n=n+1;}
+ let j=0;
+ while j<code.length {
+  const d=Number(code.slice(j,j+1));let next:number[]=[];let k=0;
+  if d<6 {
+   for h in hits {
+    if d<4 {if has(lines[h],cols[if d<2 {0} else {2}])==(d%2==0) {next.push(h);}}
+    else if k%2==d-4 {next.push(h);}
+    k=k+1;
+   }
+  } else {
+   while k<lines.length {
+    let cnt=0;
+    for h in hits {
+     const gap=if d==8 {k-h} else {h-k};
+     if gap>0 && gap<=(if d==6 || d==8 {2} else {3}) {cnt=cnt+1;}
+    }
+    if cnt>=(if d==9 {2} else {1}) {next.push(k);}
+    k=k+1;
+   }
+  }
+  hits=next;j=j+1;
+ }
+ let bits="";let k=0;
+ for l in lines {bits=bits ++ (if hits.includes(k) {"1"} else {"0"});k=k+1;}
+ bits
+}
+export fn shape(i:number,leaf:string):string {
+ const one=["3506","4603","1528","2517","6034","8412","3560","2461","0563","5630","1527","7315"];
+ const two=["35607","46083","15983","25176","60348","84129","35680","24671","07583","57360","15297","73165"];
+ const ix=if i<=6 {i-1} else {6+i-11};
+ if leaf.startsWith("one") {return one[ix];}
+ two[ix]
+}
+export fn make(i:number,leaf:string,book:string,raw:string,terms:string):Problem {
+ const code=shape(i,leaf);const lo=1+i%7;const hi=(if book=="B" {102} else {177})-i%9;
+ const lines=blocks(raw,lo,hi);
+ let rule="从含 B 的块集合开始";let j=0;
+ while j<code.length {rule=rule ++ "，再" ++ desc(Number(code.slice(j,j+1)));j=j+1;}
+ let seed:number=8039+i*97;const names=terms.trim().split("\n");const examples:Example[]=[];const rows:string[]=[];const demo:string[]=[];const answers:string[]=[];
+ const count=if leaf.includes("few") {1} else {3};
+ let tries=0;
+ while rows.length<5 {
+  const group:string[]=[];
+  while group.length<3 {
+   seed=seed*48271%2147483647;
+   const t=names[Math.floor(names.length*seed/2147483647)];
+   if !group.includes(t) {group.push(t);}
+  }
+  const r=group.join(" ");const y=oracle(lines,code,r);
+  tries=tries+1;if tries>2000 {throw Error("insufficient cases " ++ String(i));}
+  if demo.includes(r) || rows.includes(r) || (rows.length<4 && !y.includes("1")) {continue;}
+  if demo.length<count {demo.push(r);examples.push(example(lines,r,y));}
+  else {rows.push(r);answers.push(y);}
+ }
+ const publicText=[String(lo),String(hi),String(code.length-3),rows.join("\n"),demo.join("\n"),examples.map((e)=>e.y).join("\n")].join("\n--\n");
+ Problem{i,book,leaf,code,lo,hi,rule,demo,examples,rows,answers,publicText}
+}

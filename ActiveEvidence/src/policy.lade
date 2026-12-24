@@ -1,0 +1,9 @@
+// Baseline before the first learner.
+export fn choose(ids:string[],worlds:string[]):number {
+ let i=0;
+ while i<ids.length {
+  const j=i; if worlds.filter((w)=>w.slice(j,j+1)!=worlds[0].slice(j,j+1)).length>0 {return i;}
+  i=i+1;
+ }
+ -1
+}

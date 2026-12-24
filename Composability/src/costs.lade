@@ -1,0 +1,69 @@
+import {Run} from "./metrics";
+export fn expenses(rows:Run[]):string[] {
+ const labels=["set\tarm\tn\tinput\tuncached\tcached\toutput\tthinking\tms"];
+ for scope in ["setup+confirm","setup+search+confirm","primary","replication","all"] {
+  const subset=rows.filter((r)=>if scope=="setup+confirm" {r.phase=="build" || r.phase=="confirm"} else if scope=="setup+search+confirm" {r.phase=="build" || r.phase=="confirm" || r.phase=="explore"} else if scope=="primary" {r.phase!="replication"} else if scope=="replication" {r.phase=="replication"} else {true});
+  for a in ["D","S","T","all"] {
+   const items=subset.filter((r)=>a=="all" || a==r.arm);
+   let inputs:number=0;let uncached:number=0;let out:number=0;let thinking:number=0;let ms:number=0;
+   for r in items {
+     inputs=inputs+r.input;uncached=uncached+r.uncached;out=out+r.out;thinking=thinking+r.reason;ms=ms+r.ms;
+   }
+   labels.push([scope,a,String(items.length),String(inputs),String(uncached),String(inputs-uncached),String(out),String(thinking),String(ms)].join("\t"));
+  }
+ }
+ labels
+}
+fn sums(rows:Run[],mode:string):number {
+ let n:number=0;
+ for r in rows {
+   if mode=="out" {n=n+r.out;}
+   if mode=="ok" {n=n+r.ok;}
+ }
+ n
+}
+export fn sensitivity(rows:Run[],invalid:number[]):string[] {
+ const lines=["phase\tanalysis\tnPairs\tarm\tpreCorrect\tpostCorrect\tpreOut\tpostOut\tsaved\tprep\tnetSaved\tdirectCLI\trankOperator"];
+ for phase in ["count","rank"] {
+   const chosen=if phase=="count" {22} else {31};
+   for kind in ["primary","complete","replicaOnly","swapBatch"] {
+     for arm in ["D","S","T"] {
+       const part=rows.filter((r)=>r.arm==arm && ((r.phase==phase && (kind=="primary" || (kind=="complete" && !invalid.includes(r.step)) || (kind=="swapBatch" && r.step!=chosen))) || (r.phase=="replication" && r.step==chosen && (kind=="replicaOnly" || kind=="swapBatch"))));
+       const before=part.filter((r)=>r.state=="base");
+       const after=part.filter((r)=>r.state==phase);
+       const x=sums(before,"out");const y=sums(after,"out");
+       const prep=sums(rows.filter((r)=>r.phase=="editor" && r.state==phase && r.arm==arm),"out");
+       lines.push([phase,kind,String(before.length),arm,String(sums(before,"ok")),String(sums(after,"ok")),String(x),String(y),String(x-y),String(prep),String(x-y-prep),String(after.filter((r)=>r.ask==1).length),String(after.filter((r)=>r.rank==1).length)].join("\t"));
+     }
+   }
+ }
+ lines
+}
+// Descriptive observed-use split. Routing is a choice made after treatment.
+export fn attribution(rows:Run[]):string[] {
+ const lines=["group\tarm\tbatches\toldCorrect\tnewCorrect\toldOut\tnewOut\tsaved\toldTemp\tnewTemp"];
+ for group in ["operator","bypass","noCommand"] {
+  const selection=rows.filter((r)=>r.phase=="rank" && r.arm=="D" && r.state=="rank" && (if group=="operator" {r.rank==1} else if group=="bypass" {r.rank==0 && r.calls>0} else {r.calls==0})).map((r)=>r.step);
+  for a in ["D","S","T"] {
+    const part=rows.filter((r)=>r.phase=="rank" && r.arm==a && selection.includes(r.step));
+    const pre=part.filter((r)=>r.state=="base");const post=part.filter((r)=>r.state=="rank");
+    const x=sums(pre,"out");const y=sums(post,"out");
+    lines.push([group,a,selection.map((x)=>String(x)).join(","),String(sums(pre,"ok")),String(sums(post,"ok")),String(x),String(y),String(x-y),String(pre.filter((r)=>r.query>0).length),String(post.filter((r)=>r.query>0).length)].join("\t"));
+  }
+ }
+ lines
+}
+export fn cumulative(rows:Run[]):string[] {
+ const lines=["phase\tbatch\tDout\tSout\tTout\tDcorrect\tScorrect\tTcorrect\tDnetVsS\tDnetVsT"];
+ for phase in ["confirm","rank"] {
+   const ids=rows.filter((r)=>r.phase==phase && r.arm=="D" && (phase=="confirm" || r.state==phase)).map((r)=>r.step);
+   const steps:number[]=[0];for step in ids {steps.push(step);}
+   for n in steps {
+     const p=rows.filter((r)=>(r.phase==phase && r.step<=n && (phase=="confirm" || r.state==phase)) || (if phase=="confirm" {r.phase=="build"} else {r.phase=="editor" && r.state==phase}));
+     const costs=["D","S","T"].map((a)=>sums(p.filter((r)=>r.arm==a),"out"));
+     const hits=["D","S","T"].map((a)=>sums(p.filter((r)=>r.arm==a && r.phase==phase),"ok"));
+     lines.push([phase,String(n),costs.map((x)=>String(x)).join("\t"),hits.map((x)=>String(x)).join("\t"),String(costs[1]-costs[0]),String(costs[2]-costs[0])].join("\t"));
+   }
+ }
+ lines
+}

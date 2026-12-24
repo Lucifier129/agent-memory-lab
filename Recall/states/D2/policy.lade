@@ -1,0 +1,46 @@
+fn groupOf(name:string):string {
+  if name == "行者" || name == "大聖" { return "悟空" }
+  if name == "三藏" || name == "唐僧" || name == "長老" { return "师父" }
+  if name == "八戒" || name == "沙僧" { return name }
+  return "外客"
+}
+
+fn belongs(name:string, group:string):boolean {
+  const g = groupOf(name)
+  return g == group || (group == "师徒" && g != "外客")
+}
+
+export fn solve(turns:string[],jobs:string[]):string[] {
+  const ids:string[] = []
+  const names:string[] = []
+  for line in turns {
+    const t = line.split("\t")
+    ids.push(t[0]);
+    names.push(t[3]);
+  }
+  const out:string[] = []
+  for line in jobs {
+    const job = line.split("\t")
+    let i:number = Number(job[0]) - 1
+    const end = Number(job[1])
+    const k = Number(job[4])
+    const pairs:string[] = []
+    while i < end {
+      if belongs(names[i],job[2]) {
+        let j:number = i + 1
+        while j < end && j - i <= k {
+          if names[j] == names[i] { break }
+          if belongs(names[j],job[3]) {
+            pairs.push(ids[i] ++ "-" ++ ids[j]);
+            break
+          }
+          j = j + 1
+        }
+      }
+      i = i + 1
+    }
+    if pairs.length == 0 { out.push("-") }
+    else { out.push(pairs.join(",")) }
+  }
+  return out
+}

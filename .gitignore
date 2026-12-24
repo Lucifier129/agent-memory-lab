@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+*.agdai
+*.zip
+.env
+.env.*
+.venv/
+*.log
+*.pem
+**/jobs/
+**/corpus/
+FreeMemory/repeat.*/
+!FreeMemory/repeat.aJcyWF/
+!FreeMemory/repeat.3laibr/

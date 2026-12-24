@@ -1,0 +1,1 @@
+请自行设计、实现一个可直接执行的 CLI 复用现有函数，降低为每道题重写 q.lade 的开销。已提供 ./ask 参数... 适配器，会编译 mem/*.lade 并调用 mem/cli.lade 的 export fn main(raw:string,args:string[]):string，raw 是 source.txt 的完整内容，args 是调用参数。注意 mem/cli.lade 内部导入同目录文件时用 "./文件名"。用法由你决定并在 mem/index.md 开头说明。保持原有函数可用。只修改 mem/，可临时调用 ./ask 测试。

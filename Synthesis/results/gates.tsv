@@ -1,0 +1,9 @@
+phase	vs	saved	baseline	wins	B	C	quality	usedBoth	setup	net	pass
+given	TM	-2	570	3	6	-8	true	false	0	-2	false
+given	ST	5	572	3	-1	6	true	false	0	5	false
+given	DS	-11	567	2	-3	-8	true	false	0	-11	false
+given	DM	-8	570	1	2	-10	true	false	0	-8	false
+given	HD	12	578	3	0	12	true	false	119	-107	false
+hidden	DT	1326	2145	6	833	493	true	true	0	1326	true
+hidden	PT	1319	2145	6	835	484	true	true	264	1055	true
+hidden	DP	7	826	4	-2	9	true	true	0	7	false

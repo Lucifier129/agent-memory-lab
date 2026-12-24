@@ -1,0 +1,20 @@
+// Translate the benchmark's query notation to the two independently
+// designed CLIs. Never available to the readers.
+export fn argsFor(book:string,leaf:string,start:string,end:string,body:string):string[] {
+ const ahead=leaf.startsWith("next");
+ const width=if ahead {"2"} else {"0"};
+ const values=[start,end];
+ if book=="B" {values.push(width);}
+ const lines=body.trim().split("\n");
+ for row in lines.slice(1,lines.length-1) {
+  const p=row.split(" ");
+  const ex=if p.length==3 {p[2]} else {""};
+  if book=="B" {values.push(p[0]);values.push(p[1]);values.push(ex);}
+  else {values.push([p[0],p[1],ex].join(":") ++ (if ahead {":" ++ width} else {""}));}
+ }
+ values
+}
+export fn parse(book:string,s:string):string[] {
+ const parts=s.trim().split("\n");
+ parts.map((x)=> if book=="B" {x.split("\t").join(" ")} else {x.split(" ").slice(1).join(" ")})
+}

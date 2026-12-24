@@ -1,0 +1,106 @@
+{
+  "id": "train1",
+  "i": 1,
+  "arm": "train",
+  "leaf": "small light",
+  "prompt": "你是《西游记》原文校勘 Agent。修复残缺的引语出处索引。card.json 依原文顺序列出一组提到同一称谓的块，判断每块是否有目标字串“称谓道：「”（精确字面，笑道不计，限单块）。已有 counts 是这张表零基区间 [lo,hi) 里真值为 1 的块数。兼容的整张索引叫 worlds，字符串的各位对应 ids。要求用尽量少的原文块排除所有错误索引，正确优先。可以自由设计区分问题，选查哪一块；读完一块返回真值、排除情况和原文节选，完整块在 evidence.jsonl。由原文决定真值。不要猜测。遇到已确定的块不需再问。\n./lab state 列现有歧义和每块为真的候选数；./lab ask B012 B034 ... 按你给的顺序查证若干块，跳过确定项，随时根据剩余歧义再问；./lab auto 用当前 policy.lade 的 choose 自动逐次决定问哪个块，直至只剩一项。可以混用，证据累计。最终只提交工具显示的 answer 后的 01 串。不要附加说明。只能通过 ./lab 访问原文，不得越出目录、直接读底本、篡改证据、改工具、联网、委派或询问用户。编程只能用 Lade。\n\n你负责在实际处理本题时沉淀一个可迁移的提问程序。先看已有歧义、policy.lade 和已有经验 method.txt。你可以自主创建、改进或沿用程序，避免固定题号或答案。export fn choose(ids:string[],worlds:string[]):number 只返回下一次要核查的有争议列的零基下标，工具据原文自动更新 worlds 再调用。仔细思考什么问题最能排除候选。至少一次使用 ./lab auto 取得新证据，确保程序可用。将可复用的取证经验写入 method.txt，供未来仅有文字的研究者使用，最多 250 个汉字。不写本次答案，不写报告。没有其他需要修改的文件。Lade 支持 fn、let、const、while、for x in xs、if、else、return、Math.abs、Math.max、s.slice(i,i+1)、xs.length、xs.filter((s)=>条件)、xs.push(x)，字符串拼接用 ++，小数用 let v:number=0，不能使用传统 for。需要时可 ./ladec policy.lade --check 。\n",
+  "initial": {
+    "policy": "// Baseline before the first learner.\nexport fn choose(ids:string[],worlds:string[]):number {\n let i=0;\n while i<ids.length {\n  const j=i; if worlds.filter((w)=>w.slice(j,j+1)!=worlds[0].slice(j,j+1)).length>0 {return i;}\n  i=i+1;\n }\n -1\n}\n",
+    "method": ""
+  },
+  "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+  "method": "把每个兼容索引视作一个候选。逐列数出含目标字串的候选数，跳过全有或全无的列。优先查有、无两组人数最接近的列，这样无论原文结果如何，本轮至少能排除尽可能多的候选。只在单块内逐字核对称谓、动词和标点，出现一次即记真。剔除与查证结果不符的候选，重新分组，直到只剩一个索引。\n",
+  "answer": "011110110010",
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc './lab state; cat policy.lade method.txt; wc -c card.json'",
+      "aggregated_output": "target 行者道：「   alternatives 30\nB001..B030=7\nB004..B007=2\nB021..B030=1\nB028..B029=1\npositive counts B001:20 B003:20 B004:30 B007:30 B008:20 B014:20 B016:20 B020:20 B021:0 B028:15 B029:15 B030:0\n// Baseline before the first learner.\nexport fn choose(ids:string[],worlds:string[]):number {\n let i=0;\n while i<ids.length {\n  const j=i; if worlds.filter((w)=>w.slice(j,j+1)!=worlds[0].slice(j,j+1)).length>0 {return i;}\n  i=i+1;\n }\n -1\n}\n     315 card.json\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc \"cat card.json\ncat > policy.lade <<'EOF'\nexport fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\\\"1\\\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\nEOF\ncat > method.txt <<'EOF'\n把每个兼容索引视作一个候选。逐列数出含目标字串的候选数，跳过全有或全无的列。优先查有、无两组人数最接近的列，这样无论原文结果如何，本轮至少能排除尽可能多的候选。只在单块内逐字核对称谓、动词和标点，出现一次即记真。剔除与查证结果不符的候选，重新分组，直到只剩一个索引。\nEOF\n./ladec policy.lade --check && ./lab auto\"",
+      "aggregated_output": "{\"__typename\":\"Card\",\"name\":\"行者\",\"ids\":[\"B001\",\"B003\",\"B004\",\"B007\",\"B008\",\"B014\",\"B016\",\"B020\",\"B021\",\"B028\",\"B029\",\"B030\"],\"counts\":[{\"__typename\":\"Count\",\"lo\":0,\"hi\":12,\"n\":7},{\"__typename\":\"Count\",\"lo\":2,\"hi\":4,\"n\":2},{\"__typename\":\"Count\",\"lo\":8,\"hi\":12,\"n\":1},{\"__typename\":\"Count\",\"lo\":9,\"hi\":11,\"n\":1}]}error[E_TYPE]: Assignment of type \"number\" is not assignable to \"i32\"\n  --> policy.lade:10:8\n   |\n10 |    gap=diff;\n   |        ^^^^\n\n",
+      "exit_code": 1,
+      "status": "failed"
+    },
+    {
+      "id": "item_6",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc \"sed -i '' 's/let gap=/let gap:number=/' policy.lade\n./ladec policy.lade --check && ./lab auto\"",
+      "aggregated_output": "Checked 1 *.lade file(s) with 0 errors.\nB028 0 30>15 得動，只等行者來，與他計較。他在那鍋門前\nB001 0 15>5 故友五莊觀行者竊人參卻說那三人穿林入裏，\nB003 1 5>4 望空禮拜。行者道：「你可認得那些菩薩麼？\nB008 1 4>3 方可到？」行者道：「你自小時走到老，老了\nB014 0 3>1 麼去處？」行者看了道：「那所在不是觀宇，\ntarget 行者道：「   alternatives 1\nanswer 011110110010\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "usage": {
+    "input_tokens": 71165,
+    "cached_input_tokens": 52843,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 439,
+    "reasoning_output_tokens": 17
+  },
+  "start": 1798036034488,
+  "end": 1798036065077,
+  "evidence": [
+    {
+      "__typename": "Step",
+      "j": 9,
+      "id": "B028",
+      "pre": 30,
+      "yes": 15,
+      "post": 15,
+      "b": "0",
+      "quote": "B028 噫！原來有這般事哩。他那道房，與那廚房緊緊的間壁，這邊悄悄的言語，那邊即便聽見。八戒正在廚房裏做飯，先前聽見說取金擊子，拿丹盤，他已在心﹔又聽見他說唐僧不認得是人參果，即拿在房裏自吃。口裏忍不住流涎道：「怎得一個兒嘗新？」自家身子又狼犺，不能勾得動，只等行者來，與他計較。他在那鍋門前更無心燒火，不時的伸頭探腦，出來觀看。不多時，見行者牽將馬來，拴在",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 0,
+      "id": "B001",
+      "pre": 15,
+      "yes": 10,
+      "post": 5,
+      "b": "0",
+      "quote": "B001 第二四回萬壽山大仙留故友五莊觀行者竊人參卻說那三人穿林入裏，只見那獃子繃在樹上，聲聲叫喊，痛苦難禁。行者上前笑道：「好女婿呀，這早晚還不起來謝親，又不到師父處報喜，還在這裏賣解",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 1,
+      "id": "B003",
+      "pre": 5,
+      "yes": 4,
+      "post": 4,
+      "b": "1",
+      "quote": "B003 那八戒撮土焚香，望空禮拜。行者道：「你可認得那些菩薩麼？」八戒道：「我已此暈倒昏迷，眼花撩亂，那認得是誰？」行者把那簡帖兒遞與八戒。八戒見了是頌子，更加慚愧。沙僧笑道：「二哥有這般好處哩，感得四位菩薩來與你做親。」八戒道：「兄弟再莫題起，不當人子了。從今後，再也不敢妄為。就是累折",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 4,
+      "id": "B008",
+      "pre": 4,
+      "yes": 3,
+      "post": 3,
+      "b": "1",
+      "quote": "B008 可到﹔若論我走，一日也好走五十遭，還見日色﹔若論師父走，莫想，莫想。」唐僧道：「悟空，你說得幾時方可到？」行者道：「你自小時走到老，老了再小，老小千番也還難﹔只要你見性志誠，念念回首處，即是靈山。」沙僧道：「師兄，此間雖不是雷音，觀此景致，必有個好人居止。」行者道：「此言卻當。這裏決無邪祟，一定是個聖僧、仙輩之鄉，我們遊玩慢行。」不題。",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 5,
+      "id": "B014",
+      "pre": 3,
+      "yes": 2,
+      "post": 1,
+      "b": "0",
+      "quote": "B014 卻說唐僧四眾在山遊玩，忽抬頭，見那松篁一簇，樓閣數層。唐僧道：「悟空，你看那裏是甚麼去處？」行者看了道：「那所在不是觀宇，定是寺院。我們走動些，到那廂方知端的。」不一時，來於門首觀看，見那：松坡冷淡，竹徑清幽。往來白鶴送浮雲，上下猿猴時獻果。那門前池寬樹影長，",
+      "how": "auto"
+    }
+  ]
+}

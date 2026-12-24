@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><title>持久代码的边际收益 · CL Bench</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3.5vh 18px 30px;max-width:940px;font:15px/1.55 system-ui,sans-serif;color:#173036;background:#fcfcf9;font-variant-numeric:tabular-nums}
+header{color:#496166;font-size:12px;font-weight:bold;letter-spacing:1.5px}h1{font-size:clamp(22px,4vw,32px);margin:6px 0}p{color:#435660;margin:9px 0 16px;font-size:14px}
+nav,aside{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}nav{justify-content:space-between;margin:22px 0 14px}label,select{font:inherit}select{padding:5px 8px;border:1px solid #b4c3c6;border-radius:6px;background:white;color:inherit}section{overflow-x:auto}table{font-size:14px;border-collapse:collapse;width:100%;min-width:660px}td,th{text-align:right;padding:9px 6px;border-top:1px solid #d5dfde}th{font-weight:500;color:#576367}td:first-child,th:first-child{text-align:left}td:nth-child(2),td:nth-child(4){width:26%}tfoot td{border-top:2px solid #385055}
+.bar{display:flex;gap:8px;align-items:center;justify-content:flex-end;height:19px}.bar b{min-width:65px;font-weight:500}span,em{display:inline-block;background:#47659f;height:7px;border-radius:2px}.alt span,em.alt{background:#00816c}em{width:16px;margin:3px 5px 2px 0}small{display:block;line-height:1.8;color:#56646a;margin-top:14px}
+</style>
+<header>CONTINUAL LEARNING BENCH　/　BLIND SPECTRUM MONITORING</header>
+<h1>代码能否让下一轮更便宜？</h1>
+<p>同一组 90 次扫描按阶段内重排。每 15 次开启新会话，模型写好程序后，程序逐次接收当时可见的数据。第一窗两组共用，成本分别全额计入。</p>
+<nav><aside><div><em></em>RLM</div><div><em class="alt"></em>RLM + 持久代码</div></aside><aside><select aria-label="顺序">OPTIONS</select><label><input type="checkbox"> 排除每窗首题</label></aside></nav>
+PANELS
+<small>上蓝下绿。得分条以 100% 为满格，输出条按同行较大值缩放。原样沿用表示与上一窗口程序逐字节相同的次数。首题超时按零分计，排除首题仍保留模型成本。第四窗有三次子调用未返回。五种顺序共享数据，不能视作独立样本。</small>
+<script>
+const sel=document.querySelector('select'),toggle=document.querySelector('input')
+function render(){for(const p of document.querySelectorAll('section'))p.hidden=p.id!=='p'+sel.value+'d'+Number(toggle.checked)}
+document.onchange=render;render()
+</script></html>

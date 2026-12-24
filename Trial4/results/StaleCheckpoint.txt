@@ -1,0 +1,9 @@
+Checking StaleCheckpoint (negative/StaleCheckpoint.agda).
+negative/StaleCheckpoint.agda:8.57-61: error: [UnequalTerms]
+The terms
+  true
+and
+  false
+are not equal at type Bool
+when checking that the expression refl has type
+dirty mark branch ≡ false

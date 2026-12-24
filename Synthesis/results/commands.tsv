@@ -1,0 +1,95 @@
+id	index	status	find	matchStdout	command
+1M	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 A & @1:2'"
+1T	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 A & @1:2'"
+1D	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 A & @1:2' ; awk '/"'^--/{n++;next}{a[n]++}END{for(i in a) print i,a[i]}'"' data.txt"
+2M	1	0	0	1	/bin/zsh -lc "./kb run 'B #1:2 @1:2 A & @-2:-1 C -'"
+2T	1	0	0	1	/bin/zsh -lc "./kb run 'B #1:2 @1:2 A & @-2:-1 C -'"
+2D	1	0	0	1	/bin/zsh -lc "./kb run 'B #1:2 @1:2 A & @-2:-1 C -'"
+3M	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @-2:-1'"
+3T	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @-2:-1'"
+3D	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @-2:-1'"
+4M	1	0	0	1	/bin/zsh -lc "head -15 data.txt; ./kb run 'B C & #2:2 A - @1:3 @1:2'"
+4T	1	0	0	1	/bin/zsh -lc "./kb run 'B C & #2:2 A - @1:3 @1:2'"
+4D	1	0	0	1	/bin/zsh -lc "./kb run 'B C & #2:2 A - @1:3 @1:2'"
+5M	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:2 A & C - #1:2'"
+5T	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:2 A & C - #1:2'"
+5D	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:2 A & C - #1:2'"
+6M	1	0	0	1	/bin/zsh -lc "./kb run 'B @-2:-1 #1:2 A - C & @1:3:2'"
+6T	1	0	0	1	/bin/zsh -lc "./kb run 'B @-2:-1 #1:2 A - C & @1:3:2'"
+6D	1	0	0	1	/bin/zsh -lc "./kb run 'B @-2:-1 #1:2 A - C & @1:3:2'"
+11M	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 @1:2 @-2:-1 A &'; head -c 400 data.txt"
+11T	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 @1:2 @-2:-1 A &'"
+11S	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 @1:2 @-2:-1 A &'"
+11D	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 @1:2 @-2:-1 A &'"
+11H	1	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 @1:2 @-2:-1 A &'"
+12M	1	0	0	1	/bin/zsh -lc "./kb run 'B C & #1:2 @1:2 @1:3 A -'"
+12T	1	0	0	1	/bin/zsh -lc "./kb run 'B C & #1:2 @1:2 @1:3 A -'"
+12S	1	0	0	1	/bin/zsh -lc "./kb run 'B C & #1:2 @1:2 @1:3 A -'"
+12D	1	0	0	1	/bin/zsh -lc "./kb run 'B C & #1:2 @1:2 @1:3 A -'"
+12H	1	0	0	1	/bin/zsh -lc "./kb run 'B C & #1:2 @1:2 @1:3 A -'"
+13M	1	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'"
+13T	1	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'"
+13S	1	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'"
+13D	1	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'"
+13H	1	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'"
+14M	1	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+14T	1	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+14S	1	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+14D	1	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+14H	1	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+15M	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+15T	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+15S	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+15D	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+15H	1	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+16M	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 C - A - @1:2 #2:2'"
+16T	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 C - A - @1:2 #2:2'"
+16S	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 C - A - @1:2 #2:2'"
+16D	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 C - A - @1:2 #2:2'"
+16H	1	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 C - A - @1:2 #2:2'"
+x11T	1	0	0	0	/bin/zsh -lc "ls; head -c 900 data.txt; head -c 700 guide.md; cat bag.txt; ./kb run 'B A & C - #2:2 @1:2 @-2:-1'"
+x11T	2	0	0	0	/bin/zsh -lc 'head -c 500 examples.json; head -50 core.lade'
+x11T	3	0	0	1	/bin/zsh -lc 'for expr in "${(@f)$(python3 -B -c '"' import itertools,json def fit(p,e): s={i for i,x in enumerate(e[\"b\"]) if x==\"1\"} for d in p: if d==0:s={i for i in s if e[\"a\"][i]==\"1\"} elif d==3:s={i for i in s if e[\"c\"][i]==\"0\"} elif d==5:s=set(sorted(s)[1::2]) else:s={i for i in range(96) if any(i+j in s for j in ((1,2) if d==6 else (-1,-2)))} return s=={i for i,x in enumerate(e[\"y\"]) if x==\"1\"} es=json.load(open(\"examples.json\")) for p in itertools.permutations([0,3,5,6,8]): if all(fit(p,e) for e in es):print(\"B\",*[{0:\"A &\",3:\"C -\",5:\"#2:2\",6:\"@1:2\",8:\"@-2:-1\"}[i] for i in p]) ')}\"; do echo \""'$expr"; ./kb run "$expr"; done'
+x11D	1	0	1	0	/bin/zsh -lc './kb find; head -c 500 data.txt'
+x11D	2	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 @1:2 @-2:-1 A &'"
+x11P	1	0	1	0	/bin/zsh -lc './kb find'
+x11P	2	0	0	1	/bin/zsh -lc "./kb run 'B C - #2:2 @1:2 @-2:-1 A &'"
+x12T	1	0	0	0	/bin/zsh -lc "ls; head -c 900 guide.md; head -c 400 data.txt; ./kb run 'B A - C & #1:2 @1:2 @1:3'"
+x12T	2	0	0	1	/bin/zsh -lc "python3 -c 'import itertools,subprocess for p in itertools.permutations([\"A -\",\"C &\",\"#1:2\",\"@1:2\",\"@1:3\"]): s=\"B \"+\" \".join(p) r=subprocess.check_output([\"./kb\",\"run\",s],text=True) if \"3/3\" in r:print(s,r)'"
+x12D	1	0	1	0	/bin/zsh -lc 'cat bag.txt; ./kb find'
+x12D	2	0	0	1	/bin/zsh -lc "./kb run 'B C & #1:2 @1:2 @1:3 A -'; ./kb run 'B C & #1:2 @1:3 @1:2 A -'"
+x12P	1	0	1	0	/bin/zsh -lc './kb find'
+x12P	2	0	0	1	/bin/zsh -lc "./kb run 'B C & #1:2 @1:2 @1:3 A -' && ./kb run 'B C & #1:2 @1:3 @1:2 A -'"
+x13T	1	0	0	0	/bin/zsh -lc 'ls; head -c 500 data.txt; head -40 core.lade; cat bag.txt'
+x13T	2	0	0	0	/bin/zsh -lc "head -c 180 examples.json; grep -A10 'fn windowBits' lib.lade"
+x13T	3	0	0	0	/bin/zsh -lc "python3 -B - <<'PY' import itertools,json def test(p,e): s={i for i,x in enumerate(e['b']) if x=='1'} for d in p: if d in '03':s={i for i in s if e['a' if d=='0' else 'c'][i]==('1' if d=='0' else '0')} elif d=='5':s=set(sorted(s)[1::2]) else:s={i+j for i in s for j in ([-1,-2,-3] if d=='7' else [1,2]) if 0<=i+j<len(e['b'])} return s=={i for i,x in enumerate(e['y']) if x=='1'} es=json.load(open('examples.json')) for p in itertools.permutations('03578'): if all(test(p,e) for e in es): print(''.join(p)) PY"
+x13T	4	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'"
+x13D	1	0	1	0	/bin/zsh -lc 'cat bag.txt; ./kb find'
+x13D	2	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'"
+x13P	1	0	1	0	/bin/zsh -lc 'cat bag.txt; ./kb find'
+x13P	2	0	0	1	/bin/zsh -lc "./kb run 'B A & @1:3 #2:2 @-2:-1 C -'; head -c 350 data.txt"
+x14T	1	0	0	0	/bin/zsh -lc 'ls; cat bag.txt; head -c 800 data.txt; head -c 1000 guide.md; head -c 600 kb'
+x14T	2	0	0	0	/bin/zsh -lc "./kb run 'B A & C - #2:2 @1:2 @1:3'; tail -c 900 engine.mjs"
+x14T	3	0	0	0	/bin/zsh -lc "head -c 300 examples.json; grep -A12 'function candidates' engine.mjs; head -c 1300 core.lade"
+x14T	4	0	0	0	/bin/zsh -lc "node -e 'function perm(s){return s?[...s].flatMap(x=>perm(s.replace(x,\"\")).map(t=>x+t)):[\"\"]}console.log(require(\"./engine.mjs\").candidates(require(\"./examples.json\"),perm(\"03567\"),[]))'"
+x14T	5	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+x14D	1	0	1	0	/bin/zsh -lc './kb find'
+x14D	2	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+x14P	1	0	1	0	/bin/zsh -lc 'cat bag.txt; ./kb find'
+x14P	2	0	0	1	/bin/zsh -lc "./kb run 'B #2:2 @1:3 C - @1:2 A &'"
+x15T	1	0	0	0	/bin/zsh -lc 'ls; cat bag.txt; head -c 1000 data.txt; head -c 900 guide.md'
+x15T	2	0	0	0	/bin/zsh -lc "head -c 400 examples.json; ./kb run 'B A - C & #2:2 @1:3:2 @1:3'"
+x15T	3	0	0	0	/bin/zsh -lc "python3 -B -c ' import itertools,json def bits(s):return {i for i,v in enumerate(s) if v==\"1\"} def fit(p,a,b,c,y,**kw): a,b,c,y=map(bits,(a,b,c,y)) for op in p: if op==\"1\":b-=a elif op==\"2\":b&=c elif op==\"5\":b=set(sorted(b)[1::2]) else:b={i for i in range(95) if len(b&{i+1,i+2,i+3})>=(2 if op==\"9\" else 1)} return b==y es=json.load(open(\"examples.json\")) for p in itertools.permutations(\"12579\"): if all(fit(p,**e) for e in es):print(p)'"
+x15T	4	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+x15D	1	0	1	0	/bin/zsh -lc 'cat bag.txt; head -c 500 data.txt; ./kb find'
+x15D	2	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+x15P	1	0	1	0	/bin/zsh -lc './kb find'
+x15P	2	0	0	1	/bin/zsh -lc "./kb run 'B A - #2:2 C & @1:3:2 @1:3'"
+x16T	1	0	0	0	/bin/zsh -lc 'ls; cat bag.txt; head -c 1200 guide.md; head -c 700 data.txt'
+x16T	2	0	0	0	/bin/zsh -lc "./kb run 'B A - C - #2:2 @1:2 @1:3'; head -c 600 kb; head -c 500 source.txt"
+x16T	3	0	0	0	/bin/zsh -lc "node -e ' const fs=require(\"fs\"),e=require(\"./engine.mjs\"),s=fs.readFileSync(\"source.txt\",\"utf8\"),d=fs.readFileSync(\"data.txt\",\"utf8\") function go(p,a){if("'!a.length){if(e.cli(s,d,"",[],["run",p],"manual").includes("3/3"))console.log(p)}for(let x of a)go(p+" "+x,a.filter(y=>y!==x))} go("B",["A -","C -","#2:2","@1:2","@1:3"])'"'"
+x16T	4	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 A - C - @1:2 #2:2'"
+x16D	1	0	1	0	/bin/zsh -lc './kb find'
+x16D	2	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 A - C - @1:2 #2:2'"
+x16P	1	0	1	0	/bin/zsh -lc './kb find'
+x16P	2	0	0	1	/bin/zsh -lc "./kb run 'B @1:3 A - C - @1:2 #2:2'"

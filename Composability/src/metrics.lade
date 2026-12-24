@@ -1,0 +1,92 @@
+export data Run {
+ id:string, phase:string, step:number, book:string, arm:string, state:string, ok:number,
+ out:number, reason:number, input:number, uncached:number, ms:number, calls:number, failures:number,
+ query:number, ask:number, program:number, rank:number, volume:number
+}
+fn sum(rows:Run[],key:string):number {
+ let total:number=0;
+ for r in rows {
+  if key=="ok" {total=total+r.ok;}
+  if key=="full" && r.ok==5 {total=total+1;}
+  if key=="out" {total=total+r.out;}
+  if key=="reason" {total=total+r.reason;}
+  if key=="in" {total=total+r.input;}
+  if key=="uncached" {total=total+r.uncached;}
+  if key=="ms" {total=total+r.ms;}
+  if key=="calls" {total=total+r.calls;}
+  if key=="fail" {total=total+r.failures;}
+  if key=="query" && r.query>0 {total=total+1;}
+  if key=="ask" {total=total+r.ask;}
+  if key=="direct" && r.ask==1 && r.query==0 {total=total+1;}
+  if key=="rank" {total=total+r.rank;}
+  if key=="program" {total=total+r.program;}
+  if key=="bytes" {total=total+r.volume;}
+ }
+ total
+}
+export fn aggregate(data:Run[]):string[] {
+ const cols=["ok","full","out","reason","in","uncached","ms","calls","fail","query","ask","direct","rank","program","bytes"];
+ const rows=["phase\tbook\tarm\tstate\tsessions\t" ++ cols.join("\t")];
+ for phase in ["build","explore","confirm","editor","count","rank","all"] {
+  for book in ["both","B","C"] {
+   if phase=="all" && book!="both" {continue;}
+   const pick=data.filter((r)=>(phase=="all" || r.phase==phase) && (book=="both" || r.book==book));
+   for a in ["D","S","T","all"] {
+    for version in ["base","count","rank","all"] {
+     if (phase=="all")!=(version=="all") || (a=="all" && phase!="all") {continue;}
+     const selected=pick.filter((r)=>(r.arm==a || a=="all") && (r.state==version || version=="all"));
+     if selected.length==0 {continue;}
+     rows.push([phase,book,a,version,String(selected.length),cols.map((k)=>String(sum(selected,k))).join("\t")].join("\t"));
+    }
+   }
+  }
+ }
+ rows
+}
+export fn compare(data:Run[],phase:string,ids:number[]):string[] {
+ const rows:string[]=[];
+ for i in ids {
+   const all=data.filter((r)=>r.step==i && r.phase==phase);
+   const expected=if phase=="confirm" {3} else {6};
+   if all.length!=expected {continue;}
+   const arm=(a:string,v:string):number=>sum(all.filter((r)=>r.arm==a && r.state==v),"out");
+   const v=if phase=="confirm" {"base"} else {phase};
+   const vals=["D","S","T"].map((a)=>arm(a,v));
+   const initial=["D","S","T"].map((a)=>arm(a,"base"));
+   const gains=[0,1,2].map((j)=>initial[j]-vals[j]);
+   const count=all.filter((r)=>r.ok==5).length;
+   rows.push([phase,String(i),all[0].book,initial.map((x)=>String(x)).join("\t"),vals.map((x)=>String(x)).join("\t"),gains.map((x)=>String(x)).join("\t"),String(vals[0]<vals[1] && vals[0]<vals[2]),String(gains[0]>0),String(count),String(expected)].join("\t"));
+ }
+ rows
+}
+fn by(xs:Run[],a:string,v:string):Run[] {xs.filter((r)=>r.arm==a && r.state==v)}
+export fn gates(data:Run[]):string[] {
+ const labels=["phase\tbook\tDout\tSout\tTout\tDgain\tSgain\tTgain\tDextra\twins\tquality\tused\tpass"];
+ for phase in ["confirm","count","rank"] {
+   const confirm=phase=="confirm";
+   const version=if confirm {"base"} else {phase};
+   const xs=data.filter((r)=>r.phase==phase);
+   if xs.length!=(if confirm {24} else {36}) {continue;}
+   let both=true;
+   for b in ["B","C","both"] {
+    const part=xs.filter((r)=>b=="both" || r.book==b);
+    const d=by(part,"D",version);const s=by(part,"S",version);const t=by(part,"T",version);
+    const out=sum(d,"out");const os=sum(s,"out");const ot=sum(t,"out");
+    const gains=["D","S","T"].map((a)=>sum(by(part,a,"base"),"out")-sum(by(part,a,version),"out"));
+    const extra=gains[0]-Math.max(gains[1],gains[2]);
+    let wins=0;
+    for job in d {
+      const pair=part.filter((r)=>r.step==job.step);
+      const cheaper=if confirm {job.out<Math.min(sum(by(pair,"S",version),"out"),sum(by(pair,"T",version),"out"))} else {job.out<sum(by(pair,"D","base"),"out")};
+      if cheaper {wins=wins+1;}
+    }
+    const quality=["ok","full"].filter((k)=>sum(d,k)<Math.max(sum(s,k),sum(t,k)) || sum(d,k)<sum(by(part,"D","base"),k)).length==0;
+    const used=if confirm {sum(d,"ask")>0} else if phase=="rank" {sum(d,"rank")>0} else {sum(d,"program")>0};
+    const direction=if confirm {out<Math.min(os,ot)} else {extra>0};
+    if b!="both" {both=both && used && direction;}
+    const overall=quality && both && (if confirm {wins>=7 && 5*out<=4*Math.min(os,ot)} else {wins>=5 && out<Math.min(os,ot)});
+    labels.push([phase,b,String(out),String(os),String(ot),gains.map((x)=>String(x)).join("\t"),String(extra),String(wins),String(quality),String(used),if b=="both" {String(overall)} else {"-"}].join("\t"));
+   }
+ }
+ labels
+}

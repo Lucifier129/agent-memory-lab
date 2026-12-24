@@ -1,0 +1,1 @@
+Lade 支持 fn、const/let、if/else、while、for x in xs、return、break、continue、xs.push(v)、.length、.includes(x)、.split("\t")、.slice(i,j)、.join(",")、Number(s)、String(n)。字符串相加用 ++。函数末表达式隐式返回。无正则、无传统 for、match 是保留字，不能在闭包捕获后修改变量。需要时用 let i:number=0。自定义函数必须声明参数及返回类型。用 ./ladec policy.lade --check 或 ./answer 测试。

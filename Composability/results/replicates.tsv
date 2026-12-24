@@ -1,0 +1,13 @@
+id	oldCorrect	repeatCorrect	oldOut	repeatOut	oldCalls	repeatCalls	CLI	rankOperator
+22baseD	0	5	884	281	0	3	1	0
+22baseS	5	5	447	498	2	2	0	0
+22baseT	5	5	454	475	2	2	0	0
+22countD	5	5	278	332	3	3	1	0
+22countS	5	5	487	450	2	2	0	0
+22countT	5	5	501	467	2	2	0	0
+31baseD	5	5	610	329	3	2	0	0
+31baseS	5	5	318	358	2	2	0	0
+31baseT	5	5	338	463	2	2	0	0
+31rankD	5	5	320	499	2	2	0	0
+31rankS	0	5	993	310	0	6	0	0
+31rankT	5	5	411	497	3	2	0	0

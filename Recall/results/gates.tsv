@@ -1,0 +1,17 @@
+base	gate	M	baseline	pass
+T	mainOutput	3102	10618	true
+T	confirmedExact	108	108	true
+T	pairedWins	12	12	true
+T	B	799	3947	true
+T	C	763	3766	true
+T	v2	761	3819	true
+T	v3	801	3894	true
+T	repeat	544	2780	true
+F	mainOutput	3102	5466	true
+F	confirmedExact	108	108	true
+F	pairedWins	12	12	true
+F	B	799	2255	true
+F	C	763	2592	true
+F	v2	761	1987	true
+F	v3	801	2860	true
+F	repeat	544	2202	true

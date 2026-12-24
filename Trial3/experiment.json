@@ -1,0 +1,13 @@
+{
+  "machine":"macOS arm64, Node 24.22.1, Agda 2.9.0 --safe --guardedness --erasure --without-K, JS backend. Lade compiler from working checkout.",
+  "client":"Codex CLI 0.180.0-alpha.5, local default gpt-6.3-astra, low effort, fresh session per backend. One identical tool observation per session, 12 questions per arm, NOT part of tool timings.",
+  "corpus":"Trial2's independent chain.lade. Checkpoint 22/1/7 in Wuzhuang Temple. Hypothetical operations drop, rise, pick. Three seeded paths 107, 859, 2027, sampled at nested lengths. No narrative truth claim.",
+  "R":"Always replay the externally supplied sequence via a loop of Agda plain steps, then try one action. No speculative history copies.",
+  "I":"Retain Stock, execute one plain step per live action.",
+  "P":"Carry Cont h, apply Agda push. Proof and history index erased. JS adapter is a trusted boundary. No stored standalone proof token.",
+  "throughput":"Warmup 12 cycles at 1024. At each n, 3 paths x 9 repetitions, rotation of arm order, median of time per operation across 27 batches. Successful sibling appends from an already prepared prefix. Append includes replay for R, transition and checksum. Restore starts at root using a predecoded log. Neither includes tool startup, file I/O, generating inputs or storing the log. See repetition counts in timing.tsv. Time via hrtime.bigint, nanoseconds.",
+  "typecheck":"Seven clean Agda project source checks, no project interfaces. Standard library interfaces may be cached. Includes CLI launch. Separate from hot path.",
+  "reliability":"Every length and seed: 3 verbs x quantities 0..24 and one more call after each success, compared to Trial2 oracle. Silent edit: [drop2,rise2] changed to [rise2,drop2], same suffix and length. Previous continuation still corresponds to the original version. No revision notification by design. Restore replays. Valid equivalent histories are also checked.",
+  "storage":"Separate writer and reader processes, in both cases one process handles all files. Data = claimed stock and full operation sequence. Clean, same-length invalid history, or stale total-preserving stock. Compares stock after replay. Checks provided examples, not authentication of input. No assumption of a trusted persisted checkpoint.",
+  "offline_from_lade_root":"bash /absolute/path/Trial3/replay.sh [--measure]"
+}

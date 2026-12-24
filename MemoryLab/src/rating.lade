@@ -1,0 +1,33 @@
+import {choose} from "./policy";
+fn median(ns:number[]):number {
+  ns.sort((x,y)=>x-y);
+  const i=Math.floor(ns.length/2);
+  if ns.length%2==1 {return ns[i];}
+  return (ns[i-1]+ns[i])/2;
+}
+export fn assess(rows:string[]):string[] {
+  const cells:string[]=[];
+  const records=rows.map((r)=>r.split("\t"));
+  for r in records {
+    const key=[r[0],r[2],r[3],r[4]].join("\t");
+    if !cells.includes(key) {cells.push(key);}
+  }
+  const out=["n\tposition\tgap\tprobes\thorizon\tF_ns\tK_ns\tD_ns\tchoice\tbest\tratio\tpass"];
+  for key in cells {
+    const x=key.split("\t");
+    const group=records.filter((r)=>r[0]==x[0] && r[2]==x[1] && r[3]==x[2] && r[4]==x[3]);
+    for h in [1,64] {
+      const nanos:number[]=[];
+      const arms=["F","K","D"];
+      for a in arms {
+        const data=group.filter((r)=>r[6]==a);
+        nanos.push(median(data.map((r)=>Number(r[9])+Number(r[8])/h)));
+      }
+      const winner=choose(Number(x[0]),Number(x[2]),Number(x[3]),x[1],h);
+      const best=Math.min(nanos[0], Math.min(nanos[1],nanos[2]));
+      const ratio=nanos[arms.indexOf(winner)]/best;
+      out.push([key,String(h),String(nanos[0]),String(nanos[1]),String(nanos[2]),winner,arms[nanos.indexOf(best)],String(ratio),String(ratio<=1.25)].join("\t"));
+    }
+  }
+  out
+}

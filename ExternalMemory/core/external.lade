@@ -1,0 +1,30 @@
+import {mean} from "./cost";
+export data External {system:string,phase:string,idx:number,raw:number,filtered:number,changed:number,better:number,worse:number}
+fn result(name:string,rs:External[]):string {
+ const a=mean(rs.map((r)=>r.raw));const b=mean(rs.map((r)=>r.filtered));
+ let plus:number=0;let minus:number=0;let modified:number=0;
+ for r in rs {plus=plus+r.better;minus=minus+r.worse;modified=modified+r.changed;}
+ [name,String(rs.length),String(a),String(b),String(b-a),String(modified),String(plus),String(minus)].join("\t")
+}
+export fn overall(xs:External[],systems:string[]):string[] {
+ const t=["system\tn\tasPublished\tobservedOnly\tdelta\tchangedScans\tbetterScans\tworseScans"];
+ for phase in ["run","baseline"] {
+  const av:External[]=[];
+  for system in systems {
+   const s=xs.filter((r)=>r.system==system && r.phase==phase);
+   if s.length>0 {
+    t.push(result(phase ++ "/" ++ system,s));
+    const a=mean(s.map((r)=>r.raw));const b=mean(s.map((r)=>r.filtered));
+    av.push(External{system:system,phase:phase,idx:0,raw:a,filtered:b,changed:0,better:0,worse:0});
+   }
+  }
+  if av.length>0 {
+   t.push(result(phase ++ "/pooled",xs.filter((r)=>r.phase==phase)));
+   const y=av.filter((r)=>r.filtered>r.raw+0.0000001).length;
+   const n=av.filter((r)=>r.filtered<r.raw-0.0000001).length;
+   const pass=mean(av.map((r)=>r.filtered-r.raw))>0 && y*2>av.length;
+   t.push(result(phase ++ "/macro:+" ++ String(y) ++ "/-" ++ String(n) ++ "/pass=" ++ String(pass),av).split("\t").slice(0,5).join("\t") ++ "\t-\t-\t-");
+  }
+ }
+ t
+}

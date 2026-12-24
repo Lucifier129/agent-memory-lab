@@ -1,0 +1,39 @@
+import {Task,bit,keep,original,possibilities} from "./index";
+import {State,add} from "./state";
+import {support,resume} from "./memory";
+import {plan} from "./control";
+import {entropy} from "./oracle";
+export fn replay(t:Task,raw:string,known:string[],strategy:(ids:string[],worlds:string[])=>number,mode:string):State {
+ let s=resume(t.card,known);
+ while s.answer=="" {
+  const j=if mode=="balanced" || mode=="first" {plan(s.values,t.card.ids.length,mode)} else {strategy(t.card.ids,s.values)};
+  s=add(t.card,s,j,original(raw,t.card.ids[j]));
+ }
+ if s.answer!=t.truth {throw Error("wrong index");}
+ s
+}
+export fn counterexamples(id:string,t:Task,known:string[],solution:State):string[] {
+ const out:string[]=[];
+ let s=resume(t.card,known);let i=0;
+ for e in solution.log {
+  const opposite=if e.b=="1" {"0"} else {"1"};
+  const falseOnes=keep(s.values,e.j,opposite);
+  let best:number=0;let j=0;
+  for col in t.card.ids {best=Math.max(best,entropy(e.pre,possibilities(s.values,j)));j=j+1;}
+  const score=entropy(e.pre,e.yes);
+  if falseOnes.length!=e.pre-e.post || falseOnes.length==0 {throw Error("no refutation");}
+  s=add(t.card,s,e.j,e.quote);
+  if s.values.includes(falseOnes[0]) || !s.values.includes(t.truth) {throw Error("bad refutation");}
+  i=i+1;
+  out.push([id,String(i),t.book,t.card.name,e.id,String(e.pre),String(e.yes),String(score),String(best),String(Math.abs(score-best)<0.000001),falseOnes[0],opposite,e.b,String(e.post),String(e.pre-e.post),e.quote].join("\t"));
+ }
+ out
+}
+export fn metrics(t:Task,mode:string,version:string,known:string[],history:string[],s:State):string {
+ const sources=support(t,known,history);
+ const initial=resume(t.card,[]);
+ const remaining=resume(t.card,known);
+ const r=remaining.values.length;
+ const old=initial.values.length;
+ return [t.leaf,String(t.id),t.book,t.card.name,version,mode,String(old),String(r),String(sources.length),String(sources.filter((x)=>x.includes("directly")).length),String(s.log.length),s.log.map((x)=>x.id).join(","),s.answer].join("\t");
+}

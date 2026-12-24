@@ -1,0 +1,7 @@
+{
+ "upstream":"letta-ai/frontiermemory@475c3b4722daea2ceb7ce4154631106bd192fc51",
+ "revision":"v1.2",
+ "purpose":"Local paired ablation only. One fresh memory generated from 800 trajectories with Codex and a depth-one inference tool. One fixed memory per arm across 15 downstream tasks. A retains exact source as literal text in Markdown, B exposes the same source at its original path. Both include the original index and other knowledge. A can rebuild programs. Native Codex task agents, fixed effort, 3 attempts each. No cross-target feedback, no per-task memory edits. This separates direct access from retrieval, not access to information. Derived A is not a leaderboard submission.",
+ "gates":"No positive result without a program and actual child inference. Require verifier rewards for all 45 trials per arm, official score, correct digest per trial, identical effort, model and task set. Invalid trials are not scored. A positive screen requires >=3 additional successes at <=105% output or >=20% output savings without fewer successes. Also require improvements to be spread across at least three tasks for the quality branch. Include full generation output for both sides. Keep derivation costs separate. No uploads or publication.",
+ "scope":"Complete Harbor jobs are required. Dry runs and official smoke artifacts validate interfaces only. Summaries are local. Usage includes all archived subcalls. Tool failure or absent usage prevents cost conclusions."
+}

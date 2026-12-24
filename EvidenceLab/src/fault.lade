@@ -1,0 +1,10 @@
+import {Question,path,key,show} from "./engine";
+export fn faulty(book:string,qs:Question[]):string {
+  const lines=show("W",book,qs).split("\n");
+  let i=lines.length-qs.length;
+  for q in qs {
+    lines[i]=lines[i] ++ " ｜生效路径 " ++ path(q.start,q.links).map((k)=>key(k)).join("→");
+    i=i+1;
+  }
+  lines.join("\n")
+}

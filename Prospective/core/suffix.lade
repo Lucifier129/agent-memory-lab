@@ -1,0 +1,34 @@
+import {Outcome} from "./report";
+import {mean} from "./cost";
+fn row(xs:Outcome[],ids:number[],name:string):string {
+ const values:number[]=[];const stale:number[]=[];const live:number[]=[];
+ let up=0;let down=0;let used=0;
+ for i in ids {
+  const t=xs.filter((x)=>x.i==i);
+  const start=t.filter((x)=>x.label=="rule")[0].k*15;
+  const a=t.filter((x)=>x.label=="rule");
+  const b=t.filter((x)=>x.label=="repeat");
+  const c=t.filter((x)=>x.label=="B");
+  if a.length!=90 || b.length!=90 || c.length!=90 {throw Error("Incomplete pair");}
+  let gain:number=0;
+  for r in a {
+   const j=r.scan-1;
+   if j<start {
+    if r.reward!=b[j].reward || r.reward!=c[j].reward {throw Error("History mismatch");}
+   } else {
+    gain=gain+r.reward-b[j].reward;
+    values.push(r.reward);stale.push(b[j].reward);live.push(c[j].reward);
+   }
+  }
+  if start<90 {used=used+1;}
+  if gain>0.000001 {up=up+1;}
+  if gain< -0.000001 {down=down+1;}
+ }
+ [name,String(values.length),String(mean(stale)),String(mean(values)),String(mean(live)),String(mean(values)-mean(stale)),String(mean(live)-mean(values)),String(up),String(down),String(used-up-down)].join("\t")
+}
+export fn suffix(xs:Outcome[]):string[] {
+ const ids:number[]=[5,6,7,8,9];
+ const out=["order\tpostCutScans\trepeat\trunProgram\trefresh\trunMinusRepeat\trefreshMinusRun\twins\tlosses\tties",row(xs,ids,"pooled")];
+ for i in ids {out.push(row(xs,[i],String(i)));}
+ out
+}

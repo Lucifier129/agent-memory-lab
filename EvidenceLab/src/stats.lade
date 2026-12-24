@@ -1,0 +1,32 @@
+export fn summaries(data:string):string {
+  const lines=data.trim().split("\n");
+  const out=["stage\tbook\tarm\tbatches\tn\tactor\tref\texact\tfalseClaim\tabstain\tstale\tinputs\tcached\toutputs\tthinking\tms\tuncached\tnonReasoningOut"];
+  const rows=lines.slice(1).map((s)=>s.split("\t"));
+  for stage in ["explore","confirm","extension","transfer","all"] {
+    for name in ["all","A","B","C"] {
+      for arm in ["W","C","S","M","T","all"] {
+        const slice=rows.filter((x)=>(stage=="all" || x[0]==stage) && (name=="all" || x[2]==name) && (arm=="all" || x[5]==arm));
+        if slice.length==0 {continue;}
+        const sums:number[]=[];
+        let i=6;
+        while i<=16 {
+          let sum:number=0;
+          for x in slice {sum=sum+Number(x[i]);}
+          sums.push(sum);i=i+1;
+        }
+        out.push([stage,name,arm,String(slice.length),String(12*slice.length),sums.map((x)=>String(x)).join("\t"),String(sums[6]-sums[7]),String(sums[8]-sums[9])].join("\t"));
+      }
+    }
+  }
+  out.join("\n") ++ "\n"
+}
+export fn paired(data:string):string {
+  const rows=data.trim().split("\n").slice(1).map((s)=>s.split("\t"));
+  const out=["stage\tround\tbook\tbase\tCminusBaseExact\tinputsSaved\tuncachedSaved\toutputsSaved\treasoningSaved\tmsSaved\toutputSavingPercent\tatLeast25"];
+  for x in rows.filter((a)=>a[5]=="C") {
+    const y=rows.filter((a)=>a[1]==x[1] && (a[5]=="W" || a[5]=="T"))[0];
+    const diff=(i:number):number=>Number(y[i])-Number(x[i]);
+    out.push([x[0],x[1],x[2],y[5],String(0-diff(8)),String(diff(12)),String(diff(12)-diff(13)),String(diff(14)),String(diff(15)),String(diff(16)),String(diff(14)*100/Number(y[14])),String(4*diff(14)>=Number(y[14]))].join("\t"));
+  }
+  out.join("\n") ++ "\n"
+}

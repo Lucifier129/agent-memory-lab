@@ -1,0 +1,38 @@
+fn total(rows:string[][],column:number):number {
+ let s:number=0;
+ for r in rows {s=s+Number(r[column]);}
+ s
+}
+export fn gate(table:string,paired:string):string[] {
+ const results=table.trim().split("\n").slice(1).map((s)=>s.split("\t"));
+ const pairs=paired.trim().split("\n").slice(1).map((s)=>s.split("\t")).filter((r)=>Number(r[1])>=7 && Number(r[1])<=10);
+ const n=pairs.filter((r)=>r[10]=="true").length;
+ const out=["criterion\tobserved\tpass"];
+ let pass=true;
+ for a in ["T","F"] {
+  for b in ["B","C","both"] {
+    const cols=results.filter((r)=>r[0]=="confirm" && r[1]==b);
+    const p=cols.filter((r)=>r[2]=="P")[0];const control=cols.filter((r)=>r[2]==a)[0];
+    const gain=Number(control[6])-Number(p[6]);
+    const ok=if b=="both" {Number(p[4])>=Number(control[4]) && Number(p[5])>=Number(control[5]) && (a!="T" || gain*5>=Number(control[6]))} else {gain>0 && Number(p[12])>0};
+    out.push(["vs " ++ a ++ " " ++ b,String(gain),String(ok)].join("\t"));pass=pass && ok;
+  }
+ }
+ const removed=results.filter((r)=>r[0]=="probe" && r[1]=="both");
+ const d=removed.filter((r)=>r[2]=="D")[0];const p=removed.filter((r)=>r[2]=="P")[0];
+ const ok=Number(d[6])>Number(p[6]) && Number(d[4])<=Number(p[4]);
+ out.push(["D minus P",String(Number(d[6])-Number(p[6])),String(ok)].join("\t"));
+ out.push(["cheaper than both",String(n),String(n>=7)].join("\t"));
+ out.push(["local reuse","8 held-out pairs",String(pass && n>=7 && ok)].join("\t"));
+ out
+}
+export fn ledger(data:string):string[] {
+ const rows=data.trim().split("\n").slice(1).map((s)=>s.split("\t"));
+ const lines=["category\tsessions\tusagePresent\tinput\toutput\tuncached\treasoning"];
+ for tag in ["author","P","T","D","F","fork","consolidate","packaged","valid","excluded","all"] {
+  const group=rows.filter((x)=>x[1]==tag || tag=="all" || (tag=="valid" && x[1]!="excluded"));
+  const priced=group.filter((r)=>r.length==6 && r[2]!="");
+  lines.push([tag,String(group.length),String(priced.length),String(total(priced,2)),String(total(priced,3)),String(total(priced,4)),String(total(priced,5))].join("\t"));
+ }
+ lines
+}

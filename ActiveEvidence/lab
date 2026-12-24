@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+const fs=require('node:fs'),{execFileSync}=require('node:child_process')
+const {add,start,show,summary}=require('./state.mjs')
+const read=p=>fs.readFileSync(p,'utf8')
+const card=JSON.parse(read('card.json'))
+const [action,...args]=process.argv.slice(2)
+let s=start(card)
+if(fs.existsSync('evidence.jsonl'))for(const line of read('evidence.jsonl').trim().split('\n').filter(Boolean)){
+ const q=JSON.parse(line)
+ s=add(card,s,q.j,q.quote)
+}
+function query(j,how,skip){
+ if(s.answer)return
+ if(!Number.isInteger(j)||j<0||j>=card.ids.length)throw Error('Invalid column '+j)
+ if(skip&&s.values.every(x=>x[j]===s.values[0][j]))return
+ const row=read('../book.txt').split('\n').find(x=>x.startsWith(card.ids[j]+' '))
+ s=add(card,s,j,row)
+ const step=s.log.at(-1)
+ fs.appendFileSync('evidence.jsonl',JSON.stringify({...step,how})+'\n')
+ console.log(summary(step,card.name))
+}
+if(action==='auto'){
+ execFileSync('./ladec',['policy.lade','--target','ts','--out-dir','out'],{stdio:['ignore','ignore','inherit']})
+ const {choose}=require('./out/policy.ts')
+ while(!s.answer)query(choose([...card.ids],[...s.values]),'auto',false)
+}else if(action==='ask')for(const id of args)query(card.ids.indexOf(id),'ask',true)
+else if(action!=='state')throw Error("use state, auto or ask B...")
+console.log(show(card,s,action!=='auto'))

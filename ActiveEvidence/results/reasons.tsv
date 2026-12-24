@@ -1,0 +1,541 @@
+job	book	name	block	value	origin	minimalPremisesGivenCounts
+train1	A	行者	B001	0	read	
+train1	A	行者	B003	1	read	
+train1	A	行者	B004	1	counts	
+train1	A	行者	B007	1	counts	
+train1	A	行者	B008	1	read	
+train1	A	行者	B014	0	read	
+train1	A	行者	B016	1	current	B001=0(read),B014=0(read)
+train1	A	行者	B020	1	current	B001=0(read),B014=0(read)
+train1	A	行者	B021	0	counts	
+train1	A	行者	B028	0	read	
+train1	A	行者	B029	1	current	B028=0(read)
+train1	A	行者	B030	0	counts	
+train2	A	八戒	B016	1	counts	
+train2	A	八戒	B020	1	read	
+train2	A	八戒	B022	0	read	
+train2	A	八戒	B028	0	read	
+train2	A	八戒	B029	1	current	B022=0(read),B028=0(read)
+train2	A	八戒	B030	1	current	B022=0(read),B028=0(read)
+train2	A	八戒	B031	0	counts	
+train2	A	八戒	B042	0	counts	
+train2	A	八戒	B043	0	counts	
+train2	A	八戒	B044	0	counts	
+train2	A	八戒	B045	1	read	
+train2	A	八戒	B046	0	read	
+train2	A	八戒	B051	1	current	B046=0(read)
+train2	A	八戒	B054	1	current	B046=0(read)
+train2	A	八戒	B055	0	read	
+train2	A	八戒	B056	1	current	B055=0(read)
+train3	A	三藏	B020	1	read	
+train3	A	三藏	B021	0	read	
+train3	A	三藏	B023	0	counts	
+train3	A	三藏	B024	1	read	
+train3	A	三藏	B025	0	current	B024=1(read)
+train3	A	三藏	B026	1	counts	
+train3	A	三藏	B050	1	counts	
+train3	A	三藏	B051	0	read	
+train3	A	三藏	B054	1	current	B051=0(read)
+train3	A	三藏	B055	1	read	
+train3	A	三藏	B060	0	current	B055=1(read)
+train3	A	三藏	B063	1	current	B021=0(read)
+train4	A	行者	B082	0	read	
+train4	A	行者	B083	1	read	
+train4	A	行者	B086	0	current	B083=1(read)
+train4	A	行者	B087	1	read	
+train4	A	行者	B088	0	read	
+train4	A	行者	B089	1	read	
+train4	A	行者	B090	1	read	
+train4	A	行者	B091	1	read	
+train4	A	行者	B092	0	read	
+train4	A	行者	B094	1	read	
+train4	A	行者	B095	0	read	
+train4	A	行者	B096	1	current	B092=0(read),B095=0(read)
+train4	A	行者	B098	1	current	B092=0(read),B095=0(read)
+train4	A	行者	B099	0	counts	
+train4	A	行者	B100	0	counts	
+train4	A	行者	B101	0	current	B087=1(read),B089=1(read),B090=1(read),B091=1(read)
+train5	A	八戒	B064	0	read	
+train5	A	八戒	B065	0	read	
+train5	A	八戒	B067	1	read	
+train5	A	八戒	B068	0	read	
+train5	A	八戒	B069	1	read	
+train5	A	八戒	B070	0	read	
+train5	A	八戒	B072	0	read	
+train5	A	八戒	B083	1	current	B070=0(read),B072=0(read),B090=0(read)
+train5	A	八戒	B089	1	read	
+train5	A	八戒	B090	0	read	
+train5	A	八戒	B091	1	current	B090=0(read)
+train5	A	八戒	B093	1	current	B090=0(read)
+train6	A	行者	B113	1	counts	
+train6	A	行者	B115	0	read	
+train6	A	行者	B116	1	current	B115=0(read)
+train6	A	行者	B117	1	current	B115=0(read)
+train6	A	行者	B118	1	counts	
+train6	A	行者	B122	1	counts	
+train6	A	行者	B123	1	counts	
+train6	A	行者	B128	0	counts	
+train6	A	行者	B131	0	counts	
+train6	A	行者	B132	0	counts	
+train6	A	行者	B135	0	counts	
+train6	A	行者	B137	0	read	
+train6	A	行者	B138	1	current	B137=0(read)
+train6	A	行者	B139	1	current	B137=0(read)
+train6	A	行者	B140	1	current	B137=0(read)
+train6	A	行者	B143	0	counts	
+q11-T	B	行者	B005	1	read	
+q11-T	B	行者	B006	0	read	
+q11-T	B	行者	B007	1	current	B022=1(read)
+q11-T	B	行者	B018	0	read	
+q11-T	B	行者	B019	1	read	
+q11-T	B	行者	B020	1	read	
+q11-T	B	行者	B021	0	current	B019=1(read),B020=1(read),B022=1(read)
+q11-T	B	行者	B022	1	read	
+q11-T	B	行者	B023	0	current	B022=1(read)
+q11-T	B	行者	B024	1	read	
+q11-T	B	行者	B025	0	read	
+q11-T	B	行者	B026	1	current	B006=0(read),B025=0(read)
+q11-1	B	行者	B005	1	read	
+q11-1	B	行者	B006	0	read	
+q11-1	B	行者	B007	1	read	
+q11-1	B	行者	B018	0	read	
+q11-1	B	行者	B019	1	read	
+q11-1	B	行者	B020	1	read	
+q11-1	B	行者	B021	0	current	B007=1(read),B019=1(read),B020=1(read)
+q11-1	B	行者	B022	1	current	B007=1(read)
+q11-1	B	行者	B023	0	current	B007=1(read)
+q11-1	B	行者	B024	1	read	
+q11-1	B	行者	B025	0	read	
+q11-1	B	行者	B026	1	current	B006=0(read),B025=0(read)
+q11-3	B	行者	B005	1	read	
+q11-3	B	行者	B006	0	read	
+q11-3	B	行者	B007	1	current	B022=1(read)
+q11-3	B	行者	B018	0	read	
+q11-3	B	行者	B019	1	read	
+q11-3	B	行者	B020	1	read	
+q11-3	B	行者	B021	0	current	B019=1(read),B020=1(read),B022=1(read)
+q11-3	B	行者	B022	1	read	
+q11-3	B	行者	B023	0	current	B022=1(read)
+q11-3	B	行者	B024	1	read	
+q11-3	B	行者	B025	0	read	
+q11-3	B	行者	B026	1	current	B006=0(read),B025=0(read)
+q11-6	B	行者	B005	1	read	
+q11-6	B	行者	B006	0	read	
+q11-6	B	行者	B007	1	read	
+q11-6	B	行者	B018	0	read	
+q11-6	B	行者	B019	1	read	
+q11-6	B	行者	B020	1	read	
+q11-6	B	行者	B021	0	current	B007=1(read),B019=1(read),B020=1(read)
+q11-6	B	行者	B022	1	current	B007=1(read)
+q11-6	B	行者	B023	0	current	B007=1(read)
+q11-6	B	行者	B024	1	read	
+q11-6	B	行者	B025	0	read	
+q11-6	B	行者	B026	1	current	B006=0(read),B025=0(read)
+q12-T	C	行者	B062	1	read	
+q12-T	C	行者	B063	0	read	
+q12-T	C	行者	B064	0	read	
+q12-T	C	行者	B066	1	read	
+q12-T	C	行者	B068	0	counts	
+q12-T	C	行者	B069	0	counts	
+q12-T	C	行者	B070	0	counts	
+q12-T	C	行者	B072	0	current	B066=1(read)
+q12-T	C	行者	B073	0	current	B066=1(read)
+q12-T	C	行者	B074	0	current	B066=1(read)
+q12-T	C	行者	B075	0	read	
+q12-T	C	行者	B076	1	current	B075=0(read)
+q12-1	C	行者	B062	1	read	
+q12-1	C	行者	B063	0	read	
+q12-1	C	行者	B064	0	read	
+q12-1	C	行者	B066	1	read	
+q12-1	C	行者	B068	0	counts	
+q12-1	C	行者	B069	0	counts	
+q12-1	C	行者	B070	0	counts	
+q12-1	C	行者	B072	0	current	B066=1(read)
+q12-1	C	行者	B073	0	current	B066=1(read)
+q12-1	C	行者	B074	0	current	B066=1(read)
+q12-1	C	行者	B075	0	read	
+q12-1	C	行者	B076	1	current	B075=0(read)
+q12-3	C	行者	B062	1	read	
+q12-3	C	行者	B063	0	read	
+q12-3	C	行者	B064	0	read	
+q12-3	C	行者	B066	1	read	
+q12-3	C	行者	B068	0	counts	
+q12-3	C	行者	B069	0	counts	
+q12-3	C	行者	B070	0	counts	
+q12-3	C	行者	B072	0	read	
+q12-3	C	行者	B073	0	current	B066=1(read)
+q12-3	C	行者	B074	0	read	
+q12-3	C	行者	B075	0	read	
+q12-3	C	行者	B076	1	current	B075=0(read)
+q12-6	C	行者	B062	1	read	
+q12-6	C	行者	B063	0	read	
+q12-6	C	行者	B064	0	read	
+q12-6	C	行者	B066	1	read	
+q12-6	C	行者	B068	0	counts	
+q12-6	C	行者	B069	0	counts	
+q12-6	C	行者	B070	0	counts	
+q12-6	C	行者	B072	0	current	B066=1(read)
+q12-6	C	行者	B073	0	current	B066=1(read)
+q12-6	C	行者	B074	0	current	B066=1(read)
+q12-6	C	行者	B075	0	read	
+q12-6	C	行者	B076	1	current	B075=0(read)
+q13-T	B	行者	B018	0	read	
+q13-T	B	行者	B019	1	read	
+q13-T	B	行者	B020	1	read	
+q13-T	B	行者	B021	0	current	B019=1(read),B020=1(read)
+q13-T	B	行者	B022	1	read	
+q13-T	B	行者	B023	0	current	B022=1(read)
+q13-T	B	行者	B024	1	read	
+q13-T	B	行者	B025	0	current	B024=1(read)
+q13-T	B	行者	B026	1	read	
+q13-T	B	行者	B028	1	read	
+q13-T	B	行者	B029	0	current	B026=1(read),B028=1(read)
+q13-T	B	行者	B030	0	current	B024=1(read)
+q13-1	B	行者	B018	0	read	
+q13-1	B	行者	B019	1	read	
+q13-1	B	行者	B020	1	read	
+q13-1	B	行者	B021	0	current	B019=1(read),B020=1(read)
+q13-1	B	行者	B022	1	read	
+q13-1	B	行者	B023	0	current	B022=1(read)
+q13-1	B	行者	B024	1	read	
+q13-1	B	行者	B025	0	current	B024=1(read)
+q13-1	B	行者	B026	1	read	
+q13-1	B	行者	B028	1	read	
+q13-1	B	行者	B029	0	current	B026=1(read),B028=1(read)
+q13-1	B	行者	B030	0	current	B024=1(read)
+q13-3	B	行者	B018	0	read	
+q13-3	B	行者	B019	1	read	
+q13-3	B	行者	B020	1	read	
+q13-3	B	行者	B021	0	current	B019=1(read),B020=1(read)
+q13-3	B	行者	B022	1	read	
+q13-3	B	行者	B023	0	current	B022=1(read)
+q13-3	B	行者	B024	1	read	
+q13-3	B	行者	B025	0	current	B024=1(read)
+q13-3	B	行者	B026	1	read	
+q13-3	B	行者	B028	1	read	
+q13-3	B	行者	B029	0	current	B026=1(read),B028=1(read)
+q13-3	B	行者	B030	0	current	B024=1(read)
+q13-6	B	行者	B018	0	read	
+q13-6	B	行者	B019	1	read	
+q13-6	B	行者	B020	1	read	
+q13-6	B	行者	B021	0	current	B019=1(read),B020=1(read)
+q13-6	B	行者	B022	1	read	
+q13-6	B	行者	B023	0	current	B022=1(read)
+q13-6	B	行者	B024	1	read	
+q13-6	B	行者	B025	0	current	B024=1(read)
+q13-6	B	行者	B026	1	read	
+q13-6	B	行者	B028	1	read	
+q13-6	B	行者	B029	0	current	B026=1(read),B028=1(read)
+q13-6	B	行者	B030	0	current	B024=1(read)
+w13	B	行者	B018	0	memory	
+w13	B	行者	B019	1	memory	
+w13	B	行者	B020	1	memory	
+w13	B	行者	B021	0	memory	
+w13	B	行者	B022	1	memory	
+w13	B	行者	B023	0	memory	
+w13	B	行者	B024	1	memory	
+w13	B	行者	B025	0	memory	
+w13	B	行者	B026	1	memory	
+w13	B	行者	B028	1	read	
+w13	B	行者	B029	0	joint	B026=1(memory),B028=1(read)
+w13	B	行者	B030	0	history	B024=1(memory)
+q14-T	C	行者	B066	1	current	B068=0(read),B069=0(read),B070=0(read),B072=0(read)
+q14-T	C	行者	B068	0	read	
+q14-T	C	行者	B069	0	read	
+q14-T	C	行者	B070	0	read	
+q14-T	C	行者	B072	0	read	
+q14-T	C	行者	B073	0	counts	
+q14-T	C	行者	B074	0	read	
+q14-T	C	行者	B075	0	read	
+q14-T	C	行者	B076	1	current	B074=0(read),B075=0(read)
+q14-T	C	行者	B077	1	counts	
+q14-T	C	行者	B078	1	counts	
+q14-T	C	行者	B079	1	current	B068=0(read),B069=0(read),B070=0(read),B072=0(read)
+q14-1	C	行者	B066	1	read	
+q14-1	C	行者	B068	0	read	
+q14-1	C	行者	B069	0	read	
+q14-1	C	行者	B070	0	read	
+q14-1	C	行者	B072	0	read	
+q14-1	C	行者	B073	0	counts	
+q14-1	C	行者	B074	0	read	
+q14-1	C	行者	B075	0	read	
+q14-1	C	行者	B076	1	current	B074=0(read),B075=0(read)
+q14-1	C	行者	B077	1	counts	
+q14-1	C	行者	B078	1	counts	
+q14-1	C	行者	B079	1	current	B068=0(read),B069=0(read),B070=0(read),B072=0(read)
+q14-3	C	行者	B066	1	current	B068=0(read),B069=0(read),B070=0(read),B072=0(read)
+q14-3	C	行者	B068	0	read	
+q14-3	C	行者	B069	0	read	
+q14-3	C	行者	B070	0	read	
+q14-3	C	行者	B072	0	read	
+q14-3	C	行者	B073	0	counts	
+q14-3	C	行者	B074	0	read	
+q14-3	C	行者	B075	0	read	
+q14-3	C	行者	B076	1	current	B074=0(read),B075=0(read)
+q14-3	C	行者	B077	1	counts	
+q14-3	C	行者	B078	1	counts	
+q14-3	C	行者	B079	1	read	
+q14-6	C	行者	B066	1	read	
+q14-6	C	行者	B068	0	read	
+q14-6	C	行者	B069	0	read	
+q14-6	C	行者	B070	0	read	
+q14-6	C	行者	B072	0	read	
+q14-6	C	行者	B073	0	counts	
+q14-6	C	行者	B074	0	read	
+q14-6	C	行者	B075	0	read	
+q14-6	C	行者	B076	1	current	B074=0(read),B075=0(read)
+q14-6	C	行者	B077	1	counts	
+q14-6	C	行者	B078	1	counts	
+q14-6	C	行者	B079	1	current	B068=0(read),B069=0(read),B070=0(read),B072=0(read)
+w14	C	行者	B066	1	memory	
+w14	C	行者	B068	0	memory	
+w14	C	行者	B069	0	memory	
+w14	C	行者	B070	0	memory	
+w14	C	行者	B072	0	memory	
+w14	C	行者	B073	0	memory	
+w14	C	行者	B074	0	memory	
+w14	C	行者	B075	0	memory	
+w14	C	行者	B076	1	memory	
+w14	C	行者	B077	1	counts	
+w14	C	行者	B078	1	counts	
+w14	C	行者	B079	1	history	B068=0(memory),B069=0(memory),B070=0(memory),B072=0(memory)
+q15-T	B	行者	B021	0	read	
+q15-T	B	行者	B022	1	read	
+q15-T	B	行者	B023	0	read	
+q15-T	B	行者	B024	1	read	
+q15-T	B	行者	B025	0	current	B022=1(read),B024=1(read)
+q15-T	B	行者	B026	1	counts	
+q15-T	B	行者	B028	1	counts	
+q15-T	B	行者	B029	0	current	B022=1(read),B024=1(read)
+q15-T	B	行者	B030	0	read	
+q15-T	B	行者	B031	1	counts	
+q15-T	B	行者	B032	1	counts	
+q15-T	B	行者	B034	1	current	B030=0(read)
+q15-1	B	行者	B021	0	read	
+q15-1	B	行者	B022	1	read	
+q15-1	B	行者	B023	0	read	
+q15-1	B	行者	B024	1	read	
+q15-1	B	行者	B025	0	current	B022=1(read),B024=1(read)
+q15-1	B	行者	B026	1	counts	
+q15-1	B	行者	B028	1	counts	
+q15-1	B	行者	B029	0	current	B022=1(read),B024=1(read)
+q15-1	B	行者	B030	0	read	
+q15-1	B	行者	B031	1	counts	
+q15-1	B	行者	B032	1	counts	
+q15-1	B	行者	B034	1	current	B030=0(read)
+q15-3	B	行者	B021	0	read	
+q15-3	B	行者	B022	1	read	
+q15-3	B	行者	B023	0	read	
+q15-3	B	行者	B024	1	read	
+q15-3	B	行者	B025	0	current	B022=1(read),B024=1(read)
+q15-3	B	行者	B026	1	counts	
+q15-3	B	行者	B028	1	counts	
+q15-3	B	行者	B029	0	current	B022=1(read),B024=1(read)
+q15-3	B	行者	B030	0	read	
+q15-3	B	行者	B031	1	counts	
+q15-3	B	行者	B032	1	counts	
+q15-3	B	行者	B034	1	current	B030=0(read)
+q15-6	B	行者	B021	0	read	
+q15-6	B	行者	B022	1	read	
+q15-6	B	行者	B023	0	read	
+q15-6	B	行者	B024	1	read	
+q15-6	B	行者	B025	0	current	B022=1(read),B024=1(read)
+q15-6	B	行者	B026	1	counts	
+q15-6	B	行者	B028	1	counts	
+q15-6	B	行者	B029	0	current	B022=1(read),B024=1(read)
+q15-6	B	行者	B030	0	read	
+q15-6	B	行者	B031	1	counts	
+q15-6	B	行者	B032	1	counts	
+q15-6	B	行者	B034	1	current	B030=0(read)
+w15	B	行者	B021	0	memory	
+w15	B	行者	B022	1	memory	
+w15	B	行者	B023	0	memory	
+w15	B	行者	B024	1	memory	
+w15	B	行者	B025	0	memory	
+w15	B	行者	B026	1	memory	
+w15	B	行者	B028	1	memory	
+w15	B	行者	B029	0	memory	
+w15	B	行者	B030	0	memory	
+w15	B	行者	B031	1	counts	
+w15	B	行者	B032	1	counts	
+w15	B	行者	B034	1	history	B030=0(memory)
+q16-T	C	行者	B070	0	current	B076=1(read)
+q16-T	C	行者	B072	0	current	B076=1(read)
+q16-T	C	行者	B073	0	current	B076=1(read)
+q16-T	C	行者	B074	0	current	B076=1(read)
+q16-T	C	行者	B075	0	current	B076=1(read)
+q16-T	C	行者	B076	1	read	
+q16-T	C	行者	B077	1	counts	
+q16-T	C	行者	B078	1	counts	
+q16-T	C	行者	B079	1	counts	
+q16-T	C	行者	B080	1	counts	
+q16-T	C	行者	B081	1	counts	
+q16-T	C	行者	B082	1	counts	
+q16-1	C	行者	B070	0	current	B076=1(read)
+q16-1	C	行者	B072	0	current	B076=1(read)
+q16-1	C	行者	B073	0	current	B076=1(read)
+q16-1	C	行者	B074	0	current	B076=1(read)
+q16-1	C	行者	B075	0	current	B076=1(read)
+q16-1	C	行者	B076	1	read	
+q16-1	C	行者	B077	1	counts	
+q16-1	C	行者	B078	1	counts	
+q16-1	C	行者	B079	1	counts	
+q16-1	C	行者	B080	1	counts	
+q16-1	C	行者	B081	1	counts	
+q16-1	C	行者	B082	1	counts	
+q16-3	C	行者	B070	0	read	
+q16-3	C	行者	B072	0	read	
+q16-3	C	行者	B073	0	read	
+q16-3	C	行者	B074	0	read	
+q16-3	C	行者	B075	0	read	
+q16-3	C	行者	B076	1	current	B070=0(read),B072=0(read),B073=0(read),B074=0(read),B075=0(read)
+q16-3	C	行者	B077	1	counts	
+q16-3	C	行者	B078	1	counts	
+q16-3	C	行者	B079	1	counts	
+q16-3	C	行者	B080	1	counts	
+q16-3	C	行者	B081	1	counts	
+q16-3	C	行者	B082	1	counts	
+q16-6	C	行者	B070	0	read	
+q16-6	C	行者	B072	0	read	
+q16-6	C	行者	B073	0	read	
+q16-6	C	行者	B074	0	read	
+q16-6	C	行者	B075	0	read	
+q16-6	C	行者	B076	1	current	B070=0(read),B072=0(read),B073=0(read),B074=0(read),B075=0(read)
+q16-6	C	行者	B077	1	counts	
+q16-6	C	行者	B078	1	counts	
+q16-6	C	行者	B079	1	counts	
+q16-6	C	行者	B080	1	counts	
+q16-6	C	行者	B081	1	counts	
+q16-6	C	行者	B082	1	counts	
+w16	C	行者	B070	0	memory	
+w16	C	行者	B072	0	memory	
+w16	C	行者	B073	0	memory	
+w16	C	行者	B074	0	memory	
+w16	C	行者	B075	0	memory	
+w16	C	行者	B076	1	memory	
+w16	C	行者	B077	1	memory	
+w16	C	行者	B078	1	memory	
+w16	C	行者	B079	1	memory	
+w16	C	行者	B080	1	counts	
+w16	C	行者	B081	1	counts	
+w16	C	行者	B082	1	counts	
+q17-T	B	八戒	B013	0	read	
+q17-T	B	八戒	B014	1	read	
+q17-T	B	八戒	B018	0	read	
+q17-T	B	八戒	B020	0	read	
+q17-T	B	八戒	B022	0	read	
+q17-T	B	八戒	B028	1	current	B013=0(read),B018=0(read),B020=0(read),B022=0(read)
+q17-T	B	八戒	B031	1	counts	
+q17-T	B	八戒	B037	1	counts	
+q17-T	B	八戒	B041	0	counts	
+q17-T	B	八戒	B042	0	counts	
+q17-T	B	八戒	B045	0	counts	
+q17-T	B	八戒	B046	0	counts	
+q17-1	B	八戒	B013	0	read	
+q17-1	B	八戒	B014	1	read	
+q17-1	B	八戒	B018	0	read	
+q17-1	B	八戒	B020	0	read	
+q17-1	B	八戒	B022	0	read	
+q17-1	B	八戒	B028	1	current	B013=0(read),B018=0(read),B020=0(read),B022=0(read)
+q17-1	B	八戒	B031	1	counts	
+q17-1	B	八戒	B037	1	counts	
+q17-1	B	八戒	B041	0	counts	
+q17-1	B	八戒	B042	0	counts	
+q17-1	B	八戒	B045	0	counts	
+q17-1	B	八戒	B046	0	counts	
+q17-3	B	八戒	B013	0	read	
+q17-3	B	八戒	B014	1	read	
+q17-3	B	八戒	B018	0	read	
+q17-3	B	八戒	B020	0	read	
+q17-3	B	八戒	B022	0	read	
+q17-3	B	八戒	B028	1	current	B013=0(read),B018=0(read),B020=0(read),B022=0(read)
+q17-3	B	八戒	B031	1	counts	
+q17-3	B	八戒	B037	1	counts	
+q17-3	B	八戒	B041	0	counts	
+q17-3	B	八戒	B042	0	counts	
+q17-3	B	八戒	B045	0	counts	
+q17-3	B	八戒	B046	0	counts	
+q17-6	B	八戒	B013	0	read	
+q17-6	B	八戒	B014	1	read	
+q17-6	B	八戒	B018	0	read	
+q17-6	B	八戒	B020	0	read	
+q17-6	B	八戒	B022	0	read	
+q17-6	B	八戒	B028	1	current	B013=0(read),B018=0(read),B020=0(read),B022=0(read)
+q17-6	B	八戒	B031	1	counts	
+q17-6	B	八戒	B037	1	counts	
+q17-6	B	八戒	B041	0	counts	
+q17-6	B	八戒	B042	0	counts	
+q17-6	B	八戒	B045	0	counts	
+q17-6	B	八戒	B046	0	counts	
+w17	B	八戒	B013	0	joint	B014=1(read),B028=1(memory)
+w17	B	八戒	B014	1	read	
+w17	B	八戒	B018	0	memory	
+w17	B	八戒	B020	0	memory	
+w17	B	八戒	B022	0	read	
+w17	B	八戒	B028	1	memory	
+w17	B	八戒	B031	1	counts	
+w17	B	八戒	B037	1	counts	
+w17	B	八戒	B041	0	counts	
+w17	B	八戒	B042	0	counts	
+w17	B	八戒	B045	0	counts	
+w17	B	八戒	B046	0	counts	
+q18-T	C	八戒	B032	0	read	
+q18-T	C	八戒	B035	0	read	
+q18-T	C	八戒	B040	0	read	
+q18-T	C	八戒	B041	0	read	
+q18-T	C	八戒	B042	1	current	B032=0(read),B035=0(read),B040=0(read),B041=0(read)
+q18-T	C	八戒	B045	1	read	
+q18-T	C	八戒	B046	0	current	B045=1(read)
+q18-T	C	八戒	B050	0	read	
+q18-T	C	八戒	B054	1	read	
+q18-T	C	八戒	B057	0	current	B054=1(read)
+q18-T	C	八戒	B061	0	current	B045=1(read)
+q18-T	C	八戒	B062	0	current	B045=1(read)
+q18-1	C	八戒	B032	0	current	B042=1(read)
+q18-1	C	八戒	B035	0	current	B042=1(read)
+q18-1	C	八戒	B040	0	read	
+q18-1	C	八戒	B041	0	read	
+q18-1	C	八戒	B042	1	read	
+q18-1	C	八戒	B045	1	read	
+q18-1	C	八戒	B046	0	current	B045=1(read)
+q18-1	C	八戒	B050	0	read	
+q18-1	C	八戒	B054	1	read	
+q18-1	C	八戒	B057	0	current	B054=1(read)
+q18-1	C	八戒	B061	0	current	B045=1(read)
+q18-1	C	八戒	B062	0	current	B045=1(read)
+q18-3	C	八戒	B032	0	read	
+q18-3	C	八戒	B035	0	read	
+q18-3	C	八戒	B040	0	read	
+q18-3	C	八戒	B041	0	read	
+q18-3	C	八戒	B042	1	current	B032=0(read),B035=0(read),B040=0(read),B041=0(read)
+q18-3	C	八戒	B045	1	read	
+q18-3	C	八戒	B046	0	current	B045=1(read)
+q18-3	C	八戒	B050	0	read	
+q18-3	C	八戒	B054	1	read	
+q18-3	C	八戒	B057	0	current	B054=1(read)
+q18-3	C	八戒	B061	0	current	B045=1(read)
+q18-3	C	八戒	B062	0	current	B045=1(read)
+q18-6	C	八戒	B032	0	read	
+q18-6	C	八戒	B035	0	read	
+q18-6	C	八戒	B040	0	read	
+q18-6	C	八戒	B041	0	read	
+q18-6	C	八戒	B042	1	current	B032=0(read),B035=0(read),B040=0(read),B041=0(read)
+q18-6	C	八戒	B045	1	read	
+q18-6	C	八戒	B046	0	current	B045=1(read)
+q18-6	C	八戒	B050	0	read	
+q18-6	C	八戒	B054	1	read	
+q18-6	C	八戒	B057	0	current	B054=1(read)
+q18-6	C	八戒	B061	0	current	B045=1(read)
+q18-6	C	八戒	B062	0	current	B045=1(read)
+w18	C	八戒	B032	0	current	B042=1(read)
+w18	C	八戒	B035	0	current	B042=1(read)
+w18	C	八戒	B040	0	read	
+w18	C	八戒	B041	0	read	
+w18	C	八戒	B042	1	read	
+w18	C	八戒	B045	1	read	
+w18	C	八戒	B046	0	current	B045=1(read)
+w18	C	八戒	B050	0	current	B045=1(read)
+w18	C	八戒	B054	1	read	
+w18	C	八戒	B057	0	current	B054=1(read)
+w18	C	八戒	B061	0	current	B045=1(read)
+w18	C	八戒	B062	0	memory	

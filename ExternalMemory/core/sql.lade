@@ -1,0 +1,12 @@
+export fn expand(body:string,args:string[]):string {
+ let s=body;
+ let i=0;
+ for a in args {
+  i=i+1;
+  s=s.split("{{" ++ String(i) ++ "}}").join(a);
+ }
+ s
+}
+export fn reply(feedback:string,complete:boolean,last:boolean,q:string):string {
+ if !complete {feedback} else if last {feedback ++ "\nWINDOW DONE. Save notes if useful. Stop now."} else {feedback ++ "\n\n" ++ q}
+}

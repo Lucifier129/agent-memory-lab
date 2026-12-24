@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+const fs=require('node:fs')
+const read=p=>fs.readFileSync(p,'utf8')
+const args=process.argv.slice(2)
+if(args[0]==='find'&&fs.existsSync('search.mjs')){
+ const {discover}=require('./search.mjs')
+ const results=discover(read('bag.txt'),JSON.parse(read('examples.json')),fs.existsSync('plans.txt')?read('plans.txt'):'')
+ console.log(results.join('\n')||'none')
+}else console.log(require('./engine.mjs').cli(read('source.txt'),read('data.txt'),'',[],args,'manual'))

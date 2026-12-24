@@ -1,0 +1,2 @@
+-- This phrase omits the C action while falsely claiming one use.
+def invalid : Plan 1 1 1 1 := .window (.rank (.left .seed 0) 1) 0

@@ -1,0 +1,59 @@
+import "std/algebra";
+import {
+  AsyncOp,
+  EntityKey,
+  Eq,
+  Fiber,
+  FiberCancel,
+  LiveQuery,
+  LiveStore,
+  Optic,
+  PushChannel,
+  ReadStore,
+  Subscription,
+  lens,
+  prism,
+} from "std/live-store";
+
+@derive(Eq)
+export data EditorDraft {
+  id: string,
+  text: string,
+  dirty: boolean,
+}
+
+export impl EntityKey on EditorDraft {
+  fn entityKey(self: EditorDraft): string {
+    self.id
+  }
+}
+
+@derive(Eq, Optics)
+export data Task {
+  id: string,
+  title: string,
+  points: number,
+  tags: string[],
+
+  | @tag("DraftTask")
+  Draft
+
+  | @tag("ActiveTask")
+  Active {
+    assignee: string,
+    lockedBySync: boolean,
+  }
+
+  | @tag("DoneTask")
+  Done {
+    completedAt: number,
+  }
+export data Row { id: string, n: number }
+export fn items(): Row[] { [Row { id: "a", n: 2 }] }
+export fn demo(xs: Row[], term: string): number {
+  let n = 0;
+  for x in xs { if x.id.includes(term) { n = n + x.n; } }
+  n
+}
+export fn search(needle: string): Row[] { items().filter((it) => it.id.includes(needle)) }
+const arrays can be pushed into. String concatenation uses ++ . Mutable local variables use let. Functions return last expression (no trailing semicolon) or explicit return. Use JS string APIs in ts backend. No imports needed.

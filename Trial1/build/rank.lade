@@ -1,0 +1,52 @@
+data Hit { line: string, mut score: number, index: number }
+
+fn terms(line: string): string[] {
+  const result: string[] = [];
+  const s = line.trimStart().toLowerCase();
+  let start = 0;
+  if s.startsWith("b") {
+    let j = 1;
+    while j < s.length && s.charCodeAt(j) >= 48 && s.charCodeAt(j) <= 57 { j = j + 1; }
+    if j > 1 && s.charAt(j).trim() == "" { start = j; }
+  }
+  let prev = "";
+  for c in s.slice(start) {
+    if c.trim() == "" || "，。？！、：；「」『』（）《》…—,.?!:;[]()#*_-/|".includes(c) {
+      prev = "";
+    } else {
+      result.push(c);
+      if prev != "" { result.push(prev ++ c); }
+      prev = c;
+    }
+  }
+  result
+}
+
+export fn top(rows: string[], query: string, k: number): string[] {
+  const docs = rows.map((line) => terms(line));
+  let total = 0;
+  const hits: Hit[] = [];
+  for doc in docs {
+    total = total + doc.length;
+    const i = hits.length;
+    hits.push(Hit { line: rows[i], score: 0, index: i });
+  }
+  const avg = total / Math.max(1, rows.length);
+  const seen: string[] = [];
+  for t in terms(query) {
+    if !seen.includes(t) {
+      seen.push(t);
+      const counts = docs.map((d) => d.filter((x) => x == t).length);
+      const df = counts.filter((n) => n > 0).length;
+      const idf = Math.log((rows.length + 1) / (df + 0.5));
+      for h in hits {
+        const tf = counts[h.index];
+        if tf > 0 {
+          h.score = h.score + idf * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * docs[h.index].length / avg));
+        }
+      }
+    }
+  }
+  hits.sort((a, b) => b.score - a.score);
+  hits.slice(0, Math.max(0, k)).map((h) => h.line)
+}

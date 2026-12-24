@@ -1,0 +1,7 @@
+{
+ "status":"Exploratory extension, fixed after initial q11–q24 data and inspecting first reader programs. Does not replace any primary measure.",
+ "hypothesis":"Simply keeping the first working repair or temporary script is enough. No separate program author required for steady-state reuse.",
+ "admit":"For each revised edition, archive exactly its first by scheduled ID T and F reader's policy (11,21), stripped of notes. No second choice. Only training A's 9 public examples may admit. Check rejection of prior code. Same interface and reader prompt as M.",
+ "test":"Run 6 fresh, paired batches (17,18,19,40,41,42) with frozen original workload generator and selected leaf. E = M, D = first T, P = first F. Report raw output, quality, inputs. Per edition the F snapshot, free M2 convention and T notes remain as in primary. First reader solves a paid task; show this cost separately. Do not infer chained updates. Also exhaust the fixed grid and check all later test and replication rows by executing the scripts without a model.",
+ "limit":"No additional search or rerolls. Steady-state similarity is descriptive, not an equivalence test."
+}

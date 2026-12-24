@@ -1,0 +1,14 @@
+{
+  "source": "Trial1 agent-generated book.lade plus Trial1 bridge.lade, unmodified, chapters 24-26",
+  "original": "https://www.gutenberg.org/ebooks/23962",
+  "host": "macOS arm64, Node 24.22.1, Codex CLI 0.180.0-alpha.5",
+  "default_model_local_setting": "gpt-6.3-astra",
+  "compiler_sha256": "59cb80e1f7e29bb00130ad235f7c9b44482971ed96d2f2156672c4b8b80bbd04",
+  "offline_replay_from_lade_checkout": "bash /path/to/Trial2/replay.sh",
+  "execution": "All readers see task.txt + batch.tsv. The only allowed operation is node read.mjs. F returns the ledger. E and C also return initial and final stocks for the 24 history calls. C additionally returns whether every history prefix passed. No arm executes f or g for the agent. The independent oracle uses lazy Chain continuations and is cross-checked against book.lade on each task with and without f and g.",
+  "accounting": "Milliseconds measured around a full CLI launch per session, including startup and shutdown. Reasoning output is part of output. Cached input is part of input. No price model. Hashes in frozen.sha256 cover pre-run evaluation inputs and code at launch, not later scoring scripts.",
+  "labels": {"X":"history blocked","A":"f blocked","B":"g blocked after f","Y":"complete"},
+  "flip": "History and f are valid, and f changes the availability of g.",
+  "case-8-swapped": "Offline diagnostic only, no additional model call.",
+  "prior.tsv": "Trial1 long-chain baseline metadata, excluded from this evaluation."
+}

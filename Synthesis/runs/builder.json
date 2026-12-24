@@ -1,0 +1,34 @@
+{
+  "id": "builder",
+  "leaf": "induction",
+  "prompt": "以前收集了一组《西游记》程序 past.txt。未来研究者只记得用过哪些操作和示例的输入输出，忘记了顺序。请自己设计并用 Lade 实现一个可持久化的求解函数，方便后续 Agent 直接复用，尽量简洁。仅在本目录内新建 order.lade，不联网、不读其他目录、不委派、不改动原有文件。\n接口 export fn discover(bag:string,es:Example[]):string[] 。bag 是操作编号构成的非空字符串，保留重复，次序任意，每个字符一个编号。以 B 为初始集合，返回使用这些操作恰好各一次且符合全部示例的所有不同的后缀表达式。可从 \"./core\" 导入 Example、fits(code,es) 检验给定顺序、pieces(code) 转表达式、ops()。可查看 core.lade 学习语法。只需处理 1 到 6 步。字符串拼接用 ++，xs.push(v)，xs.includes(v)，s.slice(i,j)，for x in xs，while，if，return，函数末表达式隐式返回，无传统 for，无正则。用 ./ladec *.lade --check 确认通过。最后答 OK。\n",
+  "answer": "OK",
+  "start": 1798035143174,
+  "end": 1798035172109,
+  "usage": {
+    "input_tokens": 52460,
+    "cached_input_tokens": 43524,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 264,
+    "reasoning_output_tokens": 0
+  },
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'ls; cat core.lade'",
+      "aggregated_output": "core.lade\nladec\nlib.lade\npast.txt\nimport {literals,blocks,words,evaluate,select,stats,rankBits,windowBits,combine} from \"./lib\";\n// Start from B. Ten endomorphisms over a set of hits.\nexport fn ops():string[] {[\"A &\",\"A -\",\"C &\",\"C -\",\"#1:2\",\"#2:2\",\"@1:2\",\"@1:3\",\"@-2:-1\",\"@1:3:2\"]}\nexport fn pieces(code:string):string {\n let s=\"B\";let i=0;\n while i<code.length {s=s ++ \" \" ++ ops()[Number(code.slice(i,i+1))];i=i+1;}\n s\n}\nexport fn desc(d:number):string {\n [\"保留含 A 的块\",\"去掉含 A 的块\",\"保留含 C 的块\",\"去掉含 C 的块\",\"取当前命中列表的第 1、3、5……项\",\"取当前命中列表的第 2、4、6……项\",\"改取后两块内存在当前命中的所有起点\",\"改取后三块内存在当前命中的所有起点\",\"改取前两块内存在当前命中的所有起点\",\"改取后三块内至少两块属于当前集合的所有起点\"][d]\n}\nexport data Example {a:string,b:string,c:string,y:string}\nexport fn step(s:string,d:number,e:Example):string {\n if d<4 {return combine(s,if d<2 {e.a} else {e.c},if d%2==0 {\"&\"} else {\"-\"});}\n if d<6 {return rankBits(s,d-3,2);}\n if d==8 {return windowBits(s,-2,-1,1);}\n windowBits(s,1,if d==6 {2} else {3},if d==9 {2} else {1})\n}\nexport fn example(lines:string[],row:string,y:string):Example {\n const w=words(row);\n Example{a:literals(lines,w[0]),b:literals(lines,w[1]),c:literals(lines,w[2]),y}\n}\nexport fn fits(code:string,es:Example[]):boolean {\n for e in es {\n  let s=e.b;let i=0;\n  while i<code.length {s=step(s,Number(code.slice(i,i+1)),e);i=i+1;}\n  if s!=e.y {return false;}\n }\n true\n}\nexport fn check(raw:string,expr:string,table:string[],lo:number,hi:number):string[] {\n const lines=blocks(raw,lo,hi);\n const out:string[]=[];\n for row in table {\n  const s=evaluate(lines,expr,words(row));\n  if s.startsWith(\"ERR\") {return [s];}\n  out.push(stats(select(lines,s,false)));\n }\n out\n}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc \"cat > order.lade <<'EOF'\nimport {Example,fits,pieces} from \\\"./core\\\";\n\nfn search(code:string,rest:string,es:Example[],out:string[]):void {\n if rest.length==0 && fits(code,es) {out.push(pieces(code));}\n let i=0;\n while i<rest.length {\n  const d=rest.slice(i,i+1);\n  const left=rest.slice(0,i);\n  if \"'!left.includes(d) {\n   search(code ++ d,left ++ rest.slice(i+1,rest.length),es,out);\n  }\n  i=i+1;\n }\n}\n\nexport fn discover(bag:string,es:Example[]):string[] {\n const out:string[]=[];\n search(\"\",bag,es,out);\n out\n}\nEOF\n./ladec *.lade --check'",
+      "aggregated_output": "Checked 3 *.lade file(s) with 0 errors.\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "code": "import {Example,fits,pieces} from \"./core\";\n\nfn search(code:string,rest:string,es:Example[],out:string[]):void {\n if rest.length==0 && fits(code,es) {out.push(pieces(code));}\n let i=0;\n while i<rest.length {\n  const d=rest.slice(i,i+1);\n  const left=rest.slice(0,i);\n  if !left.includes(d) {\n   search(code ++ d,left ++ rest.slice(i+1,rest.length),es,out);\n  }\n  i=i+1;\n }\n}\n\nexport fn discover(bag:string,es:Example[]):string[] {\n const out:string[]=[];\n search(\"\",bag,es,out);\n out\n}\n"
+}

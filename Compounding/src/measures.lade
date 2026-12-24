@@ -1,0 +1,81 @@
+// Evidence of reuse requires a result-bearing invocation AND a call to
+// an unchanged exported function from the preceding snapshot.
+fn compact(s:string):string {s.split(" ").join("").split("\n").join("").split("\t").join("")}
+export fn reused(old:string,current:string,query:string,commands:string[],outputs:string[]):string {
+ const inv=compact(query);
+ const live=compact(current);
+ let evidence=false;
+ let k=0;
+ for call in commands {
+   if call.includes("./run") && outputs[k].includes("B0") {evidence=true;}
+   if call.includes("./run") && outputs[k].includes("B1") {evidence=true;}
+   k=k+1;
+ }
+ if !evidence || !inv.includes("mem/") {return "";}
+ const names:string[]=[];
+ for part in old.split("export fn ").slice(1) {
+   const fnName=part.split("(")[0].trim();
+   let depth=0;
+   let j=0;
+   let done=false;
+   while j<part.length && !done {
+     const c=part.slice(j,j+1);
+     if c=="{" {depth=depth+1;}
+     if c=="}" {
+       depth=depth-1;
+       if depth==0 {done=true;}
+     }
+     j=j+1;
+   }
+   if done && live.includes(compact(part.slice(0,j))) && inv.includes(fnName ++ "(") {names.push(fnName);}
+ }
+ names.join(",")
+}
+export data Cost {b:string,i:number,a:string,exact:number,out:number,inputs:number,uncached:number,ms:number,think:number,calls:number,reuse:string}
+fn sum(rows:Cost[],name:string):number {
+ let total:number=0;
+ for x in rows {
+   if name=="out" {total=total+x.out;}
+   if name=="inputs" {total=total+x.inputs;}
+   if name=="uncached" {total=total+x.uncached;}
+   if name=="ms" {total=total+x.ms;}
+   if name=="think" {total=total+x.think;}
+   if name=="calls" {total=total+x.calls;}
+   if name=="exact" {total=total+x.exact;}
+   if name=="full" && x.exact==8 {total=total+1;}
+   if name=="reuse" && x.reuse!="" {total=total+1;}
+ }
+ total
+}
+export fn tables(data:Cost[]):string[] {
+ const totals=["window\tbook\tarm\tn\texactRows\texactBatches\toutput\tinput\tuncached\tms\treasoning\tcalls\tused"];
+ for name in ["authors","train","early","late","confirm","probe","transfer","production","all"] {
+   const rows=data.filter((r)=> if name=="authors" {r.i==0} else if name=="train" {r.i>=1 && r.i<=6} else if name=="early" {r.i==2 || r.i==4} else if name=="late" {r.i>=9 && r.i<=10} else if name=="confirm" {r.i>=7 && r.i<=10} else if name=="probe" {r.i==7 || r.i==10} else if name=="transfer" {r.i==11} else if name=="production" {r.i>0 && (r.a=="T" || r.a=="P")} else {true});
+   for b in ["both","B","C"] {
+     for a in ["P","T","F","D","build","total"] {
+       const filtered=rows.filter((r)=>(b=="both" || r.b==b) && (a=="total" || r.a==a));
+       if filtered.length>0 {
+         const vals=["exact","full","out","inputs","uncached","ms","think","calls","reuse"].map((k)=>String(sum(filtered,k)));
+         totals.push([name,b,a,String(filtered.length),vals.join("\t")].join("\t"));
+       }
+     }
+   }
+ }
+ totals
+}
+export fn paired(rows:Cost[]):string[] {
+ const lines=["book\tstep\tT\tP\tF\tD\tTminusP\tFminusP\tcumTwithBuild\tcumPwithBuild\tPcheaperBoth\treused"];
+ for b in ["B","C"] {
+   const group=rows.filter((x)=>x.b==b);
+   for i in [1,2,3,4,5,6,7,8,9,10,11] {
+     const now=group.filter((x)=>x.i==i);
+     const before=group.filter((x)=>x.i<=i);
+     const arm=(a:string):Cost[]=>now.filter((x)=>x.a==a);
+     if arm("P").length==0 || arm("T").length==0 {continue;}
+     const t=sum(arm("T"),"out");const p=sum(arm("P"),"out");const f=sum(arm("F"),"out");const d=sum(arm("D"),"out");
+     const total=(a:string):number=>sum(before.filter((x)=>x.a==a || x.i==0),"out");
+     lines.push([b,String(i),String(t),String(p),if f>0 {String(f)} else {""},if d>0 {String(d)} else {""},String(t-p),if f>0 {String(f-p)} else {""},String(total("T")),String(total("P")),if f>0 {String(p<t && p<f)} else {""},arm("P")[0].reuse].join("\t"));
+   }
+ }
+ lines
+}

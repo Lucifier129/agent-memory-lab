@@ -1,0 +1,25 @@
+import {Task,original,possibilities,keep,bit} from "./index";
+import {start,add} from "./state";
+import {Roll} from "./uct";
+export fn plan(worlds:string[],n:number,mode:string):number {
+ let j=0;let best:number=-1;let k=-1;
+ while j<n {
+  const a=possibilities(worlds,j);
+  const v=Math.min(a,worlds.length-a);
+  if v>0 && (best<0 || mode=="balanced" && v>best) {best=v;k=j;}
+  j=j+1;
+ }
+ k
+}
+export fn simulate(t:Task,raw:string,mode:string):number {
+ let s=start(t.card);
+ while s.answer=="" {
+  const j=plan(s.values,t.card.ids.length,mode);
+  s=add(t.card,s,j,original(raw,t.card.ids[j]));
+ }
+ s.log.length
+}
+export fn reward(t:Task,initial:number,used:number,valid:boolean):Roll {
+ const y=if valid {0.5+0.5*(initial-used)/Math.max(initial,used)} else {0};
+ Roll{leaf:t.leaf,reward:y}
+}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>何时停止更新记忆？</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{max-width:880px;margin:3vh auto;padding:0 18px 40px;background:#fafbf9;color:#203036;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{letter-spacing:2px;color:#506970;font-size:12px;font-weight:650}h1{font-size:clamp(22px,4vw,32px);margin:6px 0}p{margin:8px 0 12px;color:#526369}nav,aside{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav{justify-content:space-between;margin:18px 0}select{padding:6px;color:inherit;border:1px solid #bbcbca;background:white;font:inherit;border-radius:6px}
+svg{display:block;width:100%}text{font:12px system-ui;fill:#667378}path.grid{stroke:#d6dfe1}polyline{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linejoin:round}circle{fill:currentColor;stroke:white;stroke-width:1.2}.c0{color:#3f5eab}.c1{color:#08766a}.c2{color:#bd5624}.c2 polyline{stroke-dasharray:7 5}.c2 circle{fill:none;stroke:currentColor;stroke-width:2.5}.wrap{overflow:auto}table{width:100%;min-width:570px;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;text-align:right;white-space:nowrap;border-top:1px solid #dce3e4}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#56656a}.highlight{background:#fbeee3}small{display:block;line-height:1.8;color:#546369;margin-top:14px}
+</style><header>CL BENCH　/　BLIND SPECTRUM MONITORING</header>
+<h1>频段预测稳定后，能停止更新程序吗？</h1>
+<p>每 15 次扫描调用一次模型。连续 5 份报告覆盖的频段足够接近时，从下一窗起只运行旧程序。五组新顺序共用同一批扫描。</p>
+<nav><aside><select aria-label="扫描顺序"><option value="-1">全部顺序</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select><select aria-label="超时处理"><option value="0">原始计分</option><option value="1">去掉每窗首题</option><option value="2">取消首题时限</option></select></aside><aside><b class="c0">● RLM</b><b class="c1">● 持久代码</b><b class="c2">○ 稳定后停更</b></aside></nav>
+PANELS
+<small>分差及节省均相对持久代码组。首题超过 90 秒计零，取消时限按同一程序重新评分。停止更新和证据检查均为离线回放，表内保留所需模型调用和启动成本。重复答案会一直返回停止前的最后一份报告。证据检查只保留历史峰值中心落入过的频段，不改变后续模型收到的历史。</small>
+<script>let [i,m]=document.querySelectorAll('select');function show(){for(const s of document.querySelectorAll('section'))s.hidden=s.id!=='s'+i.value+'m'+m.value}document.onchange=show;show()</script></html>

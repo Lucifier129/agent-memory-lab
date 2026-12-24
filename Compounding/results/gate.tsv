@@ -1,0 +1,10 @@
+criterion	observed	pass
+vs T B	1230	true
+vs T C	698	true
+vs T both	1928	true
+vs F B	1467	true
+vs F C	2335	true
+vs F both	3802	true
+D minus P	1702	true
+cheaper than both	7	true
+local reuse	8 held-out pairs	true

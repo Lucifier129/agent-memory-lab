@@ -1,0 +1,6 @@
+{
+ "pilot":{"seeds":[137],"n":8192,"probes":[0,12,48],"gaps":[16,128],"positions":["root","shared","middle","near","tail","multi"]},
+ "blind1":{"seeds":[2917,4021,6113],"n":16384,"probes":[0,9,36],"gaps":[16,64,256],"positions":["root","shared","middle","near","tail","multi"]},
+ "blind2":{"seeds":[7069,8059,9311],"n":16384,"probes":[0,15,42],"gaps":[16,64,256],"positions":["root","shared","middle","near","tail","multi"]},
+ "blind3":{"seeds":[10067,11777,13109],"n":16384,"probes":[0,18,39],"gaps":[16,64,256],"positions":["root","shared","middle","near","tail","multi"]}
+}

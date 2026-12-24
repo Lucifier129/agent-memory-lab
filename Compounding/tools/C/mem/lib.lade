@@ -1,0 +1,37 @@
+export fn hasAny(row:string,terms:string):boolean {
+  for t in terms.split("|") {
+    if t!="" && row.includes(t) {return true;}
+  }
+  false
+}
+export fn following(rows:string[],a:string,b:string,d:number):string[] {
+  followingExcept(rows,a,b,"",d)
+}
+export fn followingExcept(rows:string[],a:string,b:string,exclude:string,d:number):string[] {
+  const ids:string[]=[];
+  let i=0;
+  for row in rows {
+    if hasAny(row.slice(5),a) && !hasAny(row.slice(5),exclude) {
+      let j=i+1;
+      let found=false;
+      while j<rows.length && j<=i+d {
+        if hasAny(rows[j].slice(5),b) {found=true;}
+        j=j+1;
+      }
+      if found {ids.push(row.slice(0,4));}
+    }
+    i=i+1;
+  }
+  ids
+}
+
+export fn sameBlock(rows:string[],a:string,b:string,exclude:string):string[] {
+  const ids:string[]=[];
+  for row in rows {
+    const body=row.slice(5);
+    if hasAny(body,a) && hasAny(body,b) && !hasAny(body,exclude) {
+      ids.push(row.slice(0,4));
+    }
+  }
+  ids
+}

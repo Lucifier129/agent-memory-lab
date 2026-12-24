@@ -1,0 +1,42 @@
+{
+ "controller": [
+  {
+   "i": 5,
+   "candidate": "stable5",
+   "k": 2,
+   "visited": 1,
+   "ms": 0.4904999999998836
+  },
+  {
+   "i": 6,
+   "candidate": "stable5",
+   "k": 4,
+   "visited": 3,
+   "ms": 0.1273330000040005
+  },
+  {
+   "i": 7,
+   "candidate": "stable5",
+   "k": 3,
+   "visited": 2,
+   "ms": 0.09429200000158744
+  },
+  {
+   "i": 8,
+   "candidate": "stable5",
+   "k": 2,
+   "visited": 1,
+   "ms": 0.081583999999566
+  },
+  {
+   "i": 9,
+   "candidate": "stable5",
+   "k": 2,
+   "visited": 1,
+   "ms": 0.07687499999883585
+  }
+ ],
+ "distinctOfficialReplays": 58,
+ "agentWallMs": 4995652,
+ "chargeEachCommonWindowToBoth": true
+}

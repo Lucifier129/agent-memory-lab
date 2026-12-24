@@ -1,0 +1,22 @@
+import {mean} from "./cost";
+export data Roll {i:number,arm:string,k:number,script:number,cache:number,allScript:number,allCache:number,diff:number}
+fn line(group:string,rs:Roll[]):string {
+ const f=mean(rs.map((r)=>r.script));const c=mean(rs.map((r)=>r.cache));
+ const g=mean(rs.map((r)=>r.allScript));const h=mean(rs.map((r)=>r.allCache));
+ const up=rs.filter((r)=>r.script>r.cache+0.0000001).length;
+ const down=rs.filter((r)=>r.cache>r.script+0.0000001).length;
+ [group,String(rs.length),String(f),String(c),String(f-c),String(up),String(down),String(rs.length-up-down),String(g),String(h),String(mean(rs.map((r)=>r.diff)))].join("\t")
+}
+export fn curves(rs:Roll[],selected:string):string[] {
+ const rows=["group\tn\tprogram\trepeat\tdelta\tbetter\tworse\tequal\tfullProgram\tfullRepeat\tfractionChanged"];
+ const held=rs.filter((r)=>r.i>=3 && r.arm ++ String(r.k)==selected);
+ rows.push(line("held_" ++ selected,held));
+ for r in held {rows.push(line("held_order_" ++ String(r.i),[r]));}
+ for k in [1,2,3,4,5] {
+  const z=rs.filter((r)=>r.k==k);
+  rows.push(line("cut_" ++ String(15*k),z));
+  if k>1 {for arm in ["A","B"] {rows.push(line(arm ++ String(k),z.filter((r)=>r.arm==arm)));}}
+ }
+ for r in rs {rows.push(line(String(r.i) ++ r.arm ++ String(r.k),[r]));}
+ rows
+}

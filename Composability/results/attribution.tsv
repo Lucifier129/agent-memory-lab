@@ -1,0 +1,10 @@
+group	arm	batches	oldCorrect	newCorrect	oldOut	newOut	saved	oldTemp	newTemp
+operator	D	34,35,36	15	15	1815	873	942	3	0
+operator	S	34,35,36	15	15	1650	1583	67	3	3
+operator	T	34,35,36	15	15	1463	1475	-12	3	3
+bypass	D	31,32	10	10	966	638	328	0	0
+bypass	S	31,32	10	5	638	1483	-845	0	0
+bypass	T	31,32	10	10	807	719	88	0	0
+noCommand	D	33	5	0	530	828	-298	1	0
+noCommand	S	33	5	5	509	520	-11	1	1
+noCommand	T	33	5	5	520	471	49	1	1

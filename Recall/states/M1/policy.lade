@@ -1,0 +1,49 @@
+fn groupOf(name:string):string {
+  if name == "行者" || name == "大聖" { return "悟空" }
+  if name == "三藏" || name == "唐僧" { return "师父" }
+  if name == "八戒" || name == "沙僧" { return name }
+  return "外客";
+}
+
+fn accepts(group:string, requested:string):boolean {
+  return group != "" && (group == requested || (requested == "师徒" && group != "外客"));
+}
+
+export fn solve(turns:string[],jobs:string[]):string[] {
+  let ids:string[] = [];
+  let groups:string[] = [];
+  for row in turns {
+    const fields = row.split("\t");
+    ids.push(fields[0]);
+    if fields[4] == "道" {
+      groups.push(groupOf(fields[3]));
+    } else {
+      groups.push("");
+    }
+  }
+
+  let results:string[] = [];
+  for job in jobs {
+    const args = job.split("\t");
+    let i:number = Number(args[0]) - 1;
+    const end = Number(args[1]);
+    const gap = Number(args[4]);
+    let pairs:string[] = [];
+    while i < end && i < turns.length {
+      if i >= 0 && accepts(groups[i], args[2]) {
+        let j:number = i + 1;
+        while j < end && j < turns.length && j <= i + gap {
+          if accepts(groups[j], args[3]) {
+            pairs.push(ids[i] ++ "-" ++ ids[j]);
+            break;
+          }
+          j = j + 1;
+        }
+      }
+      i = i + 1;
+    }
+    if pairs.length == 0 { results.push("-"); }
+    else { results.push(pairs.join(",")); }
+  }
+  return results;
+}

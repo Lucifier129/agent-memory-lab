@@ -1,0 +1,5 @@
+#!/usr/bin/env node
+const fs=require('node:fs')
+const read=p=>fs.readFileSync(p,'utf8')
+const {cli}=require('./engine.mjs')
+console.log(cli(read('source.txt'),read('data.txt'),fs.existsSync('plans.txt')?read('plans.txt'):'',read('history.txt').trim().split('\n').filter(Boolean),process.argv.slice(2),read('mode').trim()))

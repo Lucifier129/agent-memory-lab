@@ -1,0 +1,35 @@
+export data Roll {leaf:string,reward:number}
+fn mean(xs:Roll[]):number {
+ let s:number=0;
+ for x in xs {s=s+x.reward;}
+ s/Math.max(1,xs.length)
+}
+fn ucb(xs:Roll[],parent:number):number {
+ if xs.length==0 {return 100;}
+ mean(xs)+0.32*Math.sqrt(Math.log(parent)/xs.length)
+}
+export fn select(xs:Roll[],leaves:string[]):string {
+ if xs.length<4 {return leaves[xs.length];}
+ const f=xs.filter((x)=>x.leaf.startsWith("small"));
+ const c=xs.filter((x)=>x.leaf.startsWith("large"));
+ const family=if xs.length==6 {""} else if ucb(f,xs.length)>=ucb(c,xs.length) {"small"} else {"large"};
+ const active=xs.filter((x)=>x.leaf.startsWith(family));
+ let best:number=-1;let name="";
+ for l in leaves {
+  if l.startsWith(family) {
+   const matches=active.filter((x)=>x.leaf==l);
+   const v=if xs.length==6 {mean(matches)} else {ucb(matches,active.length)};
+   if v>best {best=v;name=l;}
+  }
+ }
+ name
+}
+export fn tree(xs:Roll[],leaves:string[]):string[] {
+ const rows:string[]=[];
+ for l in ["small","large"].concat(leaves) {
+  const subset=xs.filter((x)=>x.leaf.startsWith(l));
+  const parent=if l.includes(" ") {xs.filter((x)=>x.leaf.startsWith(l.split(" ")[0])).length} else {xs.length};
+  rows.push([String(xs.length),l,String(subset.length),String(mean(subset)),String(ucb(subset,parent)),select(xs,leaves)].join("\t"));
+ }
+ rows
+}

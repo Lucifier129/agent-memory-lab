@@ -1,0 +1,1 @@
+你要按 rules.txt 所有条目累计生效后的最新版处理 jobs.tsv 全部行并交付 evidence.json。notes.md 及 policy.lade 如存在是上次留存的经验，可能落后，请自行核对。可以复用、临时改写或新建 policy.lade。若有已经适用于当前版本的政策，直接 ./answer 即可。完成后只答 OK。

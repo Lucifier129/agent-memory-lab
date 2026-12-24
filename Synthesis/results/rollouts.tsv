@@ -1,0 +1,7 @@
+i	leaf	Mhits	Thits	Dhits	Mout	Tout	Dout	reward	next
+1	one few	5	5	5	83	80	117	0.4927710843373494	two rich
+2	two rich	5	5	5	92	90	96	0.4956521739130435	one rich
+3	one rich	5	5	5	87	85	85	0.49540229885057474	two few
+4	two few	5	5	5	103	99	100	0.49223300970873785	one rich
+5	one rich	5	5	5	86	83	86	0.4930232558139535	two rich
+6	two rich	5	5	5	97	101	103	0.5079207920792079	two rich

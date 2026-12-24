@@ -1,0 +1,38 @@
+import {State,start} from "./state";
+import {Card,Task,bit,keep,original} from "./index";
+export fn resume(t:Card,known:string[]):State {
+ const s=start(t);
+ if known.length==0 {return s;}
+ if known.length!=t.ids.length {throw Error("width");}
+ let values=s.values;let j=0;
+ for b in known {
+  if b!="?" {values=keep(values,j,b);}
+  j=j+1;
+ }
+ if values.length==0 {throw Error("inconsistent evidence");}
+ State{values,log:s.log,answer:if values.length==1 {values[0]} else {""}}
+}
+export fn record(t:Task,s:State,scope:string):string[] {
+ if s.values.length!=1 || s.answer!=t.truth {throw Error("uncertified");}
+ const out:string[]=[];let k=0;
+ for id in t.card.ids {
+  const hits=s.log.filter((q)=>q.id==id);
+  const text=if hits.length>0 && scope!="facts" {hits[0].quote.slice(5)} else {""};
+  if scope!="raw" || hits.length>0 {out.push([t.book,t.card.name,id,bit(s.answer,k),text].join("\t"));}
+  k=k+1;
+ }
+ out
+}
+export fn support(t:Task,known:string[],old:string[]):string[] {
+ let j=0;const rows:string[]=[];
+ for id in t.card.ids {
+  const k=j;
+  if known.length>0 && known[j]!="?" {
+    const usable=old.filter((x)=>x.split("\t")[0]==t.book && x.split("\t")[2]==id);
+    if usable.length==0 || known[k]!=bit(t.truth,k) {throw Error("stale " ++ id);}
+    rows.push(id ++ "=" ++ known[k] ++ (if usable.filter((x)=>x.split("\t")[4]!="").length>0 {" directly seen"} else {" inferred"}));
+  }
+  j=j+1;
+ }
+ rows
+}

@@ -1,0 +1,20 @@
+import {blocks,evaluate,words} from "./lib";
+import {Problem} from "./cases";
+import {expand} from "./engine";
+export fn prompt(t:Problem,arm:string,common:string,info:string,find:string,history:string[]):string {
+ let s=common ++ info;
+ if arm=="S" || arm=="D" || arm=="H" {s=s ++ find;}
+ let j=0;
+ for h in history {j=j+1;s=s ++ "可选 ~" ++ String(j) ++ " 等价于 " ++ h ++ "。\n";}
+ s ++ "本题窗口操作共 " ++ String(t.code.length-3) ++ " 次。规则为" ++ t.rule ++ "。"
+}
+export fn score(t:Problem,raw:string,expr:string,history:string[]):number {
+ if expr.trim().includes("\n") || expr.length>220 {return 0;}
+ const lines=blocks(raw,t.lo,t.hi);
+ let k=0;let correct=0;
+ for row in t.rows {
+  if evaluate(lines,expand(expr.trim(),history),words(row))==t.answers[k] {correct=correct+1;}
+  k=k+1;
+ }
+ correct
+}

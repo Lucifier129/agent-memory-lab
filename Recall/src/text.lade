@@ -1,0 +1,41 @@
+export fn names():string[] {
+ ["行者","八戒","三藏","唐僧","沙僧","大聖","長老","菩薩","妖王","小妖","老妖","妖精","妖怪","那怪","大仙","清風","明月","龍王","群猴","童子","土地","眾神"]
+}
+export fn verbs():string[] {["道","笑道","喝道","叫道","問道","說道","大驚道","怒道","又道","忙道","聞言道"]}
+export fn tag(n:number):string {"Q" ++ (if n<10 {"00"} else if n<100 {"0"} else {""}) ++ String(n)}
+fn suffix(s:string):string {
+ for v in verbs() {
+  for a in names() {
+   const key=a ++ v;
+   if s.length>=key.length && s.slice(s.length-key.length)==key {return a ++ "\t" ++ v;}
+  }
+ }
+ ""
+}
+// Reassemble adjacent original blocks. Only the explicit lexical forms in the public inventory count.
+export fn turns(raw:string):string[] {
+ let text="";const locations:string[]=[];
+ for row in raw.split("\n") {
+  if row=="" {continue;}
+  if row.slice(0,1)!="B" || row.slice(4,5)!=" " || row.includes("\t") {throw Error("Expected Bnnn followed by a space");}
+  const body=row.slice(5);
+  text=text ++ body;
+  let j=0;
+  while j<body.length {locations.push(row.slice(0,4));j=j+1;}
+ }
+ const hits:string[]=[];let i=0;
+ while i<text.length {
+  if text.slice(i,i+2)=="：「" {
+   const k=suffix(text.slice(Math.max(0,i-9),i));
+   if k!="" {
+    const q=i+2;let stop=q;
+    while stop<text.length && text.slice(stop,stop+1)!="」" {stop=stop+1;}
+    if stop<text.length {
+     hits.push([tag(hits.length+1),locations[i-k.length+1],locations[stop],k,text.slice(q,stop)].join("\t"));
+    }
+   }
+  }
+  i=i+1;
+ }
+ hits
+}

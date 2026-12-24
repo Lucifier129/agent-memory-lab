@@ -1,0 +1,2 @@
+/bin/zsh -lc "sed -n '1,70p' memory.txt"	0	4062
+/bin/zsh -lc "sed -n '71,"'$p'"' memory.txt"	0	3101

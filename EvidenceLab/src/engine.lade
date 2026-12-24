@@ -1,0 +1,111 @@
+// 0..14: imported original actions. -1 terminal, -2 no record.
+// All simulated transfers are local to a single query.
+export data Question {id:string, start:number, links:number[], edit:number, target:number}
+export data Article {actors:string[],refs:string[],actions:string[]}
+export fn article(wiki:string):Article {
+  const actors:string[]=[]; const refs:string[]=[]; const actions:string[]=[];
+  for row in wiki.split("\n") {
+    const v=row.split("|").map((x)=>x.trim());
+    if v.length>=6 && v[1].startsWith("K") {
+      if Number(v[1].slice(1))!=actors.length+1 {throw Error("table order");}
+      actors.push(v[3]);refs.push(v[4]);actions.push(v[2]);
+    }
+  }
+  if actors.length!=15 {throw Error("article");}
+  Article {actors,refs,actions}
+}
+data State {mut x:number}
+export fn key(i:number):string {
+  if i == -1 {return "原";}
+  if i == -2 {return "缺";}
+  "K" ++ (if i<9 {"0"} else {""}) ++ String(i+1)
+}
+export fn trial(seed:number, kind:string, depth:string):Question[] {
+  const s=State{x:seed*1009+2909};
+  const rand=(n:number):number=>{s.x=(s.x*48271)%2147483647; Math.floor(n*s.x/2147483647)};
+  const rows:Question[]=[];
+  const tags=[0,0,0,0,0,0,0,0,1,1,2,2];
+  while rows.length<12 {
+    const pool:number[]=[]; const links:number[]=[]; const walk:number[]=[];
+    let i:number=0;
+    while i<15 {pool.push(i);links.push(-1);i=i+1;}
+    while pool.length>0 {
+      const p=rand(pool.length);walk.push(pool[p]);pool[p]=pool[pool.length-1];pool.pop();
+    }
+    const len=if depth=="short" {2+rand(2)} else {7+rand(4)};
+    const slot=rand(tags.length);const tag=tags[slot];tags[slot]=tags[tags.length-1];tags.pop();
+    i=0;
+    while i<len {links[walk[i]]=walk[i+1];i=i+1;}
+    if tag==1 {links[walk[len]]=walk[rand(len)];}
+    if tag==2 {links[walk[len]]=-2;}
+    i=len+1;
+    while i<14 {
+      if rand(3)!=0 {links[walk[i]]=walk[i+1];}
+      i=i+1;
+    }
+    let edit:number = -1;let target:number = -1;
+    if kind=="delta" {
+      edit=walk[rand(len)];target=links[edit];links[edit]=walk[len+1];
+    }
+    rows.push(Question{id:"Q" ++ String(101+rows.length),start:walk[0],links,edit,target});
+  }
+  rows
+}
+export fn linksAfter(q:Question):number[] {
+  const result=q.links.slice(0);
+  if q.edit>=0 {result[q.edit]=q.target;}
+  result
+}
+export fn path(start:number,map:number[]):number[] {
+  const route:number[]=[];
+  let next=start;
+  while next>=0 && !route.includes(next) {route.push(next);next=map[next];}
+  route.push(next);
+  route
+}
+export fn show(arm:string,book:string,qs:Question[]):string {
+  const lines=[book,"每行先给起点，接着是按编号排序的索引。最后如有修订，以修订为准。"];
+  for q in qs {
+    const parts=[q.id,key(q.start),"｜"];
+    let i:number=0;
+    for to in q.links {parts.push(key(i) ++ "=" ++ key(to));i=i+1;}
+    if q.edit>=0 {parts.push("｜修订 " ++ key(q.edit) ++ "=" ++ key(q.target));}
+    const route=path(q.start,linksAfter(q));
+    if arm=="C" {parts.push("｜生效路径 " ++ route.map((k)=>key(k)).join("→"));}
+    if arm=="T" {
+      const live=linksAfter(q);
+      const subset:string[]=[];
+      i=0;
+      for to in live {
+        if route.includes(i) {subset.push(key(i) ++ "=" ++ key(to));}
+        i=i+1;
+      }
+      parts.push("｜生效相关项 " ++ subset.join(" "));
+    }
+    lines.push(parts.join(" "));
+  }
+  lines.join("\n")
+}
+// Independent reference: solve all known terminals by bounded fixed-point propagation.
+export fn oracle(q:Question,orig:boolean):number {
+  const known:number[]=[];
+  let i:number=0;
+  while i<15 {known.push(-1);i=i+1;}
+  let t=0;
+  while t<15 {
+    i=0;
+    for x in q.links {
+      const to=if !orig && q.edit==i {q.target} else {x};
+      if to == -1 {known[i]=i;}
+      if to>=0 {known[i]=known[to];}
+      i=i+1;
+    }
+    t=t+1;
+  }
+  known[q.start]
+}
+export fn byPath(q:Question):number {
+  const p=path(q.start,linksAfter(q));
+  if p[p.length-1] == -1 {return p[p.length-2];}
+  return -1;
+}

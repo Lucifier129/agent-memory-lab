@@ -1,0 +1,1537 @@
+book	depth	seed	id	oldPath	livePath	naive	expected	guarded	reuseOld	naiveWrong	naiveFalseClaim	deletedQuote	deletedContext
+B	short	54001	Q101	K13>K05>K10>K15>K04>原	K13>K03>K02>原	白骨精/B027	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	54001	Q102	K12>K01>K03>K14>原	K12>K15>K02>原	黄袍怪/B099	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	54001	Q103	K15>K06>K03>K01>原	K15>K06>K13>K07>原	孙悟空/B002	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54001	Q104	K15>K09>K04>K13>K08>K05>K14>原	K15>K09>K07>K06>原	黄袍怪/B099	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54001	Q105	K12>K11>K13>K02>K10>原	K12>K11>K13>K14>原	孙悟空/B068	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	54001	Q106	K04>K03>K13>原	K04>K03>K14>K04	沙僧/B092	X	cycle	false	true	true		
+B	short	54001	Q107	K03>K08>K04>K14>原	K03>K08>K15>原	黄袍怪/B099	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	54001	Q108	K07>K01>K08>原	K07>K01>K10>K01	孙悟空/B047	X	cycle	false	true	true		
+B	short	54001	Q109	K04>K14>K03>原	K04>K09>K07>K12>原	猪八戒/B018	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54001	Q110	K11>K04>K03>K09>K06>K01>K10>K12>K02>K15>K05>K07>K13>原	K11>K04>K14>K08>原	沙僧/B092	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	54001	Q111	K07>K10>K14>原	K07>K06>K02>缺	黄袍怪/B099	X	missing	false	true	true		
+B	short	54001	Q112	K09>K04>原	K09>K10>K03>K11>缺	白骨精/B027	X	missing	false	true	true		
+B	short	54080	Q101	K10>K03>K13>K06>K05>K07>K01>原	K10>K03>K08>K03	孙悟空/B002	X	cycle	false	true	true		
+B	short	54080	Q102	K11>K02>K09>原	K11>K12>K06>K10>原	孙悟空/B065	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54080	Q103	K07>K12>K14>K02>原	K07>K01>K11>原	白骨精/B009	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	54080	Q104	K04>K03>K07>K10>K08>K06>K15>K13>K01>原	K04>K03>K12>原	孙悟空/B002	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54080	Q105	K12>K09>原	K12>K05>K03>原	孙悟空/B065	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	54080	Q106	K04>K14>K02>原	K04>K01>K11>K07>缺	白骨精/B009	X	missing	false	true	true		
+B	short	54080	Q107	K11>K04>K03>K06>K10>原	K11>K04>K03>K15>缺	孙悟空/B068	X	missing	false	true	true		
+B	short	54080	Q108	K04>K09>K14>K15>K01>K13>原	K04>K05>K02>原	沙僧/B092	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	54080	Q109	K10>K12>K11>K04>原	K10>K12>K11>K08>K10	白骨精/B027	X	cycle	false	true	true		
+B	short	54080	Q110	K02>K12>K11>K09>原	K02>K13>K10>K03>原	孙悟空/B065	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	54080	Q111	K12>K02>K01>K09>K10>K11>K05>K15>K04>K03>K08>K07>原	K12>K02>K06>原	唐僧/B046	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54080	Q112	K03>K06>K08>K13>原	K03>K06>K08>K02>原	沙僧/B092	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	54159	Q101	K07>K04>K10>K03>K09>原	K07>K04>K13>原	孙悟空/B065	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	54159	Q102	K15>K09>K08>K05>K03>原	K15>K09>K08>K10>原	猪八戒/B018	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54159	Q103	K12>K14>原	K12>K13>K09>原	黄袍怪/B099	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	54159	Q104	K06>K13>K05>原	K06>K13>K11>原	白骨精/B035	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	54159	Q105	K07>K09>K03>K06>K02>K15>原	K07>K09>K10>缺	沙僧/B100	X	missing	false	true	true		
+B	short	54159	Q106	K12>K06>K07>K13>K03>K04>K15>原	K12>K05>K02>缺	沙僧/B100	X	missing	false	true	true		
+B	short	54159	Q107	K14>K15>原	K14>K06>K01>K03>原	沙僧/B100	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	54159	Q108	K01>K14>原	K01>K09>K08>K01	黄袍怪/B099	X	cycle	false	true	true		
+B	short	54159	Q109	K07>K01>K08>原	K07>K01>K09>K10>原	孙悟空/B047	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54159	Q110	K07>K13>原	K07>K08>K03>K10>原	沙僧/B092	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54159	Q111	K01>K12>K03>K15>K09>原	K01>K12>K10>K01	孙悟空/B065	X	cycle	false	true	true		
+B	short	54159	Q112	K03>K13>K07>K02>原	K03>K13>K06>K01>原	白骨精/B009	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	54238	Q101	K03>K01>K11>原	K03>K04>K06>原	猪八戒/B074	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54238	Q102	K02>K03>原	K02>K08>K04>原	猪八戒/B018	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54238	Q103	K06>K05>K09>K04>原	K06>K05>K08>K10>K08	白骨精/B027	X	cycle	false	true	true		
+B	short	54238	Q104	K08>K01>K05>原	K08>K07>K11>K07	白骨精/B035	X	cycle	false	true	true		
+B	short	54238	Q105	K03>K08>K06>原	K03>K04>K15>K07>原	孙悟空/B040	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54238	Q106	K06>K04>K03>K13>原	K06>K04>K03>K09>缺	沙僧/B092	X	missing	false	true	true		
+B	short	54238	Q107	K02>K08>K06>K12>K05>原	K02>K08>K13>原	白骨精/B035	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	54238	Q108	K14>K15>K09>原	K14>K01>K11>原	孙悟空/B065	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	54238	Q109	K15>K07>K14>K12>原	K15>K04>K11>K03>缺	唐僧/B078	X	missing	false	true	true		
+B	short	54238	Q110	K12>K04>K09>K03>K02>原	K12>K04>K09>K14>原	白骨精/B009	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	54238	Q111	K05>K08>K03>原	K05>K08>K01>K15>原	猪八戒/B018	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	54238	Q112	K12>K04>K09>K05>原	K12>K04>K13>K03>原	白骨精/B035	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	54317	Q101	K15>K04>K11>K08>原	K15>K04>K11>K14>缺	孙悟空/B047	X	missing	false	true	true		
+B	short	54317	Q102	K15>K04>K07>K11>K14>K09>原	K15>K04>K06>K01>原	孙悟空/B065	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	54317	Q103	K15>K03>K11>K05>K14>K06>K04>原	K15>K03>K11>K01>K11	白骨精/B027	X	cycle	false	true	true		
+B	short	54317	Q104	K11>K10>K02>K03>K15>K06>K07>K08>原	K11>K10>K02>K13>缺	孙悟空/B047	X	missing	false	true	true		
+B	short	54317	Q105	K13>K11>K03>原	K13>K11>K01>原	猪八戒/B018	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	54317	Q106	K04>K13>K09>K14>原	K04>K07>K05>K06>原	黄袍怪/B099	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54317	Q107	K01>K08>K11>原	K01>K07>K12>K04>原	猪八戒/B074	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54317	Q108	K03>K01>K10>K02>K05>原	K03>K01>K10>K08>原	白骨精/B035	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	54317	Q109	K12>K04>K08>K15>原	K12>K04>K13>原	沙僧/B100	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	54317	Q110	K13>K10>K02>K09>K11>原	K13>K10>K03>K08>K10	猪八戒/B074	X	cycle	false	true	true		
+B	short	54317	Q111	K08>K15>K04>K13>K06>K05>原	K08>K02>K11>原	白骨精/B035	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	54317	Q112	K01>K10>K11>K09>K06>K15>原	K01>K10>K03>原	沙僧/B100	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	54396	Q101	K12>K05>K04>K14>K10>原	K12>K05>K04>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54396	Q102	K07>K11>原	K07>K05>K14>K10>原	猪八戒/B074	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54396	Q103	K10>K14>K07>K05>原	K10>K13>K04>K09>K04	白骨精/B035	X	cycle	false	true	true		
+B	short	54396	Q104	K08>K13>K10>K15>原	K08>K13>K10>K14>原	沙僧/B100	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	54396	Q105	K07>K04>K12>K11>K14>K15>K02>原	K07>K04>K12>K01>K12	白骨精/B009	X	cycle	false	true	true		
+B	short	54396	Q106	K08>K06>原	K08>K04>K09>原	孙悟空/B040	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	54396	Q107	K03>K12>K07>K08>K01>K05>原	K03>K12>K07>K10>原	白骨精/B035	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54396	Q108	K03>K01>K13>原	K03>K01>K06>原	沙僧/B092	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54396	Q109	K01>K02>K05>K08>K10>K15>K04>K09>K11>原	K01>K02>K05>K14>缺	猪八戒/B074	X	missing	false	true	true		
+B	short	54396	Q110	K11>K12>K15>K13>K03>原	K11>K09>K04>K06>原	猪八戒/B018	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54396	Q111	K06>K12>原	K06>K11>K09>K14>缺	唐僧/B078	X	missing	false	true	true		
+B	short	54396	Q112	K12>K05>K06>原	K12>K09>K10>K14>原	孙悟空/B040	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	54475	Q101	K09>K05>K15>K02>K03>原	K09>K05>K15>K13>原	猪八戒/B018	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	54475	Q102	K15>K05>K10>原	K15>K07>K04>K06>K07	孙悟空/B068	X	cycle	false	true	true		
+B	short	54475	Q103	K09>K11>K01>K04>K06>K03>K14>K13>K12>原	K09>K11>K05>K02>原	唐僧/B078	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	54475	Q104	K05>K01>K15>K02>K08>原	K05>K01>K15>K06>原	孙悟空/B047	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54475	Q105	K01>K11>K14>K05>K04>K12>K13>K09>K03>原	K01>K11>K10>原	猪八戒/B018	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54475	Q106	K12>K08>K03>K09>原	K12>K02>K13>K07>原	孙悟空/B065	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54475	Q107	K05>K09>原	K05>K12>K10>原	孙悟空/B065	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54475	Q108	K05>K14>K10>K01>原	K05>K04>K03>K09>K05	孙悟空/B002	X	cycle	false	true	true		
+B	short	54475	Q109	K01>K10>K09>K14>原	K01>K10>K15>原	黄袍怪/B099	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	54475	Q110	K02>K03>K01>K10>原	K02>K13>K12>原	孙悟空/B068	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54475	Q111	K08>K03>K01>原	K08>K03>K10>缺	孙悟空/B002	X	missing	false	true	true		
+B	short	54475	Q112	K03>K14>K08>K06>原	K03>K14>K04>K13>缺	孙悟空/B040	X	missing	false	true	true		
+B	short	54554	Q101	K06>K05>K01>K10>K07>原	K06>K05>K01>K12>缺	唐僧/B046	X	missing	false	true	true		
+B	short	54554	Q102	K07>K09>K14>K06>原	K07>K09>K03>K13>原	孙悟空/B040	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	54554	Q103	K15>K01>原	K15>K05>K03>K12>原	孙悟空/B002	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54554	Q104	K09>K01>K06>K15>原	K09>K02>K03>K12>原	沙僧/B100	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54554	Q105	K10>K09>K07>原	K10>K09>K03>K09	唐僧/B046	X	cycle	false	true	true		
+B	short	54554	Q106	K01>K08>K09>原	K01>K13>K04>原	孙悟空/B065	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54554	Q107	K09>K10>K12>K05>K06>K11>原	K09>K10>K12>K01>原	猪八戒/B074	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	54554	Q108	K06>K09>原	K06>K08>K01>K12>缺	孙悟空/B065	X	missing	false	true	true		
+B	short	54554	Q109	K11>K01>K04>K14>原	K11>K01>K03>K09>K03	黄袍怪/B099	X	cycle	false	true	true		
+B	short	54554	Q110	K11>K08>K07>K10>原	K11>K08>K07>K03>原	孙悟空/B068	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	54554	Q111	K02>K06>K13>K04>K15>K09>原	K02>K01>K05>原	孙悟空/B065	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	54554	Q112	K12>K11>K09>K01>K15>原	K12>K11>K09>K07>原	沙僧/B100	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54633	Q101	K03>K05>K07>K13>K01>K04>K14>K09>原	K03>K05>K07>K15>原	孙悟空/B065	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	54633	Q102	K14>K10>K13>K03>原	K14>K10>K02>K12>缺	猪八戒/B018	X	missing	false	true	true		
+B	short	54633	Q103	K09>K01>K08>K13>K15>K14>K06>K11>原	K09>K01>K10>原	猪八戒/B074	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54633	Q104	K15>K06>K13>K01>K03>K14>K07>K02>K10>原	K15>K06>K09>K15	孙悟空/B068	X	cycle	false	true	true		
+B	short	54633	Q105	K07>K01>原	K07>K15>K04>K05>原	孙悟空/B002	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	54633	Q106	K12>K11>K14>K01>原	K12>K08>K10>原	孙悟空/B002	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54633	Q107	K10>K01>K15>原	K10>K01>K03>K04>原	沙僧/B100	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54633	Q108	K12>K03>K01>K08>原	K12>K15>K04>原	孙悟空/B047	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54633	Q109	K11>K06>K12>K03>K13>原	K11>K06>K12>K04>K12	沙僧/B092	X	cycle	false	true	true		
+B	short	54633	Q110	K02>K12>原	K02>K08>K07>缺	唐僧/B078	X	missing	false	true	true		
+B	short	54633	Q111	K12>K03>K09>K06>K10>K08>原	K12>K03>K09>K05>原	孙悟空/B047	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	54633	Q112	K02>K03>K04>原	K02>K15>K11>K12>原	白骨精/B027	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54712	Q101	K15>K06>K05>K04>K11>K14>原	K15>K06>K12>K15	黄袍怪/B099	X	cycle	false	true	true		
+B	short	54712	Q102	K01>K10>K08>K12>原	K01>K10>K08>K11>原	唐僧/B078	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	54712	Q103	K03>K05>K10>K11>K09>K01>K12>原	K03>K05>K10>K04>原	唐僧/B078	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54712	Q104	K09>K04>K06>K05>K15>K08>K03>K02>K10>原	K09>K04>K06>K13>缺	孙悟空/B068	X	missing	false	true	true		
+B	short	54712	Q105	K03>K04>K08>K05>原	K03>K04>K14>原	白骨精/B035	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	54712	Q106	K09>K12>K01>K05>原	K09>K12>K10>K09	白骨精/B035	X	cycle	false	true	true		
+B	short	54712	Q107	K04>K06>K08>K11>原	K04>K15>K02>K13>缺	猪八戒/B074	X	missing	false	true	true		
+B	short	54712	Q108	K10>K02>K01>K12>K07>原	K10>K08>K09>原	唐僧/B046	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	54712	Q109	K02>K07>K09>K03>K05>K01>K10>K11>原	K02>K07>K14>K04>原	猪八戒/B074	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54712	Q110	K11>K13>K07>K14>原	K11>K13>K03>K06>原	黄袍怪/B099	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54712	Q111	K01>K15>K13>K06>原	K01>K15>K12>原	孙悟空/B040	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54712	Q112	K09>K10>K07>原	K09>K10>K08>K04>原	唐僧/B046	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	54791	Q101	K12>K06>K08>原	K12>K06>K05>原	孙悟空/B047	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	54791	Q102	K15>K14>K06>K13>K01>K05>原	K15>K14>K06>K12>缺	白骨精/B035	X	missing	false	true	true		
+B	short	54791	Q103	K07>K09>K12>K11>K10>K14>原	K07>K09>K13>K08>K09	黄袍怪/B099	X	cycle	false	true	true		
+B	short	54791	Q104	K12>K08>K14>原	K12>K13>K01>K15>缺	黄袍怪/B099	X	missing	false	true	true		
+B	short	54791	Q105	K11>K01>K14>K05>K06>原	K11>K01>K02>原	孙悟空/B040	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	54791	Q106	K06>K02>K01>K12>原	K06>K03>K11>K03	唐僧/B078	X	cycle	false	true	true		
+B	short	54791	Q107	K07>K14>K10>K08>K12>K13>K09>K04>K03>K15>K02>K11>原	K07>K06>K01>K05>原	猪八戒/B074	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	54791	Q108	K07>K12>K03>K05>K09>原	K07>K12>K02>原	孙悟空/B065	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	54791	Q109	K12>K01>K09>K03>K11>K08>K15>原	K12>K01>K09>K05>原	沙僧/B100	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	54791	Q110	K05>K02>K03>K09>原	K05>K04>K11>K13>原	孙悟空/B065	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	54791	Q111	K13>K05>K04>K15>原	K13>K05>K08>原	沙僧/B100	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	54791	Q112	K01>K09>K10>原	K01>K04>K05>原	孙悟空/B068	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	54870	Q101	K08>K11>K15>K01>原	K08>K06>K10>原	孙悟空/B002	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	54870	Q102	K01>K05>原	K01>K12>K03>缺	白骨精/B035	X	missing	false	true	true		
+B	short	54870	Q103	K02>K09>K15>K13>K10>K11>原	K02>K09>K07>原	猪八戒/B074	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54870	Q104	K08>K04>K15>K11>原	K08>K10>K06>K12>原	猪八戒/B074	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	54870	Q105	K14>K04>K02>K12>K01>K11>K13>K03>K05>原	K14>K15>K07>K06>原	白骨精/B035	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54870	Q106	K04>K07>K09>原	K04>K07>K12>K15>K07	孙悟空/B065	X	cycle	false	true	true		
+B	short	54870	Q107	K07>K09>K11>原	K07>K09>K15>原	猪八戒/B074	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	54870	Q108	K03>K15>K09>K06>原	K03>K02>K07>原	孙悟空/B040	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54870	Q109	K08>K09>K15>原	K08>K09>K12>K06>缺	沙僧/B100	X	missing	false	true	true		
+B	short	54870	Q110	K14>K09>K07>K08>K03>K04>原	K14>K09>K07>K05>K14	白骨精/B027	X	cycle	false	true	true		
+B	short	54870	Q111	K10>K11>K02>原	K10>K05>K09>原	白骨精/B009	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	54870	Q112	K13>K02>K14>原	K13>K02>K01>原	黄袍怪/B099	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	54949	Q101	K05>K02>K15>K11>K13>K12>K04>原	K05>K07>K03>K07	白骨精/B027	X	cycle	false	true	true		
+B	short	54949	Q102	K12>K13>K10>K03>K06>原	K12>K13>K10>K09>原	孙悟空/B040	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	54949	Q103	K09>K07>K06>原	K09>K05>K14>原	孙悟空/B040	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	54949	Q104	K02>K06>K03>K07>原	K02>K06>K11>K06	唐僧/B046	X	cycle	false	true	true		
+B	short	54949	Q105	K14>K08>K01>K07>K13>K09>K03>原	K14>K08>K01>K06>原	猪八戒/B018	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54949	Q106	K15>K06>K05>K02>K04>K10>原	K15>K06>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54949	Q107	K10>K11>K12>K05>K04>K01>K02>原	K10>K11>K12>K06>原	白骨精/B009	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	54949	Q108	K06>K14>K04>K03>K11>原	K06>K14>K04>K01>原	猪八戒/B074	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	54949	Q109	K03>K15>K02>K13>原	K03>K15>K02>K07>原	沙僧/B092	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	54949	Q110	K09>K14>K11>K03>K12>K08>K13>K01>K06>K10>K05>K07>K15>K04>原	K09>K14>K02>缺	白骨精/B027	X	missing	false	true	true		
+B	short	54949	Q111	K14>K01>K02>K05>K04>K10>K09>原	K14>K01>K13>缺	孙悟空/B065	X	missing	false	true	true		
+B	short	54949	Q112	K06>K13>K15>原	K06>K13>K05>原	沙僧/B100	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55028	Q101	K02>K15>K09>K05>原	K02>K07>K08>K04>原	白骨精/B035	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	55028	Q102	K06>K05>K09>K02>K04>原	K06>K05>K09>K08>K06	白骨精/B027	X	cycle	false	true	true		
+B	short	55028	Q103	K08>K03>原	K08>K01>K13>原	猪八戒/B018	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55028	Q104	K05>K11>K04>原	K05>K11>K01>K11	白骨精/B027	X	cycle	false	true	true		
+B	short	55028	Q105	K09>K10>原	K09>K05>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	55028	Q106	K01>K13>原	K01>K08>K03>K05>原	沙僧/B092	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55028	Q107	K01>K11>K03>K05>K07>原	K01>K11>K09>原	唐僧/B046	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55028	Q108	K11>K06>K13>K15>K02>K14>K08>K09>K07>K12>K03>K01>原	K11>K06>K05>原	孙悟空/B002	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55028	Q109	K12>K07>原	K12>K05>K09>缺	唐僧/B046	X	missing	false	true	true		
+B	short	55028	Q110	K12>K03>K14>K02>K10>K08>原	K12>K05>K11>K04>缺	孙悟空/B047	X	missing	false	true	true		
+B	short	55028	Q111	K12>K04>K03>K09>K02>原	K12>K04>K14>K08>原	白骨精/B009	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55028	Q112	K15>K10>K02>原	K15>K10>K14>K13>原	白骨精/B009	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55107	Q101	K14>K10>K02>K12>K04>K05>K11>K09>K03>原	K14>K07>K13>K15>原	猪八戒/B018	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	55107	Q102	K13>K06>K08>K14>K10>K04>K12>原	K13>K06>K08>K05>缺	唐僧/B078	X	missing	false	true	true		
+B	short	55107	Q103	K08>K04>K07>K01>K14>原	K08>K04>K07>K15>原	黄袍怪/B099	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	55107	Q104	K05>K08>K11>K13>K01>K09>K04>K02>K10>原	K05>K12>K06>K15>原	孙悟空/B068	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	55107	Q105	K01>K12>原	K01>K10>K09>K05>原	唐僧/B078	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55107	Q106	K10>K05>K09>K04>K01>K06>原	K10>K05>K11>原	孙悟空/B040	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55107	Q107	K13>K06>K14>K12>K10>K05>K04>K08>K15>K09>原	K13>K06>K14>K03>K06	孙悟空/B065	X	cycle	false	true	true		
+B	short	55107	Q108	K12>K08>K11>K09>原	K12>K04>K05>原	孙悟空/B065	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55107	Q109	K02>K03>K07>K04>K06>原	K02>K03>K10>原	孙悟空/B040	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	55107	Q110	K11>K05>原	K11>K15>K10>K09>原	白骨精/B035	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55107	Q111	K05>K10>K03>K06>K11>原	K05>K10>K03>K07>K05	猪八戒/B074	X	cycle	false	true	true		
+B	short	55107	Q112	K12>K06>K14>K10>K05>原	K12>K01>K15>K07>缺	白骨精/B035	X	missing	false	true	true		
+B	short	55186	Q101	K11>K07>原	K11>K08>K06>K10>缺	唐僧/B046	X	missing	false	true	true		
+B	short	55186	Q102	K05>K02>K11>原	K05>K08>K07>原	猪八戒/B074	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	55186	Q103	K15>K14>K12>K09>K01>K03>K11>K07>原	K15>K14>K04>K15	唐僧/B046	X	cycle	false	true	true		
+B	short	55186	Q104	K15>K11>K04>K08>K07>K02>K13>K06>K12>原	K15>K05>K03>缺	唐僧/B078	X	missing	false	true	true		
+B	short	55186	Q105	K03>K15>K05>K06>K09>K01>原	K03>K15>K08>K04>原	孙悟空/B002	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	55186	Q106	K10>K07>K12>K04>K13>K05>K09>K01>原	K10>K03>K11>原	孙悟空/B002	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55186	Q107	K07>K01>K13>K14>K02>原	K07>K01>K05>K09>原	白骨精/B009	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55186	Q108	K06>K15>K01>K05>K07>K02>K09>K11>原	K06>K04>K14>原	猪八戒/B074	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55186	Q109	K03>K05>K12>K06>原	K03>K13>K10>K14>原	孙悟空/B040	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55186	Q110	K06>K01>K10>K12>K14>原	K06>K01>K02>K03>原	黄袍怪/B099	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	55186	Q111	K01>K11>K08>原	K01>K12>K03>原	孙悟空/B047	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	55186	Q112	K06>K02>K05>原	K06>K02>K03>K02	白骨精/B035	X	cycle	false	true	true		
+B	short	55265	Q101	K08>K04>K09>K03>K07>原	K08>K15>K11>K12>原	唐僧/B046	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	55265	Q102	K13>K10>K11>原	K13>K10>K06>原	猪八戒/B074	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	55265	Q103	K10>K15>K03>K09>原	K10>K07>K13>原	孙悟空/B065	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55265	Q104	K13>K09>K15>K02>原	K13>K09>K15>K08>原	白骨精/B009	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55265	Q105	K10>K07>K13>K11>K05>K09>K03>K15>原	K10>K01>K14>K08>原	沙僧/B100	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55265	Q106	K05>K15>K03>K11>K13>K06>K04>K09>K02>原	K05>K15>K12>缺	白骨精/B009	X	missing	false	true	true		
+B	short	55265	Q107	K13>K02>原	K13>K01>K08>缺	白骨精/B009	X	missing	false	true	true		
+B	short	55265	Q108	K13>K06>K05>K02>K10>K15>K01>原	K13>K03>K07>K09>原	孙悟空/B002	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55265	Q109	K04>K12>K06>K11>K10>原	K04>K12>K14>原	孙悟空/B068	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55265	Q110	K10>K08>K05>K03>K04>原	K10>K14>K06>K15>原	白骨精/B027	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	55265	Q111	K01>K12>原	K01>K13>K02>K01	唐僧/B078	X	cycle	false	true	true		
+B	short	55265	Q112	K13>K10>K08>原	K13>K10>K15>K14>K10	孙悟空/B047	X	cycle	false	true	true		
+B	short	55344	Q101	K05>K03>K01>K12>K15>K13>K11>原	K05>K08>K04>原	猪八戒/B074	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	55344	Q102	K12>K05>K10>K13>原	K12>K05>K08>K09>缺	沙僧/B092	X	missing	false	true	true		
+B	short	55344	Q103	K06>K14>K12>K11>K05>K01>K15>K07>K03>原	K06>K13>K08>原	猪八戒/B018	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55344	Q104	K15>K05>K13>K08>K10>K06>K01>原	K15>K04>K09>K02>K09	孙悟空/B002	X	cycle	false	true	true		
+B	short	55344	Q105	K14>K08>原	K14>K12>K01>原	孙悟空/B047	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	55344	Q106	K04>K05>K08>K06>K09>K11>K07>K14>原	K04>K05>K01>K12>原	黄袍怪/B099	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	55344	Q107	K15>K02>K03>原	K15>K12>K04>缺	猪八戒/B018	X	missing	false	true	true		
+B	short	55344	Q108	K15>K09>K11>K04>K06>原	K15>K12>K02>K07>原	孙悟空/B040	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	55344	Q109	K05>K02>K11>原	K05>K08>K01>原	猪八戒/B074	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	55344	Q110	K09>K11>K03>K14>原	K09>K11>K06>原	黄袍怪/B099	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	55344	Q111	K06>K01>K07>K11>原	K06>K09>K08>原	猪八戒/B074	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55344	Q112	K04>K08>K01>原	K04>K11>K02>K12>K04	孙悟空/B002	X	cycle	false	true	true		
+B	short	55423	Q101	K02>K08>K06>K13>K07>K10>K01>K05>K11>K03>K12>原	K02>K08>K09>原	唐僧/B078	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55423	Q102	K14>K02>K06>K09>原	K14>K04>K15>缺	孙悟空/B065	X	missing	false	true	true		
+B	short	55423	Q103	K06>K04>K01>K13>K15>K09>K03>原	K06>K04>K07>K06	猪八戒/B018	X	cycle	false	true	true		
+B	short	55423	Q104	K05>K08>K14>K09>K10>K07>K04>K15>K11>K13>K02>K03>K06>K12>原	K05>K08>K14>K01>原	唐僧/B078	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	55423	Q105	K10>K07>K08>K05>原	K10>K07>K09>原	白骨精/B035	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55423	Q106	K06>K03>K09>K08>原	K06>K03>K09>K10>原	孙悟空/B047	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	55423	Q107	K15>K06>K05>K08>原	K15>K06>K13>K07>缺	孙悟空/B047	X	missing	false	true	true		
+B	short	55423	Q108	K12>K02>K06>K03>原	K12>K01>K08>K13>原	猪八戒/B018	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55423	Q109	K13>K04>K14>K01>K07>K10>K06>K12>K15>原	K13>K04>K08>原	沙僧/B100	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55423	Q110	K04>K02>K08>K06>K03>K10>K12>原	K04>K02>K14>K04	唐僧/B078	X	cycle	false	true	true		
+B	short	55423	Q111	K06>K13>K04>K15>原	K06>K13>K04>K11>原	沙僧/B100	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55423	Q112	K12>K01>原	K12>K08>K06>K04>原	孙悟空/B002	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	55502	Q101	K13>K14>K05>原	K13>K09>K02>原	白骨精/B035	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	55502	Q102	K01>K03>K07>K02>K10>原	K01>K03>K15>缺	孙悟空/B068	X	missing	false	true	true		
+B	short	55502	Q103	K13>K15>K06>K05>K07>K10>K12>原	K13>K15>K06>K14>原	唐僧/B078	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55502	Q104	K06>K07>K10>K04>原	K06>K07>K13>K12>原	白骨精/B027	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	55502	Q105	K02>K14>K04>K07>K05>原	K02>K08>K06>K11>原	白骨精/B035	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55502	Q106	K02>K12>K11>K04>K13>原	K02>K12>K11>K06>原	沙僧/B092	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	55502	Q107	K01>K14>K06>K09>K08>K04>原	K01>K14>K12>K03>缺	白骨精/B027	X	missing	false	true	true		
+B	short	55502	Q108	K09>K04>原	K09>K12>K15>K08>原	白骨精/B027	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55502	Q109	K01>K13>K11>原	K01>K07>K04>原	猪八戒/B074	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	55502	Q110	K09>K10>K13>K06>K08>原	K09>K10>K13>K14>原	孙悟空/B047	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55502	Q111	K12>K11>K06>原	K12>K11>K13>K12	孙悟空/B040	X	cycle	false	true	true		
+B	short	55502	Q112	K10>K03>K05>原	K10>K03>K14>K10	白骨精/B035	X	cycle	false	true	true		
+B	short	55581	Q101	K10>K11>原	K10>K09>K07>K10	猪八戒/B074	X	cycle	false	true	true		
+B	short	55581	Q102	K01>K11>K15>原	K01>K11>K12>K10>原	沙僧/B100	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	55581	Q103	K05>K09>K04>K13>K08>K06>原	K05>K09>K04>K11>原	孙悟空/B040	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55581	Q104	K08>K02>K06>原	K08>K02>K09>原	孙悟空/B040	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55581	Q105	K06>K04>K09>K02>原	K06>K04>K14>缺	白骨精/B009	X	missing	false	true	true		
+B	short	55581	Q106	K02>K07>K01>原	K02>K07>K06>原	孙悟空/B002	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	55581	Q107	K06>K02>K05>原	K06>K10>K14>原	白骨精/B035	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55581	Q108	K10>K07>K13>K11>K12>K01>K02>K04>原	K10>K07>K15>原	白骨精/B027	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	55581	Q109	K12>K11>K08>原	K12>K11>K04>K07>原	孙悟空/B047	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	55581	Q110	K13>K04>原	K13>K06>K08>K15>缺	白骨精/B027	X	missing	false	true	true		
+B	short	55581	Q111	K04>K12>K08>K15>原	K04>K12>K07>K04	沙僧/B100	X	cycle	false	true	true		
+B	short	55581	Q112	K02>K03>K10>原	K02>K03>K12>原	孙悟空/B068	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	55660	Q101	K07>K09>K10>原	K07>K09>K12>K02>原	孙悟空/B068	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	55660	Q102	K04>K07>K14>K11>原	K04>K15>K13>K04	猪八戒/B074	X	cycle	false	true	true		
+B	short	55660	Q103	K13>K04>K14>K15>原	K13>K04>K02>原	沙僧/B100	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	55660	Q104	K11>K05>K09>原	K11>K04>K12>K11	孙悟空/B065	X	cycle	false	true	true		
+B	short	55660	Q105	K11>K15>K06>K07>K04>K09>K10>K02>K13>原	K11>K15>K12>K05>原	沙僧/B092	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55660	Q106	K09>K08>K12>K11>K04>K07>K05>K01>K15>K02>K06>原	K09>K08>K10>原	孙悟空/B040	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	55660	Q107	K12>K15>原	K12>K09>K05>K13>原	沙僧/B100	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55660	Q108	K14>K13>K08>K15>K10>K03>原	K14>K13>K11>K02>原	猪八戒/B018	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	55660	Q109	K05>K14>原	K05>K15>K13>缺	黄袍怪/B099	X	missing	false	true	true		
+B	short	55660	Q110	K04>K15>原	K04>K01>K14>K03>原	沙僧/B100	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	55660	Q111	K08>K10>原	K08>K15>K11>原	孙悟空/B068	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55660	Q112	K08>K02>原	K08>K13>K07>K03>缺	白骨精/B009	X	missing	false	true	true		
+B	short	55739	Q101	K04>K10>K07>K01>原	K04>K10>K05>K13>原	孙悟空/B002	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55739	Q102	K12>K06>K03>K08>K01>K13>原	K12>K06>K15>原	沙僧/B092	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	55739	Q103	K14>K09>K10>K08>K15>原	K14>K04>K12>K13>原	沙僧/B100	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55739	Q104	K05>K04>K06>K01>K07>K02>原	K05>K13>K15>K12>K13	白骨精/B009	X	cycle	false	true	true		
+B	short	55739	Q105	K09>K01>K02>原	K09>K01>K12>原	白骨精/B009	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	55739	Q106	K05>K10>K06>K01>K14>K04>K08>原	K05>K10>K09>K13>原	孙悟空/B047	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55739	Q107	K01>K06>K07>K04>原	K01>K10>K14>K11>缺	白骨精/B027	X	missing	false	true	true		
+B	short	55739	Q108	K03>K06>K15>K04>K09>原	K03>K06>K13>原	孙悟空/B065	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55739	Q109	K06>K02>原	K06>K13>K14>K11>原	白骨精/B009	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55739	Q110	K11>K06>K07>K08>K14>K12>原	K11>K06>K09>K06	唐僧/B078	X	cycle	false	true	true		
+B	short	55739	Q111	K15>K02>原	K15>K12>K04>原	白骨精/B009	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	55739	Q112	K09>K01>K11>原	K09>K01>K15>缺	猪八戒/B074	X	missing	false	true	true		
+B	short	55818	Q101	K01>K04>原	K01>K10>K14>K08>K10	白骨精/B027	X	cycle	false	true	true		
+B	short	55818	Q102	K08>K12>K02>K15>K04>K03>K05>原	K08>K12>K13>缺	白骨精/B035	X	missing	false	true	true		
+B	short	55818	Q103	K12>K03>K10>原	K12>K08>K15>原	孙悟空/B068	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	55818	Q104	K15>K04>K08>K03>K07>K01>原	K15>K09>K11>K10>原	孙悟空/B002	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	55818	Q105	K14>K15>K05>原	K14>K10>K08>原	白骨精/B035	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55818	Q106	K15>K10>K02>K12>K13>原	K15>K10>K11>原	沙僧/B092	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55818	Q107	K15>K01>K05>K13>K09>K14>K12>K10>原	K15>K01>K05>K11>原	孙悟空/B068	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55818	Q108	K12>K07>K09>K02>K04>K15>K03>K08>K06>原	K12>K07>K11>K13>原	孙悟空/B040	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55818	Q109	K06>K10>K07>K15>原	K06>K10>K07>K05>缺	沙僧/B100	X	missing	false	true	true		
+B	short	55818	Q110	K13>K04>K11>K03>K10>K09>原	K13>K04>K12>K05>K04	孙悟空/B065	X	cycle	false	true	true		
+B	short	55818	Q111	K12>K06>K03>K01>K08>K07>K04>原	K12>K02>K13>原	白骨精/B027	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	55818	Q112	K01>K09>K06>K14>K11>原	K01>K09>K06>K03>原	猪八戒/B074	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	55897	Q101	K13>K10>K01>K08>K02>原	K13>K10>K03>K14>原	白骨精/B009	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55897	Q102	K11>K09>K14>原	K11>K09>K10>原	黄袍怪/B099	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	55897	Q103	K05>K03>K14>K07>K08>K01>K02>原	K05>K03>K14>K09>缺	白骨精/B009	X	missing	false	true	true		
+B	short	55897	Q104	K15>K03>K12>原	K15>K04>K08>原	唐僧/B078	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55897	Q105	K09>K11>K10>K02>K04>K15>原	K09>K11>K07>K12>K11	沙僧/B100	X	cycle	false	true	true		
+B	short	55897	Q106	K14>K05>K13>K02>原	K14>K05>K10>K12>K10	白骨精/B009	X	cycle	false	true	true		
+B	short	55897	Q107	K08>K02>K13>K14>原	K08>K02>K03>缺	黄袍怪/B099	X	missing	false	true	true		
+B	short	55897	Q108	K09>K11>K02>K15>K13>K14>K10>原	K09>K11>K03>K12>原	孙悟空/B068	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	55897	Q109	K14>K05>K01>K12>原	K14>K05>K01>K07>原	唐僧/B078	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	55897	Q110	K05>K15>K09>原	K05>K13>K04>K01>原	孙悟空/B065	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	55897	Q111	K05>K12>K04>原	K05>K09>K06>K14>原	白骨精/B027	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	55897	Q112	K09>K02>K06>原	K09>K05>K07>K03>原	孙悟空/B040	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	55976	Q101	K10>K01>原	K10>K11>K08>原	孙悟空/B002	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	55976	Q102	K11>K09>K10>K13>K03>K07>原	K11>K09>K06>K15>缺	唐僧/B046	X	missing	false	true	true		
+B	short	55976	Q103	K15>K10>K12>K01>K06>原	K15>K10>K12>K08>K15	孙悟空/B040	X	cycle	false	true	true		
+B	short	55976	Q104	K06>K14>K08>K10>原	K06>K04>K12>K09>原	孙悟空/B068	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	55976	Q105	K01>K08>K13>K10>K11>K07>K04>原	K01>K08>K05>原	白骨精/B027	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55976	Q106	K12>K01>K07>原	K12>K09>K11>原	唐僧/B046	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	55976	Q107	K07>K01>原	K07>K05>K04>缺	孙悟空/B002	X	missing	false	true	true		
+B	short	55976	Q108	K06>K01>K05>K15>K12>K08>K04>K10>K13>K11>K03>K07>K02>原	K06>K01>K09>K14>K09	白骨精/B009	X	cycle	false	true	true		
+B	short	55976	Q109	K01>K14>K08>K04>K02>原	K01>K09>K10>原	白骨精/B009	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	55976	Q110	K10>K15>K04>K02>K01>K09>原	K10>K15>K12>K05>原	孙悟空/B065	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	55976	Q111	K11>K06>K08>K14>原	K11>K06>K02>原	黄袍怪/B099	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	55976	Q112	K12>K14>K05>K07>K06>K01>K10>K08>原	K12>K14>K15>原	孙悟空/B047	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	56055	Q101	K07>K11>K04>原	K07>K11>K01>缺	白骨精/B027	X	missing	false	true	true		
+B	short	56055	Q102	K13>K08>K04>K06>K07>K10>原	K13>K08>K03>缺	孙悟空/B068	X	missing	false	true	true		
+B	short	56055	Q103	K03>K08>K13>原	K03>K08>K06>原	沙僧/B092	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	56055	Q104	K13>K07>K01>原	K13>K08>K03>原	孙悟空/B002	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	56055	Q105	K03>K12>K01>原	K03>K12>K14>K09>原	孙悟空/B002	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	56055	Q106	K14>K04>K12>K05>K08>K15>K02>原	K14>K13>K03>原	白骨精/B009	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	56055	Q107	K08>K06>K05>K14>K15>原	K08>K06>K13>K09>原	沙僧/B100	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	56055	Q108	K03>K05>K02>K09>K04>原	K03>K05>K02>K01>K05	白骨精/B027	X	cycle	false	true	true		
+B	short	56055	Q109	K11>K10>原	K11>K03>K13>原	孙悟空/B068	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	56055	Q110	K15>K04>K06>K03>原	K15>K05>K14>K11>原	猪八戒/B018	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	56055	Q111	K15>K10>K09>K04>K01>K03>K13>原	K15>K02>K06>原	沙僧/B092	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	56055	Q112	K05>K11>K14>原	K05>K11>K04>K09>K04	黄袍怪/B099	X	cycle	false	true	true		
+B	short	56134	Q101	K03>K13>K15>K09>K08>K10>K02>K05>K01>K04>K12>K14>K07>原	K03>K11>K06>原	唐僧/B046	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	56134	Q102	K15>K08>K02>K13>K03>K11>K05>原	K15>K07>K12>缺	白骨精/B035	X	missing	false	true	true		
+B	short	56134	Q103	K10>K03>K11>原	K10>K03>K05>原	猪八戒/B074	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	56134	Q104	K08>K14>原	K08>K03>K15>K10>原	黄袍怪/B099	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	56134	Q105	K04>K05>原	K04>K14>K03>K12>原	白骨精/B035	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	56134	Q106	K06>K03>K04>K11>原	K06>K03>K13>原	猪八戒/B074	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	56134	Q107	K05>K10>K07>K11>原	K05>K10>K07>K14>缺	猪八戒/B074	X	missing	false	true	true		
+B	short	56134	Q108	K11>K14>K02>原	K11>K14>K08>K07>原	白骨精/B009	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	56134	Q109	K07>K15>K05>K02>K09>原	K07>K15>K05>K10>K07	孙悟空/B065	X	cycle	false	true	true		
+B	short	56134	Q110	K10>K12>K14>K13>原	K10>K15>K05>K15	沙僧/B092	X	cycle	false	true	true		
+B	short	56134	Q111	K04>K12>K14>原	K04>K12>K11>原	黄袍怪/B099	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	56134	Q112	K14>K07>K04>K13>原	K14>K07>K08>K12>原	沙僧/B092	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	56213	Q101	K15>K11>K09>K10>K03>K01>原	K15>K11>K14>原	孙悟空/B002	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	short	56213	Q102	K02>K06>K13>原	K02>K06>K09>K01>缺	沙僧/B092	X	missing	false	true	true		
+B	short	56213	Q103	K02>K03>原	K02>K15>K12>原	猪八戒/B018	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	56213	Q104	K14>K02>K12>K13>原	K14>K02>K12>K01>原	沙僧/B092	孙悟空/B002	bound	false	true	false	no-evidence	
+B	short	56213	Q105	K08>K01>K11>K13>原	K08>K01>K11>K15>原	沙僧/B092	沙僧/B100	bound	false	true	false	no-evidence	
+B	short	56213	Q106	K06>K05>原	K06>K03>K07>K01>K06	白骨精/B035	X	cycle	false	true	true		
+B	short	56213	Q107	K04>K15>K08>K13>K03>K14>原	K04>K15>K12>K04	黄袍怪/B099	X	cycle	false	true	true		
+B	short	56213	Q108	K12>K13>K05>K08>K06>K15>原	K12>K13>K14>K03>原	沙僧/B100	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	56213	Q109	K15>K13>K11>K14>K03>K09>K12>K04>K06>K10>K02>原	K15>K01>K05>原	白骨精/B009	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	56213	Q110	K05>K10>K04>原	K05>K10>K09>原	白骨精/B027	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	56213	Q111	K09>K08>K03>原	K09>K08>K02>K13>缺	猪八戒/B018	X	missing	false	true	true		
+B	short	56213	Q112	K06>K07>K13>K08>K03>K14>原	K06>K07>K04>K12>原	黄袍怪/B099	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	56292	Q101	K12>K14>K07>K06>原	K12>K15>K04>原	孙悟空/B040	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	56292	Q102	K03>K13>K10>K15>K14>K11>K02>K07>K12>原	K03>K04>K05>K06>缺	唐僧/B078	X	missing	false	true	true		
+B	short	56292	Q103	K13>K01>K14>原	K13>K08>K07>原	黄袍怪/B099	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	56292	Q104	K02>K03>原	K02>K11>K07>K13>原	猪八戒/B018	沙僧/B092	bound	false	true	false	no-evidence	
+B	short	56292	Q105	K01>K13>K15>K11>K10>原	K01>K13>K08>原	孙悟空/B068	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	56292	Q106	K01>K07>K04>原	K01>K11>K02>K11	白骨精/B027	X	cycle	false	true	true		
+B	short	56292	Q107	K02>K11>K07>原	K02>K11>K08>原	唐僧/B046	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	56292	Q108	K03>K06>K14>原	K03>K06>K04>K10>原	黄袍怪/B099	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	56292	Q109	K12>K01>K05>K02>K06>K03>K11>K07>K10>K04>K15>K09>K14>原	K12>K13>K08>K13	黄袍怪/B099	X	cycle	false	true	true		
+B	short	56292	Q110	K05>K04>K09>原	K05>K11>K08>原	孙悟空/B065	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	56292	Q111	K07>K03>原	K07>K05>K15>K11>缺	猪八戒/B018	X	missing	false	true	true		
+B	short	56292	Q112	K01>K02>K10>原	K01>K04>K08>原	孙悟空/B068	孙悟空/B047	bound	false	true	false	no-evidence	
+B	short	56371	Q101	K09>K12>K04>K10>K06>K07>K13>K01>原	K09>K12>K15>K03>原	孙悟空/B002	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	56371	Q102	K10>K05>K02>K15>K01>K11>K07>原	K10>K05>K03>原	唐僧/B046	猪八戒/B018	bound	false	true	false	no-evidence	
+B	short	56371	Q103	K08>K11>原	K08>K01>K03>K01	猪八戒/B074	X	cycle	false	true	true		
+B	short	56371	Q104	K06>K03>K01>原	K06>K03>K13>K07>原	孙悟空/B002	唐僧/B046	bound	false	true	false	no-evidence	
+B	short	56371	Q105	K11>K06>K07>K08>K04>K10>K02>原	K11>K06>K07>K01>缺	白骨精/B009	X	missing	false	true	true		
+B	short	56371	Q106	K13>K01>K14>K07>K08>K03>K11>K10>K15>K05>原	K13>K01>K02>K09>原	白骨精/B035	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	56371	Q107	K10>K11>K05>K09>K13>K15>原	K10>K02>K04>原	沙僧/B100	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	short	56371	Q108	K08>K06>K11>原	K08>K06>K14>K08	猪八戒/B074	X	cycle	false	true	true		
+B	short	56371	Q109	K07>K08>K02>K10>K12>K01>原	K07>K08>K11>原	孙悟空/B002	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	56371	Q110	K07>K14>K04>K13>K12>K05>K11>K03>原	K07>K14>K04>K02>缺	猪八戒/B018	X	missing	false	true	true		
+B	short	56371	Q111	K03>K07>K09>K08>K06>K12>K04>K14>K05>K13>K15>K02>K11>原	K03>K01>K10>原	猪八戒/B074	孙悟空/B068	bound	false	true	false	no-evidence	
+B	short	56371	Q112	K09>K12>K06>K05>K04>原	K09>K12>K15>K11>原	白骨精/B027	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	56450	Q101	K06>K01>K04>原	K06>K12>K02>K05>K06	白骨精/B027	X	cycle	false	true	true		
+B	short	56450	Q102	K07>K02>K03>原	K07>K02>K11>K02	猪八戒/B018	X	cycle	false	true	true		
+B	short	56450	Q103	K13>K11>K15>K04>K08>原	K13>K11>K07>K09>原	孙悟空/B047	孙悟空/B065	bound	false	true	false	no-evidence	
+B	short	56450	Q104	K15>K12>K09>K03>原	K15>K12>K06>原	猪八戒/B018	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	56450	Q105	K04>K13>K01>K08>K05>K14>K02>K11>K03>原	K04>K13>K01>K06>原	猪八戒/B018	孙悟空/B040	bound	false	true	false	no-evidence	
+B	short	56450	Q106	K06>K10>K08>K12>K14>K07>原	K06>K04>K11>原	唐僧/B046	猪八戒/B074	bound	false	true	false	no-evidence	
+B	short	56450	Q107	K08>K01>K04>K05>原	K08>K01>K04>K02>原	白骨精/B035	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	short	56450	Q108	K03>K10>K06>K09>原	K03>K10>K04>K05>原	孙悟空/B065	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	short	56450	Q109	K08>K02>K03>原	K08>K02>K01>K12>原	猪八戒/B018	唐僧/B078	bound	false	true	false	no-evidence	
+B	short	56450	Q110	K07>K03>K12>K15>原	K07>K03>K10>K08>缺	沙僧/B100	X	missing	false	true	true		
+B	short	56450	Q111	K14>K08>K06>K01>原	K14>K08>K06>K09>缺	孙悟空/B002	X	missing	false	true	true		
+B	short	56450	Q112	K09>K15>K07>K10>K12>K13>K08>K04>K14>K06>原	K09>K15>K11>K02>原	孙悟空/B040	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58110	Q101	K01>K02>K09>K05>原	K01>K02>K09>K10>K13>K04>K12>K06>K03>K15>缺	白骨精/B035	X	missing	false	true	true		
+B	long	58110	Q102	K11>K06>K07>原	K11>K06>K05>K04>K10>K15>K12>K13>原	唐僧/B046	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	58110	Q103	K05>K10>原	K05>K15>K06>K08>K01>K14>K12>K04>K11>K09>原	孙悟空/B068	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58110	Q104	K08>K01>K04>K14>K11>K13>K09>K12>K07>原	K08>K01>K04>K14>K11>K13>K05>K02>原	唐僧/B046	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58110	Q105	K08>K10>K11>K13>K12>K04>原	K08>K10>K11>K05>K15>K03>K14>K02>K07>K01>原	白骨精/B027	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	58110	Q106	K06>K01>K02>原	K06>K01>K14>K13>K10>K12>K03>K04>缺	白骨精/B009	X	missing	false	true	true		
+B	long	58110	Q107	K02>K05>K04>K01>K03>原	K02>K05>K04>K01>K09>K07>K10>K11>原	猪八戒/B018	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	58110	Q108	K11>K10>K02>K13>K14>K01>K04>K05>K08>K12>K15>K09>K06>K03>原	K11>K10>K02>K13>K14>K01>K04>K07>K01	猪八戒/B018	X	cycle	false	true	true		
+B	long	58110	Q109	K09>K04>K05>K14>K02>K10>原	K09>K04>K05>K14>K02>K15>K13>K03>K12>K01>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58110	Q110	K11>K15>K01>K04>K09>K03>K10>K14>K06>K05>K07>K13>K02>K08>原	K11>K15>K01>K04>K09>K03>K10>K14>K12>原	孙悟空/B047	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	58110	Q111	K11>K07>K13>K08>K03>原	K11>K07>K06>K01>K15>K10>K14>K04>K02>K09>K12>K09	猪八戒/B018	X	cycle	false	true	true		
+B	long	58110	Q112	K13>K15>K03>K12>K06>K05>K09>原	K13>K15>K03>K12>K02>K11>K10>K08>K07>原	孙悟空/B065	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58189	Q101	K13>K02>K01>K05>原	K13>K02>K01>K15>K06>K07>K11>K03>K10>K12>原	白骨精/B035	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	58189	Q102	K09>K08>K14>K01>K04>K10>K13>K06>K07>K12>K05>K02>K15>K11>原	K09>K08>K14>K01>K04>K10>K13>K06>K07>K03>原	猪八戒/B074	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	58189	Q103	K02>K08>K09>原	K02>K08>K07>K13>K05>K11>K15>K10>K03>K12>缺	孙悟空/B065	X	missing	false	true	true		
+B	long	58189	Q104	K02>K08>K01>K03>K07>K15>K14>K05>K04>K13>K06>K12>K11>原	K02>K08>K01>K03>K07>K15>K14>K05>K04>K13>K10>原	猪八戒/B074	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	58189	Q105	K11>K08>K09>K03>K01>K05>K07>K13>原	K11>K08>K09>K03>K01>K05>K07>K06>K10>K04>原	沙僧/B092	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58189	Q106	K04>K11>K12>K06>K03>原	K04>K11>K12>K06>K10>K09>K08>K07>原	猪八戒/B018	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58189	Q107	K10>K03>K02>K12>K11>K04>K06>K05>原	K10>K03>K02>K12>K11>K04>K14>K08>K07>K01>K09>原	白骨精/B035	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58189	Q108	K01>K11>K13>K15>原	K01>K11>K10>K09>K12>K04>K03>K08>K07>K14>K05>原	沙僧/B100	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	58189	Q109	K08>K12>K03>K09>K01>K05>K06>原	K08>K12>K03>K09>K01>K05>K15>K04>K02>K10>K07>K09	孙悟空/B040	X	cycle	false	true	true		
+B	long	58189	Q110	K08>K06>K12>K14>原	K08>K06>K12>K03>K04>K01>K13>K10>K15>K02>K08	黄袍怪/B099	X	cycle	false	true	true		
+B	long	58189	Q111	K06>K08>K14>K10>原	K06>K08>K14>K11>K15>K02>K07>K01>K03>K13>K04>缺	孙悟空/B068	X	missing	false	true	true		
+B	long	58189	Q112	K08>K04>K06>K07>K05>K01>K14>K11>K13>原	K08>K04>K06>K07>K05>K15>K02>K12>K03>K09>K10>原	沙僧/B092	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	58268	Q101	K09>K02>K13>原	K09>K02>K07>K03>K12>K01>K15>K08>K11>K14>K05>K12	沙僧/B092	X	cycle	false	true	true		
+B	long	58268	Q102	K07>K11>K10>K13>K09>K01>K03>K06>K12>原	K07>K11>K10>K13>K09>K01>K03>K15>原	唐僧/B078	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58268	Q103	K12>K02>K01>K07>K14>K08>原	K12>K15>K06>K04>K03>K13>K09>K11>K05>K10>原	孙悟空/B047	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	58268	Q104	K09>K07>K06>原	K09>K07>K13>K03>K15>K14>K04>K02>原	孙悟空/B040	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58268	Q105	K08>K12>K07>K14>K04>K03>原	K08>K12>K07>K14>K06>K13>K01>K11>K15>K02>K09>原	猪八戒/B018	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58268	Q106	K07>K05>K10>K01>K02>K03>K15>K14>K09>原	K07>K05>K10>K08>K13>K11>K06>K12>K04>缺	孙悟空/B065	X	missing	false	true	true		
+B	long	58268	Q107	K06>K11>K08>K03>K15>K10>K04>K01>K13>K05>原	K06>K11>K08>K03>K15>K10>K12>K02>K09>K14>K07>原	白骨精/B035	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58268	Q108	K03>K09>K12>原	K03>K09>K10>K11>K04>K02>K15>K06>原	唐僧/B078	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	58268	Q109	K14>K12>K09>K04>原	K14>K12>K09>K06>K01>K08>K13>K07>K13	白骨精/B027	X	cycle	false	true	true		
+B	long	58268	Q110	K15>K02>K04>K10>K07>K08>K14>K13>K12>K01>原	K15>K02>K04>K10>K05>K09>K11>K03>K06>缺	孙悟空/B002	X	missing	false	true	true		
+B	long	58268	Q111	K09>K05>K12>K11>K07>K10>K08>K06>K04>K02>K14>K03>K01>K15>原	K09>K05>K12>K11>K07>K10>K08>K06>K13>原	沙僧/B100	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	58268	Q112	K03>K13>K06>K10>原	K03>K09>K02>K08>K11>K01>K04>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58347	Q101	K06>K03>K12>K15>K11>K04>K10>K13>原	K06>K03>K12>K15>K11>K04>K02>K05>K07>K14>K08>原	沙僧/B092	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	58347	Q102	K02>K06>K04>原	K02>K05>K13>K12>K07>K15>K01>K11>K08>K14>原	白骨精/B027	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58347	Q103	K15>K09>K04>K13>K06>K07>K14>原	K15>K09>K04>K01>K02>K05>K12>K03>K10>K08>K11>K10	黄袍怪/B099	X	cycle	false	true	true		
+B	long	58347	Q104	K01>K04>K07>K11>K03>K09>K05>原	K01>K04>K07>K15>K08>K14>K10>K06>K13>K02>K12>K02	白骨精/B035	X	cycle	false	true	true		
+B	long	58347	Q105	K15>K12>K08>K13>K06>K05>K09>K03>K02>K10>K01>K04>K11>原	K15>K12>K08>K13>K06>K05>K09>K03>K14>K07>原	猪八戒/B074	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58347	Q106	K11>K06>K08>K04>K01>K09>K14>原	K11>K06>K08>K04>K01>K09>K05>K12>K02>原	黄袍怪/B099	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58347	Q107	K15>K01>K11>K06>K09>K10>K03>K13>K07>原	K15>K01>K11>K06>K09>K12>K08>K14>K02>缺	唐僧/B046	X	missing	false	true	true		
+B	long	58347	Q108	K03>K06>K01>原	K03>K06>K09>K07>K02>K05>K12>K15>缺	孙悟空/B002	X	missing	false	true	true		
+B	long	58347	Q109	K09>K14>K13>K04>K02>K03>K07>K11>K12>K15>原	K09>K14>K13>K04>K02>K03>K07>K11>K01>原	沙僧/B100	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	58347	Q110	K09>K03>K04>K15>K13>K02>K05>K06>原	K09>K03>K04>K15>K08>K10>K01>K07>K12>K11>K14>原	孙悟空/B040	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58347	Q111	K14>K04>K03>K13>K07>原	K14>K04>K03>K13>K11>K05>K01>K08>K15>K09>原	唐僧/B046	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58347	Q112	K05>K08>K14>K06>K03>K02>K12>K13>K01>K11>原	K05>K08>K14>K06>K03>K02>K04>K10>K07>K15>K09>原	猪八戒/B074	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58426	Q101	K03>K14>K07>原	K03>K15>K04>K09>K08>K11>K13>K02>原	唐僧/B046	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58426	Q102	K03>K05>K13>原	K03>K05>K09>K01>K04>K12>K06>K14>K15>原	沙僧/B092	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58426	Q103	K06>K07>K12>K15>K08>K01>K03>K10>K04>K14>K02>原	K06>K07>K12>K15>K08>K01>K03>K10>K04>K14>K09>原	白骨精/B009	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58426	Q104	K09>K13>K10>K06>K08>K01>K07>K12>K03>K15>K04>K05>K11>原	K09>K13>K10>K06>K08>K01>K02>K14>原	猪八戒/B074	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58426	Q105	K08>K01>K03>K13>K12>K02>K09>原	K08>K01>K03>K15>K04>K10>K07>K14>K05>缺	孙悟空/B065	X	missing	false	true	true		
+B	long	58426	Q106	K06>K04>K03>原	K06>K04>K09>K12>K01>K15>K14>K08>K11>K07>原	猪八戒/B018	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58426	Q107	K04>K05>K15>K14>原	K04>K02>K01>K10>K12>K09>K11>K08>K13>K06>K07>原	黄袍怪/B099	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58426	Q108	K07>K08>K13>K03>K06>K09>K12>K15>K14>K11>原	K07>K08>K13>K03>K06>K09>K12>K15>K10>K01>K05>K08	猪八戒/B074	X	cycle	false	true	true		
+B	long	58426	Q109	K11>K01>K10>K08>K14>K04>原	K11>K01>K10>K08>K14>K05>K06>K02>K12>K06	白骨精/B027	X	cycle	false	true	true		
+B	long	58426	Q110	K05>K02>K15>K10>K12>K09>K03>原	K05>K02>K15>K10>K12>K09>K07>K04>K14>K11>K06>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	58426	Q111	K12>K14>K07>K06>K13>K11>K01>K05>K04>原	K12>K14>K07>K06>K13>K11>K01>K03>K15>原	白骨精/B027	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58426	Q112	K05>K10>K09>K11>K03>K04>K12>K02>K15>K01>原	K05>K10>K09>K11>K03>K04>K14>K08>K07>K06>K13>原	孙悟空/B002	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	58505	Q101	K15>K03>K10>K07>原	K15>K03>K10>K12>K04>K02>K06>K08>K06	唐僧/B046	X	cycle	false	true	true		
+B	long	58505	Q102	K02>K08>K09>K11>原	K02>K01>K15>K10>K13>K06>K03>K12>K04>K05>K07>原	猪八戒/B074	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58505	Q103	K08>K09>K07>K14>K01>K10>原	K08>K09>K07>K14>K13>K11>K05>K02>K03>K15>K06>原	孙悟空/B068	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	58505	Q104	K07>K02>K05>K08>K04>K15>原	K07>K02>K01>K13>K06>K11>K03>K14>K12>K09>原	沙僧/B100	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58505	Q105	K07>K02>K08>K14>K12>K15>原	K07>K02>K01>K06>K13>K11>K09>K03>K05>K10>K04>原	沙僧/B100	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58505	Q106	K01>K14>K02>原	K01>K05>K15>K03>K09>K12>K13>K11>K08>K06>原	白骨精/B009	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	58505	Q107	K07>K06>K05>K11>K15>K01>K04>K08>K09>K03>原	K07>K06>K05>K11>K15>K01>K04>K08>K09>K13>K10>原	猪八戒/B018	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	58505	Q108	K14>K07>K10>原	K14>K04>K08>K01>K06>K03>K09>K05>K13>原	孙悟空/B068	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	58505	Q109	K14>K03>K08>K09>K13>原	K14>K03>K08>K01>K06>K02>K10>K12>K07>K14	沙僧/B092	X	cycle	false	true	true		
+B	long	58505	Q110	K04>K08>K06>K03>原	K04>K08>K02>K01>K15>K05>K12>K10>K14>原	猪八戒/B018	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58505	Q111	K14>K07>K01>K06>K12>原	K14>K15>K05>K09>K11>K13>K02>K03>K10>K08>缺	唐僧/B078	X	missing	false	true	true		
+B	long	58505	Q112	K05>K04>K13>K02>K07>K10>K09>K08>原	K05>K04>K13>K02>K12>K01>K14>K11>K06>缺	孙悟空/B047	X	missing	false	true	true		
+B	long	58584	Q101	K12>K04>K02>K13>K01>K05>K08>K09>原	K12>K04>K02>K13>K01>K05>K08>K10>K14>原	孙悟空/B065	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58584	Q102	K08>K14>K05>K09>原	K08>K15>K12>K06>K02>K03>K10>K04>K01>K07>K13>原	孙悟空/B065	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	58584	Q103	K07>K06>K10>K11>K14>K12>K15>K13>K01>K05>原	K07>K06>K10>K11>K14>K12>K15>K13>K01>K09>K04>原	白骨精/B035	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58584	Q104	K05>K13>K12>K08>K04>K15>K06>K11>原	K05>K13>K12>K08>K04>K15>K06>K10>K06	猪八戒/B074	X	cycle	false	true	true		
+B	long	58584	Q105	K06>K04>K07>K02>K05>K13>K01>K09>原	K06>K04>K07>K02>K10>K03>K12>K14>K08>K11>K15>原	孙悟空/B065	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58584	Q106	K03>K14>K10>K12>K07>K08>K06>原	K03>K14>K10>K04>K01>K13>K05>K11>K09>K02>K15>原	孙悟空/B040	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58584	Q107	K10>K02>K14>K13>原	K10>K02>K14>K01>K12>K08>K06>K07>K11>K05>原	沙僧/B092	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	58584	Q108	K01>K04>K12>K13>K03>K11>K02>K15>K05>K08>K09>原	K01>K04>K12>K13>K03>K11>K02>K15>K07>K10>原	孙悟空/B065	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	58584	Q109	K03>K15>K09>K13>K07>原	K03>K15>K11>K04>K14>K02>K06>K05>K08>原	唐僧/B046	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	58584	Q110	K08>K07>K05>K06>K12>K13>K14>K09>K03>K01>K11>原	K08>K07>K05>K06>K12>K13>K14>K09>K03>K15>K10>缺	猪八戒/B074	X	missing	false	true	true		
+B	long	58584	Q111	K01>K15>K08>K14>K10>原	K01>K15>K08>K05>K04>K09>K12>K11>K13>K07>K05	孙悟空/B068	X	cycle	false	true	true		
+B	long	58584	Q112	K04>K14>K15>K02>K12>K10>K06>K05>K09>K11>K03>K08>K07>原	K04>K14>K15>K02>K12>K10>K06>K05>K09>K11>K01>缺	唐僧/B046	X	missing	false	true	true		
+B	long	58663	Q101	K09>K04>K08>K05>K15>K11>K06>K03>原	K09>K04>K08>K05>K15>K11>K01>K02>K07>原	猪八戒/B018	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58663	Q102	K10>K11>K09>K12>K02>K08>K04>K13>原	K10>K11>K09>K12>K02>K08>K04>K03>K06>原	沙僧/B092	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	58663	Q103	K15>K03>K07>K05>K14>K12>K11>K02>K10>原	K15>K03>K07>K05>K09>K08>K06>K01>K13>K04>原	孙悟空/B068	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58663	Q104	K03>K08>K11>K09>K05>K07>K02>K15>K04>K06>K14>原	K03>K08>K11>K09>K05>K07>K12>K01>K13>K10>K03	黄袍怪/B099	X	cycle	false	true	true		
+B	long	58663	Q105	K08>K07>K04>K03>原	K08>K07>K04>K09>K14>K02>K01>K15>K12>原	猪八戒/B018	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	58663	Q106	K12>K13>K10>K15>K01>K11>K07>K02>K08>原	K12>K13>K10>K15>K01>K04>K05>K14>K06>K15	孙悟空/B047	X	cycle	false	true	true		
+B	long	58663	Q107	K13>K11>K10>K09>K07>K04>K08>K12>K06>K01>K05>原	K13>K11>K10>K09>K07>K04>K08>K03>K02>K14>缺	白骨精/B035	X	missing	false	true	true		
+B	long	58663	Q108	K11>K07>K01>K06>原	K11>K07>K01>K02>K14>K09>K08>K15>K13>K04>原	孙悟空/B040	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58663	Q109	K01>K11>K07>K12>原	K01>K15>K06>K09>K10>K08>K13>K03>缺	唐僧/B078	X	missing	false	true	true		
+B	long	58663	Q110	K09>K04>K03>K11>K10>K06>K02>原	K09>K04>K03>K01>K15>K13>K08>K07>K05>K12>K14>原	白骨精/B009	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58663	Q111	K15>K08>K03>K09>K12>K11>K10>K05>K13>原	K15>K08>K03>K09>K12>K11>K10>K01>原	沙僧/B092	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	58663	Q112	K05>K15>K07>K03>K06>K10>K12>K14>K08>原	K05>K15>K07>K03>K06>K10>K12>K04>原	孙悟空/B047	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58742	Q101	K06>K04>K13>K08>K15>K02>K03>K07>K09>K01>K10>K12>原	K06>K04>K13>K08>K15>K02>K03>K07>K14>K11>缺	唐僧/B078	X	missing	false	true	true		
+B	long	58742	Q102	K09>K12>K13>K05>K04>K02>K03>K14>K11>K08>K07>K01>K15>原	K09>K12>K13>K05>K04>K02>K03>K14>K10>原	沙僧/B100	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	58742	Q103	K02>K03>K06>K07>K15>K01>原	K02>K03>K06>K07>K15>K10>K08>K11>原	孙悟空/B002	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	58742	Q104	K11>K03>K15>K05>K12>原	K11>K03>K15>K05>K10>K13>K01>K02>缺	唐僧/B078	X	missing	false	true	true		
+B	long	58742	Q105	K05>K08>K13>K11>原	K05>K08>K13>K01>K09>K03>K14>K10>K07>K15>原	猪八戒/B074	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58742	Q106	K11>K10>原	K11>K08>K05>K02>K12>K09>K04>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58742	Q107	K11>K06>K09>K02>K10>K13>K05>原	K11>K06>K09>K15>K03>K01>K04>K12>K07>K08>原	白骨精/B035	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	58742	Q108	K14>K04>K12>K05>K07>K02>K03>K06>原	K14>K04>K12>K05>K07>K10>K01>K15>K08>K13>K12	孙悟空/B040	X	cycle	false	true	true		
+B	long	58742	Q109	K04>K07>K15>K11>K09>K12>K03>K06>K08>原	K04>K07>K15>K11>K13>K10>K01>K05>K14>K02>原	孙悟空/B047	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58742	Q110	K04>K02>K13>K01>K06>K05>K07>K03>K08>K11>K14>K09>原	K04>K02>K13>K01>K06>K05>K07>K03>K08>K11>K15>原	孙悟空/B065	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58742	Q111	K07>K08>K09>K05>K04>K01>K10>K15>原	K07>K08>K09>K05>K04>K01>K10>K12>K11>K14>K03>K12	沙僧/B100	X	cycle	false	true	true		
+B	long	58742	Q112	K07>K06>K10>K04>K13>K09>K05>原	K07>K06>K10>K04>K13>K09>K15>K08>K14>K01>原	白骨精/B035	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	58821	Q101	K03>K05>K06>K10>K15>K13>K14>K11>K02>K08>原	K03>K05>K06>K10>K15>K13>K14>K04>K07>K01>原	孙悟空/B047	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	58821	Q102	K07>K14>原	K07>K01>K02>K13>K09>K03>K15>K06>K12>K11>K08>原	黄袍怪/B099	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	58821	Q103	K01>K03>K07>K06>K08>K12>K10>K02>原	K01>K03>K07>K06>K08>K12>K09>K15>K13>K05>K13	白骨精/B009	X	cycle	false	true	true		
+B	long	58821	Q104	K09>K05>K03>K12>K06>K10>K13>K15>K07>K02>原	K09>K05>K03>K12>K06>K10>K13>K01>K11>K08>K04>K01	白骨精/B009	X	cycle	false	true	true		
+B	long	58821	Q105	K12>K04>K02>K15>K08>原	K12>K04>K02>K15>K06>K14>K10>K03>K07>原	孙悟空/B047	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	58821	Q106	K11>K10>K07>K15>K03>K12>K09>K05>原	K11>K10>K07>K14>K06>K04>K08>K01>K13>K02>原	白骨精/B035	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58821	Q107	K03>K07>K08>K04>K09>原	K03>K07>K08>K04>K01>K12>K06>K11>K05>K13>缺	孙悟空/B065	X	missing	false	true	true		
+B	long	58821	Q108	K06>K15>K05>K11>K14>K12>K08>K07>原	K06>K15>K05>K11>K14>K09>K04>K10>K13>K01>K02>缺	唐僧/B046	X	missing	false	true	true		
+B	long	58821	Q109	K15>K03>K07>K01>K13>K05>K04>K11>K10>K06>原	K15>K03>K07>K01>K13>K05>K08>K12>K09>K02>原	孙悟空/B040	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58821	Q110	K13>K12>K04>K09>K15>K08>K06>K07>K01>K05>K02>原	K13>K12>K04>K09>K15>K08>K06>K07>K10>K14>K11>原	白骨精/B009	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	58821	Q111	K06>K15>K10>K11>原	K06>K15>K10>K09>K13>K05>K14>K12>K07>K04>K01>原	猪八戒/B074	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	58821	Q112	K07>K05>K09>K02>K15>K12>K08>K11>K04>K01>原	K07>K05>K09>K02>K15>K12>K08>K11>K04>K06>K14>原	孙悟空/B002	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58900	Q101	K14>K05>K11>K01>K13>K10>K08>K12>K04>K15>K06>K09>K07>原	K14>K05>K11>K01>K13>K10>K08>K12>K04>K02>K03>原	唐僧/B046	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	58900	Q102	K11>K05>K03>K14>K15>K13>K10>K12>K09>K04>原	K11>K05>K03>K14>K15>K13>K10>K02>K06>K01>原	白骨精/B027	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	58900	Q103	K01>K07>K14>K13>K05>K04>原	K01>K07>K12>K09>K11>K06>K08>K02>原	白骨精/B027	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	58900	Q104	K12>K10>K02>K11>K01>K03>K13>K09>K04>K05>原	K12>K10>K02>K11>K01>K03>K14>K07>K15>原	白骨精/B035	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58900	Q105	K06>K01>K09>K10>原	K06>K04>K07>K15>K03>K12>K08>K02>缺	孙悟空/B068	X	missing	false	true	true		
+B	long	58900	Q106	K04>K06>K03>K13>K02>K07>K05>K01>K14>K10>原	K04>K06>K03>K13>K02>K07>K05>K15>K09>K11>K04	孙悟空/B068	X	cycle	false	true	true		
+B	long	58900	Q107	K13>K09>K07>K08>K15>K04>K12>K02>原	K13>K09>K07>K08>K15>K04>K12>K06>K10>K11>缺	白骨精/B009	X	missing	false	true	true		
+B	long	58900	Q108	K13>K06>K10>K08>K12>原	K13>K06>K10>K08>K05>K15>K09>K02>K04>原	唐僧/B078	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58900	Q109	K05>K08>K11>K12>K02>K04>K09>K03>K07>K06>原	K05>K08>K11>K12>K02>K13>K14>K01>K10>原	孙悟空/B040	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	58900	Q110	K02>K10>K14>K07>K12>K08>K05>原	K02>K10>K14>K07>K15>K09>K01>K04>K03>K06>K10	白骨精/B035	X	cycle	false	true	true		
+B	long	58900	Q111	K09>K10>K14>K06>K12>K08>原	K09>K10>K14>K06>K12>K03>K04>K15>原	孙悟空/B047	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58900	Q112	K06>K09>K02>K04>K10>K14>K08>K13>K05>K12>原	K06>K09>K02>K01>K11>K07>K03>K15>原	唐僧/B078	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58979	Q101	K11>K05>K12>原	K11>K05>K03>K04>K08>K13>K01>K07>K09>K10>K02>缺	唐僧/B078	X	missing	false	true	true		
+B	long	58979	Q102	K10>K03>K05>K07>K08>K11>K13>K09>原	K10>K03>K05>K07>K08>K12>K14>K06>K15>K01>K04>K15	孙悟空/B065	X	cycle	false	true	true		
+B	long	58979	Q103	K01>K11>K03>K09>K15>原	K01>K11>K03>K12>K13>K06>K10>K02>K07>K05>原	沙僧/B100	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	58979	Q104	K08>K05>K06>K07>原	K08>K11>K04>K03>K13>K12>K02>K09>K14>K12	唐僧/B046	X	cycle	false	true	true		
+B	long	58979	Q105	K03>K05>K10>原	K03>K09>K07>K06>K12>K01>K14>K13>K08>K15>原	孙悟空/B068	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58979	Q106	K06>K08>K09>K07>K04>原	K06>K08>K09>K13>K03>K10>K15>K02>K11>K12>K14>原	白骨精/B027	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	58979	Q107	K12>K08>K01>K15>K02>K06>K03>K09>K10>原	K12>K08>K01>K15>K02>K06>K14>K04>原	孙悟空/B068	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	58979	Q108	K01>K04>K09>K14>K11>K02>K08>K10>K12>原	K01>K04>K09>K14>K11>K02>K08>K10>K06>缺	唐僧/B078	X	missing	false	true	true		
+B	long	58979	Q109	K08>K02>K15>K09>K11>K06>K03>原	K08>K02>K15>K09>K11>K06>K07>K05>原	猪八戒/B018	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	58979	Q110	K10>K15>K08>K11>K13>K14>K01>原	K10>K15>K06>K05>K07>K04>K02>K12>K03>K09>原	孙悟空/B002	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	58979	Q111	K11>K04>K10>原	K11>K04>K12>K08>K03>K05>K01>K06>K15>原	孙悟空/B068	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	58979	Q112	K03>K12>K11>K02>K05>K10>K07>K14>K09>K06>K04>K15>K08>原	K03>K12>K11>K02>K05>K10>K07>K14>K09>K01>K13>原	孙悟空/B047	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	59058	Q101	K08>K06>K09>K07>K05>K01>原	K08>K06>K09>K07>K05>K12>K03>K04>K15>K13>K02>原	孙悟空/B002	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59058	Q102	K09>K01>K08>K15>K06>K14>K03>K10>原	K09>K01>K08>K15>K06>K14>K03>K02>原	孙悟空/B068	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59058	Q103	K09>K03>K07>K12>K10>原	K09>K03>K07>K13>K05>K04>K01>K14>K06>K02>原	孙悟空/B068	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59058	Q104	K12>K11>K08>K13>K03>K02>K04>原	K12>K11>K08>K13>K03>K02>K06>K05>K07>K14>K09>原	白骨精/B027	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59058	Q105	K12>K09>K11>K14>K13>K03>K01>K10>K15>原	K12>K09>K11>K14>K06>K07>K08>K02>K05>K04>K12	沙僧/B100	X	cycle	false	true	true		
+B	long	59058	Q106	K04>K06>K07>K14>K12>K09>K05>K15>原	K04>K06>K03>K13>K01>K08>K11>K02>K10>原	沙僧/B100	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59058	Q107	K13>K02>K07>K04>K01>K12>K09>K10>K15>K06>K08>K05>原	K13>K02>K07>K04>K01>K12>K09>K10>K15>K03>K14>缺	白骨精/B035	X	missing	false	true	true		
+B	long	59058	Q108	K07>K12>K04>K02>K05>K11>原	K07>K12>K10>K15>K08>K06>K13>K01>K14>原	猪八戒/B074	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59058	Q109	K03>K07>K13>K14>K10>K06>原	K03>K11>K12>K08>K02>K05>K04>K09>原	孙悟空/B040	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59058	Q110	K02>K15>K10>K13>K14>K04>K09>K07>K06>K12>K08>原	K02>K15>K10>K13>K14>K05>K01>K03>K11>原	孙悟空/B047	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	59058	Q111	K04>K14>K05>K08>K09>原	K04>K14>K05>K08>K12>K02>K06>K11>K15>K10>缺	孙悟空/B065	X	missing	false	true	true		
+B	long	59058	Q112	K06>K14>K04>K03>K08>原	K06>K14>K04>K03>K07>K05>K13>K12>K09>K15>K14	孙悟空/B047	X	cycle	false	true	true		
+B	long	59137	Q101	K05>K06>K01>K09>K02>K13>K15>K08>K04>K11>K12>K03>K07>K14>原	K05>K06>K01>K09>K02>K13>K15>K10>K09	黄袍怪/B099	X	cycle	false	true	true		
+B	long	59137	Q102	K04>K08>K05>K09>K02>K12>K11>K14>K15>K07>K01>K03>原	K04>K08>K05>K09>K02>K12>K11>K14>K15>K07>K06>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	59137	Q103	K07>K12>K08>K03>K06>K01>K05>原	K07>K12>K08>K03>K06>K01>K13>K15>原	白骨精/B035	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	59137	Q104	K15>K08>原	K15>K05>K01>K11>K06>K10>K09>K04>K14>K13>K07>原	孙悟空/B047	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	59137	Q105	K15>K07>K09>K13>K12>K04>原	K15>K07>K09>K13>K14>K11>K03>K02>K08>K01>原	白骨精/B027	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59137	Q106	K13>K11>K12>K08>K06>K03>K07>原	K13>K11>K12>K08>K06>K03>K09>K05>K10>K04>原	唐僧/B046	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	59137	Q107	K05>K14>K02>K04>K03>K06>K12>K10>K15>K08>K07>原	K05>K14>K02>K04>K03>K06>K12>K13>K11>K09>原	唐僧/B046	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59137	Q108	K03>K04>K12>K05>原	K03>K06>K01>K02>K13>K15>K07>K10>K09>原	白骨精/B035	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59137	Q109	K11>K10>K08>K12>K13>原	K11>K10>K08>K12>K02>K15>K04>K06>K01>K05>K04	沙僧/B092	X	cycle	false	true	true		
+B	long	59137	Q110	K09>K12>K02>K11>K03>K15>K14>K01>K05>K07>K04>K13>K10>原	K09>K12>K02>K11>K03>K15>K14>K08>K06>原	孙悟空/B068	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	59137	Q111	K11>K12>K09>K03>K13>K14>K07>原	K11>K12>K09>K03>K13>K02>K10>K05>K08>K15>原	唐僧/B046	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	59137	Q112	K13>K11>K09>K01>K06>K08>K15>K05>K07>K04>K02>K10>K03>原	K13>K11>K09>K01>K06>K08>K15>K05>K07>K12>K14>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	59216	Q101	K02>K06>K07>K12>K09>K04>K13>K10>K05>K01>原	K02>K06>K07>K12>K09>K04>K13>K14>原	孙悟空/B002	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59216	Q102	K03>K14>K13>K04>K06>K01>原	K03>K14>K13>K05>K02>K15>K07>K08>K11>K09>原	孙悟空/B002	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59216	Q103	K10>K01>K08>K14>K07>K02>K03>K12>K09>K11>K04>K15>原	K10>K01>K08>K14>K07>K02>K03>K06>K13>K05>原	沙僧/B100	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	59216	Q104	K12>K14>K05>K03>K07>原	K12>K14>K05>K06>K11>K01>K13>K08>K04>原	唐僧/B046	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	59216	Q105	K04>K07>K10>K14>K11>K03>原	K04>K07>K10>K14>K13>K06>K09>K05>K12>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	59216	Q106	K04>K10>K06>K05>K13>K01>K02>K14>K09>原	K04>K10>K06>K11>K03>K07>K08>K12>K15>缺	孙悟空/B065	X	missing	false	true	true		
+B	long	59216	Q107	K13>K08>K03>K15>K05>K04>K01>K14>K10>K12>原	K13>K08>K03>K15>K05>K04>K02>K07>K06>K15	唐僧/B078	X	cycle	false	true	true		
+B	long	59216	Q108	K08>K06>K07>K01>K04>K11>原	K08>K06>K07>K01>K15>K13>K05>K10>K03>原	猪八戒/B074	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	59216	Q109	K15>K14>K10>K13>K12>K04>K03>K09>K02>K08>K06>原	K15>K14>K10>K13>K12>K05>K11>K07>K01>原	孙悟空/B040	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59216	Q110	K02>K10>K05>K07>K01>原	K02>K10>K05>K07>K15>K09>K04>K08>K12>K06>K14>原	孙悟空/B002	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59216	Q111	K10>K11>K07>K15>K04>K13>K01>K09>K05>原	K10>K11>K07>K15>K04>K13>K01>K02>K12>K08>K06>原	白骨精/B035	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	59216	Q112	K03>K02>K04>原	K03>K02>K07>K06>K14>K13>K08>K09>K14	白骨精/B027	X	cycle	false	true	true		
+B	long	59295	Q101	K14>K06>K12>K03>K15>K05>K07>K04>K11>K10>K02>原	K14>K06>K12>K03>K15>K08>K09>K13>K01>原	白骨精/B009	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59295	Q102	K02>K05>K10>K14>K12>K07>K13>原	K02>K05>K10>K14>K12>K07>K04>K06>K11>原	沙僧/B092	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	59295	Q103	K14>K05>K01>K03>K04>原	K14>K05>K09>K11>K08>K02>K12>K06>原	白骨精/B027	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	59295	Q104	K11>K08>K12>K03>K05>K06>K07>K14>K15>K09>原	K11>K08>K12>K03>K05>K10>K01>K13>K04>K02>原	孙悟空/B065	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59295	Q105	K08>K12>K05>K03>K13>K07>K15>K06>K10>K04>K01>K09>K14>原	K08>K12>K05>K03>K13>K07>K15>K06>K10>K04>K11>K13	黄袍怪/B099	X	cycle	false	true	true		
+B	long	59295	Q106	K11>K08>K04>K13>K12>K14>K09>K07>原	K11>K08>K04>K13>K12>K05>K02>K03>原	唐僧/B046	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	59295	Q107	K13>K02>K12>K05>K08>K10>K14>K07>K06>原	K13>K02>K12>K05>K08>K10>K14>K07>K09>K08	孙悟空/B040	X	cycle	false	true	true		
+B	long	59295	Q108	K10>K05>K12>K04>K09>K06>K11>原	K10>K05>K12>K04>K09>K08>K02>K03>缺	猪八戒/B074	X	missing	false	true	true		
+B	long	59295	Q109	K03>K14>K09>K12>K02>K13>K06>K15>K01>K04>K07>K05>K11>原	K03>K14>K09>K12>K02>K13>K06>K15>K01>K08>原	猪八戒/B074	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	59295	Q110	K07>K06>K04>K05>K09>K10>K14>K02>K12>原	K07>K06>K04>K05>K09>K10>K14>K11>K15>K03>K01>原	唐僧/B078	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59295	Q111	K04>K03>K05>K07>K08>K06>K02>K10>原	K04>K03>K05>K07>K08>K06>K02>K14>K12>K11>K09>原	孙悟空/B068	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59295	Q112	K09>K14>K07>K06>K03>K10>K15>K11>K13>K05>原	K09>K14>K07>K06>K03>K10>K15>K08>缺	白骨精/B035	X	missing	false	true	true		
+B	long	59374	Q101	K11>K07>K05>K06>K10>原	K11>K07>K05>K13>K03>K01>K02>K08>K12>K08	孙悟空/B068	X	cycle	false	true	true		
+B	long	59374	Q102	K09>K08>K03>原	K09>K08>K11>K06>K02>K05>K12>K04>K01>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	59374	Q103	K10>K02>K11>K05>K08>K07>K01>K13>原	K10>K09>K14>K15>K03>K04>K06>K12>原	沙僧/B092	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	59374	Q104	K10>K12>K06>K04>K15>K05>K02>K08>K01>K11>原	K10>K12>K06>K04>K15>K07>K03>K14>K09>K13>原	猪八戒/B074	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	59374	Q105	K14>K06>K02>K12>原	K14>K03>K07>K05>K04>K15>K11>K13>缺	唐僧/B078	X	missing	false	true	true		
+B	long	59374	Q106	K11>K05>K03>K06>K09>K13>K10>原	K11>K05>K03>K06>K04>K15>K12>K02>K01>K14>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	59374	Q107	K01>K14>K07>K04>K10>K08>K05>K11>K15>原	K01>K14>K07>K04>K10>K08>K05>K11>K03>K12>K07	沙僧/B100	X	cycle	false	true	true		
+B	long	59374	Q108	K05>K12>K01>K08>K13>K10>K11>K15>K03>K06>K09>原	K05>K12>K01>K08>K13>K10>K11>K15>K03>K06>K14>原	孙悟空/B065	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59374	Q109	K14>K06>K07>K11>K03>原	K14>K06>K07>K15>K13>K02>K04>K05>K08>K12>K01>原	猪八戒/B018	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59374	Q110	K13>K14>K02>K12>K09>K15>原	K13>K14>K02>K12>K09>K03>K04>K08>K05>K11>K10>原	沙僧/B100	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59374	Q111	K15>K06>K05>原	K15>K07>K13>K04>K08>K11>K10>K09>原	白骨精/B035	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59374	Q112	K05>K02>K01>K06>K12>K09>K08>K14>K07>K03>K04>K10>K13>K11>原	K05>K02>K01>K06>K12>K09>K08>K14>K07>K03>K15>原	猪八戒/B074	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	59453	Q101	K08>K07>K10>K09>原	K08>K07>K10>K15>K11>K05>K13>K06>K01>K14>原	孙悟空/B065	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59453	Q102	K06>K07>K10>K12>K01>K11>原	K06>K07>K10>K04>K03>K05>K15>K13>缺	猪八戒/B074	X	missing	false	true	true		
+B	long	59453	Q103	K06>K13>K11>K02>原	K06>K13>K09>K15>K10>K03>K14>K05>K08>K12>K01>K03	白骨精/B009	X	cycle	false	true	true		
+B	long	59453	Q104	K06>K05>原	K06>K09>K15>K14>K12>K07>K02>K08>K11>K10>K13>原	白骨精/B035	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	59453	Q105	K13>K07>原	K13>K01>K15>K06>K11>K14>K08>K03>K10>K04>缺	唐僧/B046	X	missing	false	true	true		
+B	long	59453	Q106	K08>K14>K02>K09>K03>K12>K07>K05>K10>K06>K15>原	K08>K14>K02>K09>K03>K12>K13>K11>原	沙僧/B100	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	59453	Q107	K01>K09>K02>K04>K11>K13>K03>K05>原	K01>K09>K02>K04>K11>K13>K03>K10>原	白骨精/B035	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59453	Q108	K10>K06>K15>K02>原	K10>K06>K15>K01>K13>K05>K07>K12>原	白骨精/B009	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	59453	Q109	K14>K05>K03>K01>K04>K02>K15>原	K14>K05>K03>K01>K04>K02>K10>K13>K07>K03	沙僧/B100	X	cycle	false	true	true		
+B	long	59453	Q110	K09>K01>K07>K08>K11>K05>K15>K02>K04>K12>原	K09>K01>K07>K08>K11>K05>K15>K02>K03>K06>K10>原	唐僧/B078	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59453	Q111	K11>K05>K12>K02>K10>原	K11>K05>K07>K06>K15>K09>K04>K01>K08>K13>K03>原	孙悟空/B068	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	59453	Q112	K09>K07>K12>K14>K03>K05>K04>K08>K15>K01>K10>原	K09>K07>K12>K14>K03>K05>K04>K08>K13>原	孙悟空/B068	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	59532	Q101	K04>K07>K10>K12>原	K04>K07>K02>K11>K08>K09>K14>K03>K05>K13>原	唐僧/B078	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	59532	Q102	K03>K10>K14>原	K03>K10>K13>K01>K08>K05>K02>K06>K15>K11>原	黄袍怪/B099	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	59532	Q103	K09>K11>K15>K02>K08>K14>原	K09>K11>K15>K02>K08>K04>K01>K03>K10>K07>K05>原	黄袍怪/B099	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	59532	Q104	K08>K10>K15>K11>K14>K13>K01>K05>K04>原	K08>K10>K15>K11>K14>K13>K12>K06>K09>K08	白骨精/B027	X	cycle	false	true	true		
+B	long	59532	Q105	K05>K04>K03>K06>K01>K09>K02>K12>原	K05>K04>K03>K06>K01>K09>K02>K10>原	唐僧/B078	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59532	Q106	K11>K08>K06>原	K11>K03>K01>K09>K07>K04>K15>K02>K14>K09	孙悟空/B040	X	cycle	false	true	true		
+B	long	59532	Q107	K14>K08>K11>K10>K03>K05>K04>K15>K09>K12>K07>K02>K06>原	K14>K08>K11>K10>K03>K05>K04>K01>缺	孙悟空/B040	X	missing	false	true	true		
+B	long	59532	Q108	K03>K15>K09>K01>K10>原	K03>K15>K09>K14>K04>K02>K05>K12>K08>原	孙悟空/B068	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	59532	Q109	K02>K05>K01>K04>K12>原	K02>K13>K06>K14>K11>K08>K10>K09>K15>K03>K07>缺	唐僧/B078	X	missing	false	true	true		
+B	long	59532	Q110	K12>K07>K06>K10>K13>K01>K14>K09>K08>K05>原	K12>K07>K06>K10>K13>K03>K02>K15>K04>K11>原	白骨精/B035	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	59532	Q111	K05>K11>K14>K03>K01>K02>K06>K08>K10>K15>原	K05>K11>K14>K03>K01>K02>K09>K07>K13>K12>K04>原	沙僧/B100	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	59532	Q112	K15>K03>原	K15>K14>K13>K05>K07>K11>K01>K12>K10>K02>K09>原	猪八戒/B018	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59611	Q101	K01>K08>K14>K02>K05>K12>K09>K13>K04>K06>原	K01>K08>K14>K02>K05>K12>K09>K13>K15>K10>K11>缺	孙悟空/B040	X	missing	false	true	true		
+B	long	59611	Q102	K02>K01>K11>K15>K10>K12>K06>K13>K03>K07>K14>K08>原	K02>K01>K11>K15>K10>K12>K05>K09>原	孙悟空/B047	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59611	Q103	K02>K13>K03>K14>K01>原	K02>K13>K06>K09>K15>K11>K04>K08>K12>K10>原	孙悟空/B002	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59611	Q104	K01>K06>K15>K02>K11>K03>K08>原	K01>K06>K15>K02>K11>K07>K13>K09>K14>K13	孙悟空/B047	X	cycle	false	true	true		
+B	long	59611	Q105	K07>K15>K03>K05>K10>K11>原	K07>K15>K02>K09>K06>K13>K04>K12>K08>K14>K01>原	猪八戒/B074	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59611	Q106	K12>K04>K09>K08>原	K12>K04>K09>K11>K06>K10>K14>K13>原	孙悟空/B047	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	59611	Q107	K07>K09>K11>K14>K05>K02>K06>K10>K03>K15>K12>原	K07>K09>K11>K14>K05>K02>K06>K10>K03>K01>K04>K06	唐僧/B078	X	cycle	false	true	true		
+B	long	59611	Q108	K12>K06>K08>K13>K05>K04>K09>K01>K02>原	K12>K06>K08>K13>K05>K04>K09>K01>K03>K11>K10>原	白骨精/B009	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59611	Q109	K08>K14>K15>原	K08>K05>K02>K03>K10>K09>K07>K11>缺	沙僧/B100	X	missing	false	true	true		
+B	long	59611	Q110	K03>K01>K11>K05>K07>K09>原	K03>K02>K14>K13>K15>K06>K10>K08>K04>K12>原	孙悟空/B065	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	59611	Q111	K03>K04>K10>K13>K14>K05>K08>K07>K12>K11>原	K03>K04>K10>K13>K14>K09>K06>K15>K01>K02>原	猪八戒/B074	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59611	Q112	K11>K12>K08>原	K11>K12>K06>K05>K09>K07>K15>K13>K14>原	孙悟空/B047	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59690	Q101	K13>K01>K10>原	K13>K08>K15>K04>K02>K06>K11>K05>K14>K03>K07>原	孙悟空/B068	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	59690	Q102	K01>K11>原	K01>K13>K15>K05>K07>K06>K12>K14>原	猪八戒/B074	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59690	Q103	K08>K02>K09>K13>K11>K03>K04>K01>K12>K06>原	K08>K02>K09>K13>K11>K03>K04>K05>K10>K07>原	孙悟空/B040	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	59690	Q104	K08>K13>K04>K07>K01>K06>K03>K15>K10>K11>原	K08>K13>K04>K07>K01>K06>K03>K15>K10>K12>原	猪八戒/B074	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	59690	Q105	K04>K05>K07>原	K04>K11>K10>K06>K03>K12>K08>K01>K09>缺	唐僧/B046	X	missing	false	true	true		
+B	long	59690	Q106	K11>K13>K03>K09>K06>K08>K01>K10>K14>K07>原	K11>K13>K03>K09>K04>K05>K15>K02>原	唐僧/B046	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59690	Q107	K14>K06>K01>K08>K13>K02>K10>原	K14>K06>K01>K08>K13>K02>K09>K11>K05>原	孙悟空/B068	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	59690	Q108	K12>K02>K11>原	K12>K02>K01>K07>K14>K08>K15>K04>K13>K09>K13	猪八戒/B074	X	cycle	false	true	true		
+B	long	59690	Q109	K10>K05>K09>K14>K03>K08>K04>K01>原	K10>K05>K09>K14>K03>K08>K04>K07>K05	孙悟空/B002	X	cycle	false	true	true		
+B	long	59690	Q110	K02>K06>K09>K08>K14>K10>K11>K15>原	K02>K06>K09>K08>K13>K01>K05>K04>原	沙僧/B100	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	59690	Q111	K03>K08>K02>K05>K07>K14>K04>原	K03>K08>K02>K09>K10>K01>K12>K06>K13>缺	白骨精/B027	X	missing	false	true	true		
+B	long	59690	Q112	K06>K13>K14>K15>原	K06>K13>K14>K03>K05>K12>K01>K10>K07>原	沙僧/B100	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	59769	Q101	K10>K08>K14>K11>原	K10>K08>K06>K07>K15>K09>K04>K02>原	猪八戒/B074	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59769	Q102	K09>K05>K13>K07>K12>K01>K02>K08>K04>原	K09>K05>K13>K07>K12>K01>K02>K10>原	白骨精/B027	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59769	Q103	K11>K15>K05>K06>K01>K12>K08>K03>K14>原	K11>K15>K05>K06>K01>K04>K07>K09>K13>K10>K02>缺	黄袍怪/B099	X	missing	false	true	true		
+B	long	59769	Q104	K08>K13>K02>K07>K05>K10>K15>K04>K06>K11>原	K08>K13>K02>K07>K05>K10>K15>K04>K01>原	猪八戒/B074	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59769	Q105	K08>K05>K14>K02>K11>K09>K13>K01>K15>K06>原	K08>K05>K14>K02>K11>K09>K12>K07>K04>K10>K03>原	孙悟空/B040	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	59769	Q106	K07>K10>K15>K02>K14>K11>原	K07>K10>K15>K02>K14>K05>K09>K01>K12>K08>K03>原	猪八戒/B074	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	59769	Q107	K13>K11>K04>K05>K08>K03>原	K13>K11>K04>K02>K15>K06>K07>K01>K12>K10>K11	猪八戒/B018	X	cycle	false	true	true		
+B	long	59769	Q108	K12>K08>K03>K10>K01>原	K12>K08>K03>K09>K06>K14>K15>K05>K13>K04>K02>K15	孙悟空/B002	X	cycle	false	true	true		
+B	long	59769	Q109	K01>K13>K04>K09>K03>K11>K12>原	K01>K13>K04>K15>K10>K05>K02>K06>K07>缺	唐僧/B078	X	missing	false	true	true		
+B	long	59769	Q110	K10>K01>K04>K15>K07>K12>K02>K06>K03>K05>K08>K13>K09>K11>原	K10>K01>K04>K15>K07>K12>K02>K06>K03>K14>原	猪八戒/B074	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59769	Q111	K12>K06>K02>原	K12>K04>K10>K09>K15>K14>K03>K07>原	白骨精/B009	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	59769	Q112	K08>K05>K03>K13>原	K08>K05>K04>K09>K15>K11>K12>K01>K07>K14>K10>原	沙僧/B092	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59848	Q101	K07>K09>K11>K05>原	K07>K09>K11>K10>K15>K03>K06>K08>缺	白骨精/B035	X	missing	false	true	true		
+B	long	59848	Q102	K12>K02>K06>K08>K01>K10>原	K12>K02>K06>K08>K01>K14>K11>K07>K04>原	孙悟空/B068	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	59848	Q103	K04>K11>K05>K02>原	K04>K11>K08>K06>K12>K14>K03>K01>原	白骨精/B009	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59848	Q104	K04>K07>K09>K11>K13>K05>原	K04>K07>K09>K11>K13>K01>K10>K08>K14>K12>缺	白骨精/B035	X	missing	false	true	true		
+B	long	59848	Q105	K06>K03>K07>K12>K13>K09>K02>原	K06>K03>K07>K11>K15>K05>K10>K04>K14>原	白骨精/B009	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59848	Q106	K15>K04>K07>K09>K11>K12>K06>K02>K14>K13>原	K15>K04>K07>K09>K05>K03>K01>K08>K10>K15	沙僧/B092	X	cycle	false	true	true		
+B	long	59848	Q107	K06>K01>K15>K09>K03>K04>K05>K07>K08>原	K06>K01>K15>K09>K03>K04>K14>K13>K10>K01	孙悟空/B047	X	cycle	false	true	true		
+B	long	59848	Q108	K06>K08>原	K06>K02>K09>K07>K10>K14>K12>K11>K15>原	孙悟空/B047	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	59848	Q109	K02>K14>K01>K03>K12>K11>K04>K15>K13>原	K02>K14>K01>K03>K12>K11>K04>K15>K07>K06>K10>原	沙僧/B092	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	59848	Q110	K14>K10>K01>K04>K09>K06>K11>K12>K02>K07>K05>原	K14>K10>K01>K04>K09>K06>K11>K12>K13>原	白骨精/B035	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	59848	Q111	K06>K14>K04>K07>K09>K10>原	K06>K14>K04>K07>K09>K11>K02>K12>原	孙悟空/B068	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	59848	Q112	K04>K14>K02>K08>K11>K05>K13>K07>K09>K01>K10>K15>K03>K06>原	K04>K14>K02>K08>K11>K05>K13>K12>原	孙悟空/B040	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	59927	Q101	K04>K09>K15>K12>K14>原	K04>K09>K15>K12>K03>K07>K08>K05>K02>原	黄袍怪/B099	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	59927	Q102	K09>K14>K12>K11>K07>K06>K03>K10>原	K09>K14>K12>K11>K07>K06>K03>K08>K04>K12	孙悟空/B068	X	cycle	false	true	true		
+B	long	59927	Q103	K08>K11>K05>K07>K06>K15>K14>K13>K01>K04>K12>K10>原	K08>K11>K05>K07>K06>K02>K03>K09>原	孙悟空/B068	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	59927	Q104	K06>K15>K11>K10>K09>K03>K04>K02>K08>原	K06>K15>K11>K10>K09>K14>K13>K07>K01>K05>K12>缺	孙悟空/B047	X	missing	false	true	true		
+B	long	59927	Q105	K08>K07>K01>K10>K09>K02>K14>K11>原	K08>K07>K01>K10>K09>K02>K15>K12>K03>原	猪八戒/B074	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	59927	Q106	K03>K11>K04>K13>K10>K05>原	K03>K11>K09>K07>K06>K08>K15>K01>K02>K14>缺	白骨精/B035	X	missing	false	true	true		
+B	long	59927	Q107	K10>K11>K06>K01>K14>K07>K05>K09>K03>K15>原	K10>K11>K06>K01>K14>K07>K05>K09>K03>K02>K05	沙僧/B100	X	cycle	false	true	true		
+B	long	59927	Q108	K13>K05>K03>K06>K14>原	K13>K05>K03>K06>K02>K08>K10>K07>K11>K01>原	黄袍怪/B099	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	59927	Q109	K15>K11>K01>K02>K12>K13>K10>原	K15>K11>K01>K08>K06>K03>K07>K05>K14>原	孙悟空/B068	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	59927	Q110	K07>K01>K08>K09>K12>K15>K14>K05>K02>K10>K04>原	K07>K01>K08>K09>K12>K15>K06>K11>原	白骨精/B027	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	59927	Q111	K06>K09>K12>K04>原	K06>K09>K12>K02>K05>K10>K07>K13>K15>K14>K08>原	白骨精/B027	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	59927	Q112	K03>K10>K14>K06>K15>K05>K07>原	K03>K10>K14>K06>K15>K05>K09>K13>K02>原	唐僧/B046	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	60006	Q101	K01>K09>K14>K03>K11>K10>K06>K12>K15>K04>K07>K08>原	K01>K09>K14>K03>K11>K10>K02>K13>K05>K03	孙悟空/B047	X	cycle	false	true	true		
+B	long	60006	Q102	K03>K10>K04>K08>K01>K05>K02>原	K03>K10>K04>K08>K01>K05>K12>K15>缺	白骨精/B009	X	missing	false	true	true		
+B	long	60006	Q103	K12>K03>K09>K07>K05>原	K12>K03>K09>K07>K08>K14>K06>K01>原	白骨精/B035	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	60006	Q104	K05>K03>原	K05>K01>K09>K10>K02>K12>K07>K11>原	猪八戒/B018	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	60006	Q105	K11>K13>K04>K12>K14>K03>原	K11>K13>K04>K12>K14>K06>K08>K01>K07>原	猪八戒/B018	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	60006	Q106	K04>K02>K15>K12>K08>K07>K06>K03>K13>K05>原	K04>K02>K15>K12>K08>K07>K06>K14>原	白骨精/B035	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	60006	Q107	K06>K12>K15>K05>K02>K07>K09>K03>K04>K11>K10>原	K06>K12>K15>K05>K02>K07>K09>K08>原	孙悟空/B068	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	60006	Q108	K01>K09>K02>K12>K08>K06>K14>K03>K05>原	K01>K09>K02>K12>K07>K11>K10>K15>K04>K10	白骨精/B035	X	cycle	false	true	true		
+B	long	60006	Q109	K05>K15>K11>K08>K10>K04>K13>K07>K06>K03>原	K05>K15>K11>K08>K10>K12>K01>K02>K14>K09>原	猪八戒/B018	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	60006	Q110	K09>K06>K02>K13>K15>K04>原	K09>K06>K02>K13>K15>K10>K01>K03>K08>K05>K07>缺	白骨精/B027	X	missing	false	true	true		
+B	long	60006	Q111	K07>K10>K15>K05>K11>K02>K04>原	K07>K10>K15>K05>K11>K02>K08>K06>K12>K03>原	白骨精/B027	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60006	Q112	K15>K01>K12>K04>原	K15>K01>K12>K09>K13>K02>K14>K08>K11>K05>K03>原	白骨精/B027	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60085	Q101	K13>K09>K01>K06>K08>K04>K10>K03>K11>K12>原	K13>K09>K01>K06>K08>K04>K10>K07>K02>K15>原	唐僧/B078	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	60085	Q102	K04>K13>K05>K14>K10>K15>K01>K03>K02>原	K04>K13>K05>K14>K08>K07>K12>K09>K06>原	白骨精/B009	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	60085	Q103	K05>K15>K01>K10>K13>K11>K07>原	K05>K15>K01>K10>K13>K08>K06>K02>K12>K09>K04>缺	唐僧/B046	X	missing	false	true	true		
+B	long	60085	Q104	K09>K13>K10>K08>原	K09>K13>K07>K05>K04>K06>K03>K02>K12>K14>K11>原	孙悟空/B047	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	60085	Q105	K11>K04>K07>K12>K15>K14>K13>K03>原	K11>K04>K07>K12>K15>K05>K06>K09>原	猪八戒/B018	孙悟空/B065	bound	false	true	false	no-evidence	
+B	long	60085	Q106	K05>K04>K10>K08>K13>K14>K15>K09>K01>K11>原	K05>K04>K10>K08>K13>K14>K15>K09>K01>K03>K02>原	猪八戒/B074	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	60085	Q107	K14>K03>K13>K06>K11>K02>K05>原	K14>K03>K13>K06>K11>K02>K15>K10>K09>K12>K01>原	白骨精/B035	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	60085	Q108	K12>K05>K07>K08>K13>K02>K11>K15>K10>K04>K03>原	K12>K05>K07>K08>K13>K02>K11>K15>K10>K04>K01>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	60085	Q109	K03>K06>K04>K01>K07>K11>K15>原	K03>K06>K05>K02>K12>K10>K09>K13>K14>K08>K05	沙僧/B100	X	cycle	false	true	true		
+B	long	60085	Q110	K14>K11>K10>K05>K06>K03>原	K14>K11>K10>K05>K06>K08>K13>K04>K01>原	猪八戒/B018	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	60085	Q111	K07>K04>K03>K12>K13>K05>原	K07>K04>K03>K12>K13>K06>K15>K10>K09>K11>K07	白骨精/B035	X	cycle	false	true	true		
+B	long	60085	Q112	K07>K15>K11>K06>K03>K04>K08>原	K07>K10>K09>K14>K12>K13>K02>K01>K05>原	孙悟空/B047	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	60164	Q101	K09>K10>K07>K15>K05>K13>K06>K03>K14>K02>K12>K08>原	K09>K10>K07>K15>K05>K13>K06>K04>K11>K01>原	孙悟空/B047	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	60164	Q102	K02>K15>K08>K03>K14>K13>K12>K04>原	K02>K15>K08>K03>K14>K13>K01>K06>K05>K07>K09>缺	白骨精/B027	X	missing	false	true	true		
+B	long	60164	Q103	K04>K10>K09>K07>K01>K06>K02>K03>原	K04>K10>K09>K07>K15>K08>K14>K13>K05>K12>原	猪八戒/B018	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	60164	Q104	K14>K03>K05>K01>K08>K10>K13>K12>原	K14>K03>K05>K01>K07>K11>K06>K02>K15>K04>K09>K02	唐僧/B078	X	cycle	false	true	true		
+B	long	60164	Q105	K05>K13>K12>K03>K02>K15>K11>原	K05>K13>K12>K03>K02>K15>K07>K10>K06>K04>原	猪八戒/B074	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	60164	Q106	K01>K09>K11>K06>K05>原	K01>K15>K02>K13>K04>K12>K07>K10>原	白骨精/B035	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	60164	Q107	K13>K15>原	K13>K11>K09>K05>K14>K06>K02>K08>K10>K03>K01>原	沙僧/B100	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	60164	Q108	K02>K03>K06>K09>K08>原	K02>K03>K06>K01>K12>K15>K13>K05>K13	孙悟空/B047	X	cycle	false	true	true		
+B	long	60164	Q109	K04>K13>K01>K02>原	K04>K11>K09>K03>K12>K05>K08>K06>原	白骨精/B009	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	60164	Q110	K04>K08>K06>K03>K01>K11>K15>K05>原	K04>K08>K06>K03>K01>K11>K09>K13>K12>K02>缺	白骨精/B035	X	missing	false	true	true		
+B	long	60164	Q111	K02>K08>K15>K11>K12>K07>K06>K01>原	K02>K08>K15>K11>K12>K07>K06>K10>K05>K13>K03>原	孙悟空/B002	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60164	Q112	K11>K10>K15>K13>K04>K07>原	K11>K01>K09>K08>K06>K14>K12>K05>原	唐僧/B046	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	60243	Q101	K06>K10>K12>K11>K02>K01>K08>K04>K15>原	K06>K10>K12>K11>K02>K01>K08>K14>K13>K07>K03>K06	沙僧/B100	X	cycle	false	true	true		
+B	long	60243	Q102	K15>K04>K10>K12>K07>K08>K05>K11>K03>原	K15>K04>K10>K12>K07>K08>K05>K11>K09>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	60243	Q103	K01>K12>K08>K10>K13>K15>K07>K11>K06>K04>原	K01>K12>K08>K10>K13>K15>K07>K02>K14>K03>原	白骨精/B027	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60243	Q104	K13>K08>K11>K01>K15>K07>原	K13>K08>K11>K01>K09>K12>K06>K04>缺	唐僧/B046	X	missing	false	true	true		
+B	long	60243	Q105	K07>K06>原	K07>K15>K10>K05>K01>K12>K09>K03>K11>K14>K13>K15	孙悟空/B040	X	cycle	false	true	true		
+B	long	60243	Q106	K14>K09>K07>K01>K04>K13>K02>原	K14>K09>K07>K01>K04>K13>K05>K12>原	白骨精/B009	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	60243	Q107	K11>K15>K01>K07>K09>K12>K02>K04>原	K11>K15>K01>K07>K09>K08>K10>K06>K05>原	白骨精/B027	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	60243	Q108	K03>K01>K13>K07>K15>K05>K06>原	K03>K01>K13>K07>K15>K05>K11>K12>原	孙悟空/B040	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	60243	Q109	K04>K09>K03>K11>K14>K12>K13>原	K04>K09>K03>K11>K14>K12>K02>K15>K07>K06>K05>原	沙僧/B092	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	60243	Q110	K12>K13>K15>K04>K09>K03>K02>K06>原	K12>K13>K15>K11>K14>K05>K07>K01>K08>K10>原	孙悟空/B040	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	60243	Q111	K10>K13>K06>K05>K03>K15>K07>K04>K09>K02>K01>原	K10>K13>K06>K05>K03>K15>K07>K14>原	孙悟空/B002	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	60243	Q112	K08>K12>K03>K07>K14>K01>原	K08>K12>K13>K09>K02>K10>K04>K06>K15>K05>原	孙悟空/B002	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	60322	Q101	K03>K10>K05>K02>K14>K13>K01>K09>原	K03>K10>K05>K02>K14>K13>K01>K07>K06>K15>K12>原	孙悟空/B065	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	60322	Q102	K09>K12>K04>K10>K06>K03>K05>原	K09>K12>K07>K14>K08>K01>K13>K11>K15>K07	白骨精/B035	X	cycle	false	true	true		
+B	long	60322	Q103	K07>K01>K11>K05>原	K07>K01>K11>K10>K06>K02>K15>K09>K14>原	白骨精/B035	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	60322	Q104	K01>K14>K06>K10>K15>K08>K04>K13>K02>原	K01>K14>K06>K10>K15>K08>K04>K13>K03>K05>原	白骨精/B009	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	60322	Q105	K11>K10>K07>K14>K03>K05>K04>K06>K01>K09>K02>K13>K15>原	K11>K10>K07>K14>K03>K05>K04>K06>K08>K12>原	沙僧/B100	唐僧/B078	bound	false	true	false	no-evidence	
+B	long	60322	Q106	K15>K07>K02>K13>K04>K01>K09>K12>原	K15>K07>K02>K05>K10>K08>K06>K03>K11>原	唐僧/B078	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	60322	Q107	K01>K04>K06>K15>K11>K03>K07>K12>K14>K09>K10>原	K01>K04>K06>K15>K11>K03>K07>K08>K05>K15	孙悟空/B068	X	cycle	false	true	true		
+B	long	60322	Q108	K15>K10>K07>K06>原	K15>K10>K07>K02>K04>K01>K12>K11>K14>K13>原	孙悟空/B040	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	60322	Q109	K12>K02>K03>K15>K05>K06>K13>K14>原	K12>K02>K03>K15>K05>K06>K01>K11>K04>K08>缺	黄袍怪/B099	X	missing	false	true	true		
+B	long	60322	Q110	K02>K09>K06>K04>K13>K05>K12>K03>原	K02>K09>K15>K08>K14>K07>K11>K01>K10>原	猪八戒/B018	孙悟空/B068	bound	false	true	false	no-evidence	
+B	long	60322	Q111	K01>K02>K13>K12>K11>原	K01>K02>K13>K12>K15>K08>K14>K07>缺	猪八戒/B074	X	missing	false	true	true		
+B	long	60322	Q112	K07>K14>K12>K06>K10>K13>K08>原	K07>K14>K12>K05>K04>K11>K09>K15>K03>K01>K02>原	孙悟空/B047	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	60401	Q101	K15>K11>K10>K05>K07>K02>K13>K14>K01>K09>K06>K12>原	K15>K11>K10>K05>K07>K08>K03>K04>原	唐僧/B078	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	60401	Q102	K03>K07>K06>K10>K13>K11>原	K03>K07>K06>K10>K13>K01>K05>K08>K02>K04>K14>原	猪八戒/B074	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	60401	Q103	K12>K05>K02>K11>K03>K06>K04>原	K12>K05>K02>K11>K03>K15>K08>K10>K07>K05	白骨精/B027	X	cycle	false	true	true		
+B	long	60401	Q104	K03>K11>K13>K12>K14>K04>K07>K05>原	K03>K11>K13>K12>K14>K04>K07>K08>K04	白骨精/B035	X	cycle	false	true	true		
+B	long	60401	Q105	K01>K11>K04>K05>K02>K13>K03>K10>K12>原	K01>K11>K04>K05>K02>K13>K15>K09>K08>K06>K07>原	唐僧/B078	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	60401	Q106	K03>K10>K11>K12>K14>原	K03>K10>K15>K09>K01>K08>K02>K06>K04>原	黄袍怪/B099	白骨精/B027	bound	false	true	false	no-evidence	no-context
+B	long	60401	Q107	K04>K13>K12>K09>K03>K05>K11>K08>原	K04>K13>K12>K09>K03>K05>K11>K07>原	孙悟空/B047	唐僧/B046	bound	false	true	false	no-evidence	
+B	long	60401	Q108	K05>K09>K01>原	K05>K02>K11>K13>K07>K03>K15>K08>缺	孙悟空/B002	X	missing	false	true	true		
+B	long	60401	Q109	K15>K04>K14>K01>K13>K06>K05>K08>K10>K12>原	K15>K04>K14>K01>K13>K06>K09>K11>K02>K03>原	唐僧/B078	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60401	Q110	K07>K01>K10>K03>K13>K02>K11>K12>K09>K15>K08>K04>K05>K14>原	K07>K01>K10>K03>K13>K02>K11>K12>K09>K15>K06>原	黄袍怪/B099	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	60401	Q111	K07>K10>K05>K13>K14>K06>K04>K09>原	K07>K10>K05>K13>K14>K06>K04>K03>原	孙悟空/B065	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60401	Q112	K12>K09>K06>原	K12>K14>K08>K15>K04>K10>K05>K01>K11>缺	孙悟空/B040	X	missing	false	true	true		
+B	long	60480	Q101	K12>K11>K03>K08>K04>K02>K06>K14>K10>原	K12>K11>K03>K08>K04>K02>K05>K01>缺	孙悟空/B068	X	missing	false	true	true		
+B	long	60480	Q102	K06>K04>K12>K05>原	K06>K04>K12>K10>K11>K02>K14>K15>原	白骨精/B035	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	60480	Q103	K13>K02>K12>K07>原	K13>K02>K05>K11>K10>K09>K03>K04>K08>K06>K09	唐僧/B046	X	cycle	false	true	true		
+B	long	60480	Q104	K01>K13>K03>K14>K08>K06>K10>K05>K04>K07>原	K01>K13>K03>K14>K08>K06>K10>K02>缺	唐僧/B046	X	missing	false	true	true		
+B	long	60480	Q105	K01>K03>K15>K06>K13>K07>K08>K14>原	K01>K03>K15>K06>K13>K10>K02>K04>K05>原	黄袍怪/B099	白骨精/B035	bound	false	true	false	no-evidence	no-context
+B	long	60480	Q106	K11>K12>K01>K03>K08>K10>K07>K14>K09>K02>原	K11>K12>K01>K03>K08>K10>K07>K14>K05>K15>原	白骨精/B009	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	60480	Q107	K08>K09>K07>K04>K05>K11>K12>K10>原	K08>K09>K07>K04>K13>K14>K02>K03>K01>K15>K06>K01	孙悟空/B068	X	cycle	false	true	true		
+B	long	60480	Q108	K08>K13>K09>K07>K15>K06>K14>K10>原	K08>K13>K09>K07>K15>K06>K14>K11>原	孙悟空/B068	猪八戒/B074	bound	false	true	false	no-evidence	
+B	long	60480	Q109	K07>K06>K01>K08>K10>K09>K02>K12>原	K07>K06>K01>K08>K11>K14>K05>K13>K15>K03>原	唐僧/B078	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60480	Q110	K03>K02>K06>K13>K12>原	K03>K02>K06>K13>K08>K07>K09>K01>K15>原	唐僧/B078	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	60480	Q111	K15>K09>K13>K12>K04>K02>K06>K11>原	K15>K09>K13>K12>K04>K07>K01>K03>原	猪八戒/B074	猪八戒/B018	bound	false	true	false	no-evidence	
+B	long	60480	Q112	K11>K14>K15>K07>K10>K08>K03>原	K11>K14>K15>K07>K10>K12>K09>K04>K13>原	猪八戒/B018	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	60559	Q101	K09>K11>K08>K10>K05>K14>K03>K04>K07>K15>原	K09>K11>K08>K10>K01>K06>K13>K12>K02>原	沙僧/B100	白骨精/B009	bound	false	true	false	no-evidence	no-context
+B	long	60559	Q102	K01>K08>K15>K04>K10>K06>原	K01>K08>K15>K04>K10>K05>K03>K09>K14>原	孙悟空/B040	黄袍怪/B099	bound	false	true	false	no-evidence	
+B	long	60559	Q103	K12>K09>K15>K11>K05>K14>K01>K03>原	K12>K09>K15>K11>K05>K14>K04>K07>K10>K02>K04	猪八戒/B018	X	cycle	false	true	true		
+B	long	60559	Q104	K10>K07>K02>K15>K04>原	K10>K07>K02>K15>K05>K13>K06>K01>K11>K08>原	白骨精/B027	孙悟空/B047	bound	false	true	false	no-evidence	
+B	long	60559	Q105	K06>K07>K08>K10>原	K06>K07>K01>K09>K05>K02>K14>K12>K15>原	孙悟空/B068	沙僧/B100	bound	false	true	false	no-evidence	
+B	long	60559	Q106	K09>K12>K04>K01>K15>K06>K05>原	K09>K12>K04>K01>K15>K06>K13>K02>缺	白骨精/B035	X	missing	false	true	true		
+B	long	60559	Q107	K12>K11>K02>K08>K09>K03>K07>K05>原	K12>K11>K02>K08>K09>K13>K14>K15>K10>K01>K06>原	白骨精/B035	孙悟空/B040	bound	false	true	false	no-evidence	
+B	long	60559	Q108	K02>K06>K10>K09>K08>K04>K11>原	K02>K06>K10>K09>K08>K05>K15>K07>K14>K12>K13>原	猪八戒/B074	沙僧/B092	bound	false	true	false	no-evidence	
+B	long	60559	Q109	K09>K14>K06>K08>K02>K03>原	K09>K14>K06>K08>K04>K07>K12>K05>K13>缺	猪八戒/B018	X	missing	false	true	true		
+B	long	60559	Q110	K07>K12>K06>原	K07>K12>K02>K10>K03>K14>K13>K01>原	孙悟空/B040	孙悟空/B002	bound	false	true	false	no-evidence	
+B	long	60559	Q111	K09>K01>K07>K14>K06>K15>K12>K10>K08>原	K09>K01>K07>K14>K06>K15>K12>K04>K03>K04	孙悟空/B047	X	cycle	false	true	true		
+B	long	60559	Q112	K06>K04>K05>K01>K15>原	K06>K14>K07>K03>K11>K10>K12>K02>K08>K13>K09>原	沙僧/B100	孙悟空/B065	bound	false	true	false	no-evidence	
+C	short	71001	Q101	K06>K08>K14>K12>原	K06>K11>K15>K11	观音菩萨/B143	X	cycle	false	true	true		
+C	short	71001	Q102	K04>K07>K13>K10>K06>原	K04>K08>K05>K03>原	猪八戒/B070	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	71001	Q103	K15>K14>K09>K12>K01>K03>原	K15>K14>K11>K07>原	红孩儿/B013	敖广/B083	bound	false	true	false	no-evidence	
+C	short	71001	Q104	K08>K11>K01>K14>原	K08>K11>K06>K11	观音菩萨/B157	X	cycle	false	true	true		
+C	short	71001	Q105	K04>K01>原	K04>K07>K09>原	孙悟空/B001	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71001	Q106	K03>K01>K09>K02>原	K03>K01>K09>K11>原	沙僧/B010	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	71001	Q107	K14>K02>K09>K01>原	K14>K11>K15>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	71001	Q108	K11>K09>K13>K08>原	K11>K03>K15>原	沙僧/B096	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71001	Q109	K04>K05>K10>原	K04>K05>K09>K01>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	71001	Q110	K08>K14>原	K08>K11>K15>原	观音菩萨/B157	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71001	Q111	K13>K04>K05>K10>K02>K14>原	K13>K04>K06>原	观音菩萨/B157	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71001	Q112	K14>K04>K01>K03>K08>原	K14>K10>K07>K09>原	沙僧/B096	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71080	Q101	K03>K12>K08>K02>K09>原	K03>K12>K11>K13>原	红孩儿/B105	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71080	Q102	K06>K15>K04>原	K06>K15>K02>原	唐僧/B032	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71080	Q103	K01>K13>K15>K14>K10>K08>原	K01>K07>K09>原	沙僧/B096	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71080	Q104	K11>K06>K03>K04>原	K11>K05>K02>原	唐僧/B032	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71080	Q105	K11>K01>K09>K13>原	K11>K01>K12>原	木叉/B156	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71080	Q106	K05>K04>K02>K11>K03>K09>原	K05>K04>K02>K15>原	红孩儿/B105	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71080	Q107	K14>K02>K05>K08>K03>K04>K13>K11>K07>K06>K01>K10>K15>原	K14>K02>K12>K09>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	71080	Q108	K11>K03>K08>K10>K13>K07>K05>原	K11>K03>K01>原	猪八戒/B041	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	71080	Q109	K10>K07>K09>原	K10>K11>K14>K11	红孩儿/B105	X	cycle	false	true	true		
+C	short	71080	Q110	K14>K07>K05>K09>K11>K15>原	K14>K07>K01>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	71080	Q111	K09>K14>原	K09>K08>K15>原	观音菩萨/B157	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71080	Q112	K11>K14>K10>原	K11>K01>K15>K11	孙悟空/B112	X	cycle	false	true	true		
+C	short	71159	Q101	K15>K12>K05>原	K15>K12>K03>K01>原	猪八戒/B041	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	71159	Q102	K13>K08>K15>K02>K05>K14>K04>K06>K10>原	K13>K08>K01>K08	孙悟空/B112	X	cycle	false	true	true		
+C	short	71159	Q103	K15>K05>K06>K12>原	K15>K05>K08>缺	观音菩萨/B143	X	missing	false	true	true		
+C	short	71159	Q104	K15>K11>K13>K08>原	K15>K11>K13>K06>原	沙僧/B096	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71159	Q105	K09>K06>原	K09>K12>K04>K15>原	猪八戒/B070	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71159	Q106	K07>K04>K01>原	K07>K09>K05>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	71159	Q107	K13>K05>K15>K12>原	K13>K05>K15>K08>原	观音菩萨/B143	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	71159	Q108	K15>K14>K01>K11>K13>K10>K03>原	K15>K14>K04>原	红孩儿/B013	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	71159	Q109	K03>K07>K09>K10>K11>K14>K15>K01>K12>原	K03>K07>K06>原	观音菩萨/B143	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71159	Q110	K10>K11>K08>K03>K01>K15>K12>K05>K14>K13>K06>原	K10>K04>K02>K07>K02	猪八戒/B070	X	cycle	false	true	true		
+C	short	71159	Q111	K12>K04>K10>K13>K06>K09>原	K12>K04>K15>原	红孩儿/B105	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71159	Q112	K11>K07>K02>K13>K15>K10>原	K11>K07>K05>原	孙悟空/B112	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	71238	Q101	K12>K15>K02>原	K12>K15>K09>K04>缺	沙僧/B010	X	missing	false	true	true		
+C	short	71238	Q102	K05>K10>K14>K06>K01>原	K05>K10>K13>原	孙悟空/B001	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71238	Q103	K07>K10>K04>K08>K12>原	K07>K06>K13>K14>原	观音菩萨/B143	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71238	Q104	K02>K06>K05>K13>原	K02>K01>K08>K02	木叉/B156	X	cycle	false	true	true		
+C	short	71238	Q105	K06>K09>K04>K07>K01>K15>原	K06>K10>K14>原	红孩儿/B168	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71238	Q106	K14>K06>K15>K02>K04>K11>原	K14>K06>K15>K10>K06	孙悟空/B120	X	cycle	false	true	true		
+C	short	71238	Q107	K08>K02>K12>K09>K15>K11>K10>原	K08>K02>K06>原	孙悟空/B112	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71238	Q108	K09>K15>K02>K03>K08>K12>K04>K10>K06>K05>K14>K11>K01>原	K09>K07>K13>原	孙悟空/B001	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71238	Q109	K15>K14>K04>K08>原	K15>K14>K13>原	沙僧/B096	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71238	Q110	K12>K10>原	K12>K14>K07>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	71238	Q111	K04>K12>原	K04>K01>K02>K05>原	观音菩萨/B143	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	71238	Q112	K04>K10>K14>K11>K09>原	K04>K10>K06>原	红孩儿/B105	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71317	Q101	K09>K13>K01>K10>K03>K12>K08>K15>原	K09>K13>K01>K07>原	红孩儿/B168	敖广/B083	bound	false	true	false	no-evidence	
+C	short	71317	Q102	K13>K11>K06>原	K13>K11>K12>缺	猪八戒/B070	X	missing	false	true	true		
+C	short	71317	Q103	K02>K13>K03>K15>K14>原	K02>K13>K09>K04>原	观音菩萨/B157	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	71317	Q104	K14>K04>K01>K10>K11>K02>原	K14>K04>K03>原	沙僧/B010	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	71317	Q105	K15>K04>K02>K09>K01>原	K15>K04>K07>原	孙悟空/B001	敖广/B083	bound	false	true	false	no-evidence	
+C	short	71317	Q106	K01>K03>K07>原	K01>K03>K06>原	敖广/B083	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71317	Q107	K11>K13>原	K11>K10>K04>原	木叉/B156	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	71317	Q108	K09>K13>K15>K11>K06>原	K09>K12>K14>K01>K09	猪八戒/B070	X	cycle	false	true	true		
+C	short	71317	Q109	K13>K08>K01>K09>K07>K12>K03>原	K13>K08>K02>原	红孩儿/B013	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71317	Q110	K15>K01>原	K15>K06>K14>原	孙悟空/B001	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71317	Q111	K11>K08>K03>K13>K09>K10>原	K11>K08>K03>K05>K08	孙悟空/B112	X	cycle	false	true	true		
+C	short	71317	Q112	K15>K01>K10>K07>K14>K04>K08>K06>原	K15>K01>K10>K03>缺	猪八戒/B070	X	missing	false	true	true		
+C	short	71396	Q101	K06>K09>K14>原	K06>K13>K07>原	观音菩萨/B157	敖广/B083	bound	false	true	false	no-evidence	
+C	short	71396	Q102	K14>K12>原	K14>K11>K03>K04>缺	观音菩萨/B143	X	missing	false	true	true		
+C	short	71396	Q103	K13>K05>K08>K01>K10>K15>原	K13>K05>K04>K02>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	71396	Q104	K11>K09>原	K11>K06>K15>原	红孩儿/B105	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71396	Q105	K07>K01>K15>原	K07>K01>K04>原	红孩儿/B168	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	71396	Q106	K14>K07>K02>K03>K06>原	K14>K07>K15>K08>原	猪八戒/B070	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	71396	Q107	K08>K09>K12>K03>K13>K07>K02>K04>K14>K10>K15>K06>K01>K11>原	K08>K09>K12>K05>原	孙悟空/B120	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	71396	Q108	K02>K11>K15>原	K02>K11>K05>原	红孩儿/B168	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	71396	Q109	K10>K02>原	K10>K15>K07>K15	沙僧/B010	X	cycle	false	true	true		
+C	short	71396	Q110	K08>K05>K11>K07>K15>K14>K10>K03>原	K08>K05>K01>原	红孩儿/B013	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	71396	Q111	K11>K07>K05>原	K11>K07>K12>原	猪八戒/B041	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71396	Q112	K06>K11>K01>原	K06>K11>K15>K11	孙悟空/B001	X	cycle	false	true	true		
+C	short	71475	Q101	K03>K13>K14>K04>原	K03>K13>K12>缺	唐僧/B032	X	missing	false	true	true		
+C	short	71475	Q102	K01>K10>K13>K11>K03>K05>K14>K07>K15>K06>原	K01>K10>K13>K09>原	猪八戒/B070	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71475	Q103	K09>K12>K02>K15>原	K09>K12>K13>K01>K09	红孩儿/B168	X	cycle	false	true	true		
+C	short	71475	Q104	K09>K07>K06>K05>原	K09>K07>K06>K15>原	猪八戒/B041	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71475	Q105	K14>K09>原	K14>K13>K02>K12>原	红孩儿/B105	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71475	Q106	K02>K10>K07>K09>原	K02>K10>K11>原	红孩儿/B105	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	71475	Q107	K03>K06>K13>K14>K07>K04>K05>原	K03>K08>K01>原	猪八戒/B041	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	71475	Q108	K15>K03>K10>K02>K08>K14>原	K15>K03>K06>缺	观音菩萨/B157	X	missing	false	true	true		
+C	short	71475	Q109	K04>K14>原	K04>K03>K10>K07>原	观音菩萨/B157	敖广/B083	bound	false	true	false	no-evidence	
+C	short	71475	Q110	K11>K05>原	K11>K02>K09>K13>原	猪八戒/B041	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71475	Q111	K14>K12>K06>原	K14>K09>K13>K02>K14	猪八戒/B070	X	cycle	false	true	true		
+C	short	71475	Q112	K01>K07>K13>K09>K04>K11>K06>原	K01>K07>K13>K14>原	猪八戒/B070	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71554	Q101	K14>K03>K01>原	K14>K15>K05>原	孙悟空/B001	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	71554	Q102	K02>K15>K07>原	K02>K09>K14>原	敖广/B083	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71554	Q103	K05>K09>K07>K14>K03>原	K05>K09>K12>原	红孩儿/B013	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71554	Q104	K02>K01>K10>K06>原	K02>K01>K03>K09>原	猪八戒/B070	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71554	Q105	K11>K13>K04>原	K11>K13>K06>K15>缺	唐僧/B032	X	missing	false	true	true		
+C	short	71554	Q106	K08>K02>K09>K07>原	K08>K02>K09>K11>K09	敖广/B083	X	cycle	false	true	true		
+C	short	71554	Q107	K08>K04>K01>原	K08>K04>K09>K12>原	孙悟空/B001	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71554	Q108	K04>K14>K03>K12>K01>K13>K05>K07>K10>原	K04>K14>K09>K04	孙悟空/B112	X	cycle	false	true	true		
+C	short	71554	Q109	K13>K01>K05>原	K13>K04>K10>K14>原	猪八戒/B041	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71554	Q110	K11>K01>K08>原	K11>K01>K05>K15>缺	沙僧/B096	X	missing	false	true	true		
+C	short	71554	Q111	K07>K06>K09>K01>K08>K10>K13>K03>K14>K05>K15>原	K07>K04>K12>原	红孩儿/B168	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71554	Q112	K14>K15>原	K14>K08>K05>K02>原	红孩儿/B168	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71633	Q101	K11>K06>原	K11>K14>K10>K11	猪八戒/B070	X	cycle	false	true	true		
+C	short	71633	Q102	K08>K06>K07>K05>K14>K10>K15>原	K08>K06>K07>K03>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	71633	Q103	K12>K04>K15>K07>K03>原	K12>K04>K10>原	红孩儿/B013	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	71633	Q104	K11>K10>K12>原	K11>K10>K09>原	观音菩萨/B143	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71633	Q105	K12>K15>K04>K10>K11>K09>原	K12>K15>K14>K02>原	红孩儿/B105	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71633	Q106	K06>K10>K15>K09>K07>K13>原	K06>K10>K01>K04>原	木叉/B156	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	71633	Q107	K07>K15>K04>K08>K12>K02>K06>K09>原	K07>K15>K10>K13>K15	红孩儿/B105	X	cycle	false	true	true		
+C	short	71633	Q108	K12>K04>K05>K07>K15>K10>K02>原	K12>K14>K09>原	沙僧/B010	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71633	Q109	K09>K12>K06>K14>K10>K11>K04>原	K09>K12>K13>K05>缺	唐僧/B032	X	missing	false	true	true		
+C	short	71633	Q110	K05>K04>K03>K08>K07>K09>K15>原	K05>K06>K01>原	红孩儿/B168	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	71633	Q111	K09>K04>K07>原	K09>K15>K11>K12>原	敖广/B083	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71633	Q112	K06>K02>K15>K11>K07>K08>原	K06>K02>K14>原	沙僧/B096	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71712	Q101	K08>K14>K02>K05>原	K08>K14>K02>K15>原	猪八戒/B041	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71712	Q102	K04>K05>K02>原	K04>K05>K06>原	沙僧/B010	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71712	Q103	K10>K04>K08>原	K10>K04>K13>原	沙僧/B096	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71712	Q104	K02>K01>K15>K04>K13>原	K02>K05>K14>原	木叉/B156	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71712	Q105	K06>K11>K10>K07>原	K06>K08>K04>缺	敖广/B083	X	missing	false	true	true		
+C	short	71712	Q106	K11>K15>K07>K10>K08>K06>原	K11>K15>K02>K12>K11	猪八戒/B070	X	cycle	false	true	true		
+C	short	71712	Q107	K10>K13>K09>K08>原	K10>K13>K09>K07>缺	沙僧/B096	X	missing	false	true	true		
+C	short	71712	Q108	K09>K04>K14>K08>K05>K13>K10>原	K09>K04>K02>原	孙悟空/B112	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71712	Q109	K04>K11>K15>K08>K13>原	K04>K07>K03>K06>原	木叉/B156	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71712	Q110	K14>K11>K13>K09>原	K14>K11>K10>K11	红孩儿/B105	X	cycle	false	true	true		
+C	short	71712	Q111	K05>K02>K14>K06>原	K05>K02>K14>K07>原	猪八戒/B070	敖广/B083	bound	false	true	false	no-evidence	
+C	short	71712	Q112	K10>K03>K01>K04>原	K10>K12>K11>原	唐僧/B032	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	71791	Q101	K05>K14>K08>K02>K04>K12>原	K05>K14>K08>K11>原	观音菩萨/B143	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	71791	Q102	K11>K15>K04>原	K11>K07>K05>K11	唐僧/B032	X	cycle	false	true	true		
+C	short	71791	Q103	K11>K09>K07>K04>K05>K08>K06>K01>原	K11>K09>K07>K10>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	71791	Q104	K05>K14>K07>K15>K12>K11>原	K05>K14>K01>原	孙悟空/B120	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	71791	Q105	K04>K07>K10>原	K04>K06>K09>K12>原	孙悟空/B112	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	71791	Q106	K15>K04>K08>原	K15>K14>K11>K15	沙僧/B096	X	cycle	false	true	true		
+C	short	71791	Q107	K13>K15>K04>K07>K12>K03>原	K13>K14>K08>K10>缺	红孩儿/B013	X	missing	false	true	true		
+C	short	71791	Q108	K06>K05>K01>K02>K11>原	K06>K08>K14>原	孙悟空/B120	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71791	Q109	K14>K01>K04>原	K14>K01>K05>K07>原	唐僧/B032	敖广/B083	bound	false	true	false	no-evidence	
+C	short	71791	Q110	K08>K02>K03>原	K08>K02>K05>原	红孩儿/B013	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	71791	Q111	K02>K05>K09>K04>原	K02>K01>K06>原	唐僧/B032	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71791	Q112	K04>K07>K05>K10>原	K04>K09>K02>原	孙悟空/B112	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71870	Q101	K02>K10>K08>K04>K09>K11>K06>原	K02>K01>K13>K15>K13	猪八戒/B070	X	cycle	false	true	true		
+C	short	71870	Q102	K09>K13>K02>原	K09>K04>K15>缺	沙僧/B010	X	missing	false	true	true		
+C	short	71870	Q103	K03>K04>K02>原	K03>K04>K05>K15>K04	沙僧/B010	X	cycle	false	true	true		
+C	short	71870	Q104	K09>K10>K14>K06>K03>K04>K12>K02>原	K09>K10>K13>K08>原	沙僧/B010	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	71870	Q105	K01>K03>K12>原	K01>K03>K15>缺	观音菩萨/B143	X	missing	false	true	true		
+C	short	71870	Q106	K04>K13>K06>K08>原	K04>K13>K06>K05>原	沙僧/B096	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	71870	Q107	K04>K05>原	K04>K01>K02>原	猪八戒/B041	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	71870	Q108	K03>K12>K06>K05>K09>K08>原	K03>K12>K13>原	沙僧/B096	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71870	Q109	K09>K15>K08>K14>K03>K06>K05>K11>K01>K02>原	K09>K15>K08>K13>原	沙僧/B010	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71870	Q110	K03>K10>K08>原	K03>K07>K01>K09>原	沙僧/B096	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	71870	Q111	K13>K15>原	K13>K06>K10>原	红孩儿/B168	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	71870	Q112	K12>K13>K10>K08>K05>原	K12>K15>K06>原	猪八戒/B041	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	71949	Q101	K14>K01>K06>K07>K02>K13>原	K14>K01>K06>K04>原	木叉/B156	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	71949	Q102	K11>K10>K05>原	K11>K10>K03>原	猪八戒/B041	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	71949	Q103	K12>K03>K07>K01>K06>K05>原	K12>K09>K13>缺	猪八戒/B041	X	missing	false	true	true		
+C	short	71949	Q104	K10>K03>K06>K15>K01>K13>原	K10>K03>K05>K03	木叉/B156	X	cycle	false	true	true		
+C	short	71949	Q105	K15>K07>K02>K14>K10>原	K15>K07>K13>原	孙悟空/B112	木叉/B156	bound	false	true	false	no-evidence	
+C	short	71949	Q106	K15>K03>K02>K14>原	K15>K08>K01>K10>原	观音菩萨/B157	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	71949	Q107	K04>K15>K05>K08>原	K04>K15>K14>原	沙僧/B096	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	71949	Q108	K02>K13>K08>原	K02>K06>K07>K09>K06	沙僧/B096	X	cycle	false	true	true		
+C	short	71949	Q109	K03>K11>K15>原	K03>K11>K10>原	红孩儿/B168	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	71949	Q110	K10>K03>K06>K04>K12>原	K10>K03>K06>K15>原	观音菩萨/B143	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	71949	Q111	K08>K01>原	K08>K02>K10>K04>原	孙悟空/B001	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	71949	Q112	K06>K03>K11>K12>K01>原	K06>K03>K11>K02>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	72028	Q101	K11>K07>原	K11>K01>K15>原	敖广/B083	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72028	Q102	K13>K02>K04>原	K13>K02>K14>K06>缺	唐僧/B032	X	missing	false	true	true		
+C	short	72028	Q103	K08>K01>K12>K09>原	K08>K02>K15>原	红孩儿/B105	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72028	Q104	K13>K11>K02>原	K13>K12>K15>原	沙僧/B010	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72028	Q105	K11>K12>K14>K10>K15>原	K11>K12>K14>K01>原	红孩儿/B168	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72028	Q106	K07>K08>K09>K11>K04>K02>原	K07>K12>K01>K07	沙僧/B010	X	cycle	false	true	true		
+C	short	72028	Q107	K07>K06>K03>K12>K10>原	K07>K06>K03>K08>原	孙悟空/B112	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72028	Q108	K12>K06>K07>原	K12>K06>K15>原	敖广/B083	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72028	Q109	K15>K11>K13>K08>K02>原	K15>K11>K13>K10>原	沙僧/B010	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	72028	Q110	K06>K03>K11>原	K06>K03>K05>K08>缺	孙悟空/B120	X	missing	false	true	true		
+C	short	72028	Q111	K08>K11>原	K08>K14>K03>K06>原	孙悟空/B120	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72028	Q112	K04>K12>K02>K05>原	K04>K10>K13>K10	猪八戒/B041	X	cycle	false	true	true		
+C	short	72107	Q101	K08>K02>K10>原	K08>K02>K04>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	72107	Q102	K15>K12>K01>原	K15>K14>K11>K13>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	72107	Q103	K03>K12>K05>K08>K10>K15>原	K03>K09>K04>原	红孩儿/B168	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72107	Q104	K15>K07>K12>K06>K11>K04>K14>K08>原	K15>K07>K09>K05>原	沙僧/B096	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	72107	Q105	K13>K08>K01>K07>K03>K14>原	K13>K08>K09>K04>原	观音菩萨/B157	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72107	Q106	K03>K04>K02>K09>K05>原	K03>K04>K02>K13>K02	猪八戒/B041	X	cycle	false	true	true		
+C	short	72107	Q107	K13>K01>K08>K14>K10>原	K13>K01>K08>K06>原	孙悟空/B112	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72107	Q108	K04>K13>原	K04>K01>K08>原	木叉/B156	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72107	Q109	K13>K04>K03>原	K13>K05>K09>原	红孩儿/B013	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	72107	Q110	K05>K02>原	K05>K14>K07>K12>原	沙僧/B010	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72107	Q111	K03>K05>K12>K09>K02>K07>K11>K06>K10>K08>K15>K01>K14>K13>原	K03>K05>K04>原	木叉/B156	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72107	Q112	K05>K03>K06>K08>K10>K02>K15>K01>K13>K11>原	K05>K03>K07>K09>K05	孙悟空/B120	X	cycle	false	true	true		
+C	short	72186	Q101	K04>K01>K13>K14>K03>K12>K15>原	K04>K02>K09>原	红孩儿/B168	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	72186	Q102	K01>K13>K03>K07>K02>K10>原	K01>K13>K08>原	孙悟空/B112	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72186	Q103	K01>K13>K11>K07>K09>K02>K12>K08>K03>K06>原	K01>K13>K11>K14>原	猪八戒/B070	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	72186	Q104	K03>K07>原	K03>K02>K04>K10>原	敖广/B083	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	72186	Q105	K06>K10>K01>原	K06>K15>K14>原	孙悟空/B001	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	72186	Q106	K02>K07>K03>K15>原	K02>K07>K03>K11>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	72186	Q107	K08>K15>K10>K02>原	K08>K14>K11>K14	沙僧/B010	X	cycle	false	true	true		
+C	short	72186	Q108	K06>K13>K08>K12>K11>K02>K03>K04>K07>原	K06>K13>K10>缺	敖广/B083	X	missing	false	true	true		
+C	short	72186	Q109	K05>K13>K14>K01>K10>K09>K07>K08>K02>原	K05>K13>K06>K12>K05	沙僧/B010	X	cycle	false	true	true		
+C	short	72186	Q110	K14>K09>K02>原	K14>K09>K08>原	沙僧/B010	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72186	Q111	K10>K01>K08>K03>原	K10>K01>K04>K12>原	红孩儿/B013	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72186	Q112	K01>K07>K15>K03>K08>K10>K09>原	K01>K07>K12>原	红孩儿/B105	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72265	Q101	K01>K02>K03>K06>K11>K05>原	K01>K02>K15>原	猪八戒/B041	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72265	Q102	K03>K12>K08>K15>K11>K07>K09>K02>K06>K10>原	K03>K12>K04>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	72265	Q103	K08>K15>K05>K10>K01>K02>K12>K06>K11>原	K08>K15>K09>K04>原	孙悟空/B120	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72265	Q104	K06>K10>K13>K14>原	K06>K10>K13>K03>K06	观音菩萨/B157	X	cycle	false	true	true		
+C	short	72265	Q105	K04>K15>K02>原	K04>K15>K03>原	沙僧/B010	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	72265	Q106	K12>K13>原	K12>K04>K01>K11>原	木叉/B156	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	72265	Q107	K14>K15>K13>原	K14>K15>K10>缺	木叉/B156	X	missing	false	true	true		
+C	short	72265	Q108	K03>K09>K01>K05>K11>K12>原	K03>K15>K14>原	观音菩萨/B143	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	72265	Q109	K15>K11>原	K15>K07>K08>K01>原	孙悟空/B120	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72265	Q110	K03>K04>K07>K09>K10>原	K03>K04>K14>K01>原	孙悟空/B112	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72265	Q111	K01>K13>原	K01>K12>K05>原	木叉/B156	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	72265	Q112	K02>K03>K13>K07>K11>K15>K05>K10>原	K02>K09>K04>K02	孙悟空/B112	X	cycle	false	true	true		
+C	short	72344	Q101	K13>K06>K02>K10>原	K13>K03>K07>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	72344	Q102	K05>K10>原	K05>K11>K01>K13>原	孙悟空/B112	木叉/B156	bound	false	true	false	no-evidence	
+C	short	72344	Q103	K05>K14>K08>K13>K01>K11>K15>K09>K10>原	K05>K14>K03>K07>原	孙悟空/B112	敖广/B083	bound	false	true	false	no-evidence	
+C	short	72344	Q104	K07>K14>K12>K01>K03>原	K07>K08>K05>K07	红孩儿/B013	X	cycle	false	true	true		
+C	short	72344	Q105	K01>K15>K02>K11>原	K01>K15>K08>原	孙悟空/B120	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72344	Q106	K01>K05>K07>K02>K08>K12>原	K01>K05>K03>原	观音菩萨/B143	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	72344	Q107	K03>K13>K14>K08>原	K03>K13>K09>原	沙僧/B096	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	72344	Q108	K08>K09>K05>K02>K14>K15>K12>K07>K11>K03>原	K08>K09>K10>原	红孩儿/B013	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	72344	Q109	K01>K12>K02>K11>K08>K03>K15>原	K01>K12>K02>K05>原	红孩儿/B168	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	72344	Q110	K09>K03>K15>K04>K10>原	K09>K14>K07>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	72344	Q111	K02>K10>K04>K01>K15>K11>K12>K07>K03>原	K02>K10>K09>K06>原	红孩儿/B013	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72344	Q112	K03>K11>K10>K04>K09>K06>K15>原	K03>K01>K08>K13>K01	红孩儿/B168	X	cycle	false	true	true		
+C	short	72423	Q101	K10>K15>K14>K01>K08>K13>K05>K11>K07>K04>K02>K06>原	K10>K03>K12>K09>原	猪八戒/B070	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	72423	Q102	K10>K06>K15>K05>K14>原	K10>K06>K09>缺	观音菩萨/B157	X	missing	false	true	true		
+C	short	72423	Q103	K15>K07>K12>K02>K11>K10>原	K15>K07>K12>K05>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	72423	Q104	K04>K10>K15>K02>K12>K06>原	K04>K10>K13>K10	猪八戒/B070	X	cycle	false	true	true		
+C	short	72423	Q105	K14>K08>K06>K09>K11>原	K14>K13>K01>K02>原	孙悟空/B120	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	72423	Q106	K09>K05>K03>原	K09>K05>K14>K04>K09	红孩儿/B013	X	cycle	false	true	true		
+C	short	72423	Q107	K12>K07>K01>K15>K11>K14>K04>原	K12>K06>K13>原	唐僧/B032	木叉/B156	bound	false	true	false	no-evidence	
+C	short	72423	Q108	K12>K10>K09>K14>K07>K05>K08>原	K12>K11>K01>原	沙僧/B096	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72423	Q109	K06>K14>K11>原	K06>K09>K01>K03>原	孙悟空/B120	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	72423	Q110	K07>K14>K08>K09>K11>原	K07>K14>K08>K12>原	孙悟空/B120	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72423	Q111	K11>K10>K08>原	K11>K07>K15>K01>原	沙僧/B096	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72423	Q112	K07>K01>K13>原	K07>K01>K10>原	木叉/B156	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	72502	Q101	K07>K15>K12>原	K07>K03>K05>K11>K07	观音菩萨/B143	X	cycle	false	true	true		
+C	short	72502	Q102	K09>K08>K10>K02>K06>K03>K15>原	K09>K08>K07>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	72502	Q103	K14>K11>原	K14>K08>K04>K07>原	孙悟空/B120	敖广/B083	bound	false	true	false	no-evidence	
+C	short	72502	Q104	K13>K09>K08>原	K13>K09>K12>K13	沙僧/B096	X	cycle	false	true	true		
+C	short	72502	Q105	K11>K07>K15>K10>原	K11>K07>K03>K06>原	孙悟空/B112	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72502	Q106	K10>K03>K15>K08>原	K10>K07>K06>K12>原	沙僧/B096	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72502	Q107	K11>K05>K04>原	K11>K08>K02>原	唐僧/B032	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	72502	Q108	K09>K01>K11>K14>原	K09>K01>K07>缺	观音菩萨/B157	X	missing	false	true	true		
+C	short	72502	Q109	K01>K03>K13>K09>原	K01>K03>K14>K04>原	红孩儿/B105	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72502	Q110	K01>K05>K06>K13>原	K01>K05>K04>原	木叉/B156	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72502	Q111	K11>K08>K15>原	K11>K08>K05>K01>原	红孩儿/B168	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72502	Q112	K08>K03>K13>K01>原	K08>K05>K15>K04>原	孙悟空/B001	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72581	Q101	K04>K15>K13>K05>K14>K01>原	K04>K03>K10>K02>原	孙悟空/B001	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	72581	Q102	K09>K03>原	K09>K10>K07>原	红孩儿/B013	敖广/B083	bound	false	true	false	no-evidence	
+C	short	72581	Q103	K07>K11>原	K07>K06>K03>K02>原	孙悟空/B120	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	72581	Q104	K14>K07>K15>原	K14>K01>K03>原	红孩儿/B168	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	72581	Q105	K12>K11>原	K12>K08>K07>K08	孙悟空/B120	X	cycle	false	true	true		
+C	short	72581	Q106	K14>K07>K08>原	K14>K07>K15>K07	沙僧/B096	X	cycle	false	true	true		
+C	short	72581	Q107	K04>K15>K07>K02>K01>原	K04>K15>K08>K13>原	孙悟空/B001	木叉/B156	bound	false	true	false	no-evidence	
+C	short	72581	Q108	K05>K14>K15>K04>原	K05>K14>K12>原	唐僧/B032	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72581	Q109	K12>K06>K09>K15>K11>原	K12>K06>K14>缺	孙悟空/B120	X	missing	false	true	true		
+C	short	72581	Q110	K14>K10>K07>K04>K05>原	K14>K13>K11>原	猪八戒/B041	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	72581	Q111	K11>K04>K03>K13>原	K11>K04>K03>K15>原	木叉/B156	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72581	Q112	K06>K09>K02>原	K06>K09>K08>缺	沙僧/B010	X	missing	false	true	true		
+C	short	72660	Q101	K01>K15>K14>原	K01>K04>K03>K05>原	观音菩萨/B157	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	72660	Q102	K02>K12>原	K02>K11>K06>K02	观音菩萨/B143	X	cycle	false	true	true		
+C	short	72660	Q103	K13>K15>K01>K08>原	K13>K15>K01>K05>原	沙僧/B096	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	72660	Q104	K04>K06>K01>K15>K05>K08>原	K04>K12>K03>K12	沙僧/B096	X	cycle	false	true	true		
+C	short	72660	Q105	K05>K12>K07>K09>K11>K13>原	K05>K04>K14>原	木叉/B156	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	72660	Q106	K09>K10>K02>原	K09>K10>K05>K13>原	沙僧/B010	木叉/B156	bound	false	true	false	no-evidence	
+C	short	72660	Q107	K15>K10>原	K15>K06>K02>原	孙悟空/B112	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	72660	Q108	K10>K06>K13>K01>原	K10>K06>K13>K09>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	72660	Q109	K07>K06>原	K07>K05>K09>缺	猪八戒/B070	X	missing	false	true	true		
+C	short	72660	Q110	K01>K13>K14>原	K01>K09>K05>原	观音菩萨/B157	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	72660	Q111	K15>K13>K09>K07>K10>K03>原	K15>K14>K06>原	红孩儿/B013	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72660	Q112	K02>K14>K12>K15>K05>原	K02>K14>K12>K06>原	猪八戒/B041	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72739	Q101	K13>K04>K15>原	K13>K04>K08>K04	红孩儿/B168	X	cycle	false	true	true		
+C	short	72739	Q102	K05>K10>K01>K14>原	K05>K10>K01>K13>原	观音菩萨/B157	木叉/B156	bound	false	true	false	no-evidence	
+C	short	72739	Q103	K06>K10>原	K06>K08>K12>原	孙悟空/B112	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72739	Q104	K07>K13>K14>K15>原	K07>K13>K14>K04>原	红孩儿/B168	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72739	Q105	K03>K15>K04>K08>K13>K11>原	K03>K15>K10>原	孙悟空/B120	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	72739	Q106	K08>K01>K06>K03>K02>原	K08>K09>K11>原	沙僧/B010	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	72739	Q107	K02>K08>K01>K06>K09>K12>K05>原	K02>K07>K13>K15>原	猪八戒/B041	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72739	Q108	K15>K01>原	K15>K13>K11>原	孙悟空/B001	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	72739	Q109	K02>K13>K07>K06>K12>K05>K03>K04>K01>K08>K14>K10>原	K02>K13>K11>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	72739	Q110	K06>K04>K12>原	K06>K04>K11>K06	观音菩萨/B143	X	cycle	false	true	true		
+C	short	72739	Q111	K05>K01>原	K05>K09>K14>K08>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	72739	Q112	K14>K05>K11>K09>原	K14>K05>K03>原	红孩儿/B105	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	72818	Q101	K09>K10>K06>原	K09>K04>K13>原	猪八戒/B070	木叉/B156	bound	false	true	false	no-evidence	
+C	short	72818	Q102	K01>K04>K05>K08>K10>K03>K11>K07>K14>原	K01>K04>K06>原	观音菩萨/B157	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72818	Q103	K13>K14>K05>原	K13>K03>K10>K13	猪八戒/B041	X	cycle	false	true	true		
+C	short	72818	Q104	K09>K14>K02>K05>K04>原	K09>K06>K07>K10>原	唐僧/B032	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	72818	Q105	K15>K02>K06>原	K15>K02>K04>K15	猪八戒/B070	X	cycle	false	true	true		
+C	short	72818	Q106	K14>K11>K04>原	K14>K11>K08>原	唐僧/B032	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72818	Q107	K13>K03>原	K13>K06>K09>原	红孩儿/B013	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	72818	Q108	K02>K11>K14>K09>K01>原	K02>K06>K07>缺	孙悟空/B001	X	missing	false	true	true		
+C	short	72818	Q109	K10>K11>K12>原	K10>K14>K08>原	观音菩萨/B143	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72818	Q110	K08>K12>K09>K11>K05>K04>K06>K10>原	K08>K12>K14>K03>原	孙悟空/B112	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	72818	Q111	K13>K15>K06>原	K13>K15>K07>原	猪八戒/B070	敖广/B083	bound	false	true	false	no-evidence	
+C	short	72818	Q112	K08>K04>K14>K01>K15>原	K08>K04>K14>K12>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	72897	Q101	K06>K05>K01>原	K06>K05>K15>原	孙悟空/B001	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	72897	Q102	K02>K15>K13>K01>K08>K12>K11>K06>K09>K04>K07>K14>K05>原	K02>K15>K03>K10>缺	猪八戒/B041	X	missing	false	true	true		
+C	short	72897	Q103	K04>K08>K13>原	K04>K15>K12>原	木叉/B156	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	72897	Q104	K12>K10>K09>原	K12>K10>K03>K11>原	红孩儿/B105	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	72897	Q105	K12>K13>K07>K04>原	K12>K13>K11>原	唐僧/B032	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	72897	Q106	K08>K05>K07>K04>K09>原	K08>K02>K10>K01>缺	红孩儿/B105	X	missing	false	true	true		
+C	short	72897	Q107	K13>K05>K08>K15>K06>原	K13>K05>K07>K09>原	猪八戒/B070	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	72897	Q108	K06>K10>K08>K13>原	K06>K10>K08>K15>K10	木叉/B156	X	cycle	false	true	true		
+C	short	72897	Q109	K01>K03>K08>K04>原	K01>K07>K06>K15>K07	唐僧/B032	X	cycle	false	true	true		
+C	short	72897	Q110	K13>K02>K07>原	K13>K02>K14>原	敖广/B083	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	72897	Q111	K12>K03>K15>原	K12>K03>K02>原	红孩儿/B168	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	72897	Q112	K12>K03>K06>K09>K13>K08>K02>原	K12>K03>K06>K01>原	沙僧/B010	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72976	Q101	K03>K04>原	K03>K05>K11>缺	唐僧/B032	X	missing	false	true	true		
+C	short	72976	Q102	K04>K10>原	K04>K01>K12>K03>缺	孙悟空/B112	X	missing	false	true	true		
+C	short	72976	Q103	K14>K11>K06>K01>原	K14>K11>K07>原	孙悟空/B001	敖广/B083	bound	false	true	false	no-evidence	
+C	short	72976	Q104	K14>K01>K03>K15>原	K14>K05>K12>K04>K14	红孩儿/B168	X	cycle	false	true	true		
+C	short	72976	Q105	K11>K05>原	K11>K09>K13>原	猪八戒/B041	木叉/B156	bound	false	true	false	no-evidence	
+C	short	72976	Q106	K07>K02>原	K07>K12>K03>原	沙僧/B010	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	72976	Q107	K11>K15>K14>K07>原	K11>K13>K08>原	敖广/B083	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	72976	Q108	K11>K02>K03>K10>原	K11>K02>K03>K01>原	孙悟空/B112	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	72976	Q109	K02>K09>K11>原	K02>K09>K06>原	孙悟空/B120	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	72976	Q110	K07>K15>K10>K12>原	K07>K03>K04>原	观音菩萨/B143	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	72976	Q111	K13>K04>K03>K02>原	K13>K04>K03>K05>K04	沙僧/B010	X	cycle	false	true	true		
+C	short	72976	Q112	K04>K05>K12>K14>原	K04>K05>K02>原	观音菩萨/B157	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	73055	Q101	K15>K12>K02>K09>原	K15>K05>K04>K07>原	红孩儿/B105	敖广/B083	bound	false	true	false	no-evidence	
+C	short	73055	Q102	K08>K06>K15>原	K08>K06>K13>原	红孩儿/B168	木叉/B156	bound	false	true	false	no-evidence	
+C	short	73055	Q103	K10>K14>原	K10>K04>K03>K04	观音菩萨/B157	X	cycle	false	true	true		
+C	short	73055	Q104	K15>K08>K04>K06>K11>原	K15>K08>K10>原	孙悟空/B120	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	73055	Q105	K07>K06>K09>原	K07>K06>K05>原	红孩儿/B105	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	73055	Q106	K14>K05>K11>K07>K13>原	K14>K05>K11>K10>K14	木叉/B156	X	cycle	false	true	true		
+C	short	73055	Q107	K15>K10>K14>K11>K04>K13>K05>K12>K01>K02>K09>原	K15>K07>K03>K08>原	红孩儿/B105	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	73055	Q108	K01>K08>K05>K07>K13>K14>原	K01>K08>K04>原	观音菩萨/B157	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	73055	Q109	K03>K05>K14>K07>K06>K01>K12>K08>原	K03>K10>K13>K04>缺	沙僧/B096	X	missing	false	true	true		
+C	short	73055	Q110	K12>K13>K02>原	K12>K13>K10>缺	沙僧/B010	X	missing	false	true	true		
+C	short	73055	Q111	K09>K15>K06>K01>原	K09>K15>K06>K08>原	孙悟空/B001	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	73055	Q112	K05>K15>K04>原	K05>K14>K10>原	唐僧/B032	孙悟空/B112	bound	false	true	false	no-evidence	
+C	short	73134	Q101	K12>K06>K04>K14>K02>K07>K05>K10>K08>原	K12>K06>K09>K13>原	沙僧/B096	木叉/B156	bound	false	true	false	no-evidence	
+C	short	73134	Q102	K01>K07>K05>K11>K02>K04>K03>K09>原	K01>K07>K12>原	红孩儿/B105	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	short	73134	Q103	K06>K10>K03>K14>原	K06>K10>K11>原	观音菩萨/B157	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	73134	Q104	K05>K06>K14>原	K05>K08>K03>K13>原	观音菩萨/B157	木叉/B156	bound	false	true	false	no-evidence	
+C	short	73134	Q105	K04>K10>原	K04>K06>K03>原	孙悟空/B112	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	73134	Q106	K15>K01>K12>原	K15>K01>K13>K06>原	观音菩萨/B143	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	73134	Q107	K14>K02>K13>K04>K05>K06>K12>原	K14>K02>K15>原	观音菩萨/B143	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	73134	Q108	K07>K13>原	K07>K14>K04>K12>缺	木叉/B156	X	missing	false	true	true		
+C	short	73134	Q109	K02>K12>K14>K13>K04>K03>原	K02>K01>K07>K10>K02	红孩儿/B013	X	cycle	false	true	true		
+C	short	73134	Q110	K04>K13>K02>K14>原	K04>K13>K02>K07>缺	观音菩萨/B157	X	missing	false	true	true		
+C	short	73134	Q111	K12>K04>K11>K06>K08>原	K12>K04>K01>K14>K04	沙僧/B096	X	cycle	false	true	true		
+C	short	73134	Q112	K12>K03>K10>原	K12>K03>K15>原	孙悟空/B112	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	73213	Q101	K09>K06>K01>K15>K04>原	K09>K06>K02>K12>缺	唐僧/B032	X	missing	false	true	true		
+C	short	73213	Q102	K08>K02>原	K08>K09>K11>原	沙僧/B010	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	73213	Q103	K01>K15>K04>原	K01>K03>K07>原	唐僧/B032	敖广/B083	bound	false	true	false	no-evidence	
+C	short	73213	Q104	K07>K03>K08>K09>K01>K05>K13>原	K07>K03>K11>原	木叉/B156	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	73213	Q105	K03>K01>K15>K13>K09>K08>原	K03>K01>K15>K06>原	沙僧/B096	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	73213	Q106	K13>K05>K07>K03>原	K13>K05>K01>原	红孩儿/B013	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	73213	Q107	K01>K04>K14>K09>K07>K13>K02>K12>原	K01>K04>K14>K03>K01	观音菩萨/B143	X	cycle	false	true	true		
+C	short	73213	Q108	K12>K01>K11>K10>原	K12>K08>K06>K05>原	孙悟空/B112	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	73213	Q109	K08>K03>K05>K02>K11>K04>K06>K07>K15>原	K08>K03>K05>K01>K03	红孩儿/B168	X	cycle	false	true	true		
+C	short	73213	Q110	K08>K15>K13>K09>K10>原	K08>K15>K03>K14>原	孙悟空/B112	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	73213	Q111	K02>K05>K01>K09>K13>K07>K12>K10>K15>原	K02>K05>K01>K04>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	73213	Q112	K12>K10>K06>K05>K14>K01>K02>K08>K13>原	K12>K10>K06>K07>原	木叉/B156	敖广/B083	bound	false	true	false	no-evidence	
+C	short	73292	Q101	K06>K15>K09>原	K06>K15>K07>K03>原	红孩儿/B105	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	short	73292	Q102	K15>K11>K10>K09>原	K15>K11>K10>K14>K11	红孩儿/B105	X	cycle	false	true	true		
+C	short	73292	Q103	K12>K15>K14>原	K12>K09>K03>缺	观音菩萨/B157	X	missing	false	true	true		
+C	short	73292	Q104	K10>K02>原	K10>K12>K07>原	沙僧/B010	敖广/B083	bound	false	true	false	no-evidence	
+C	short	73292	Q105	K01>K12>K09>K15>原	K01>K12>K09>K06>缺	红孩儿/B168	X	missing	false	true	true		
+C	short	73292	Q106	K10>K09>K14>K11>K15>K08>K12>K06>K03>原	K10>K09>K02>K10	红孩儿/B013	X	cycle	false	true	true		
+C	short	73292	Q107	K08>K06>K13>K07>K14>K04>K12>原	K08>K06>K01>原	观音菩萨/B143	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	73292	Q108	K13>K09>原	K13>K15>K06>K14>原	红孩儿/B105	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	73292	Q109	K13>K03>K07>K12>K01>原	K13>K15>K04>原	孙悟空/B001	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	73292	Q110	K13>K12>K10>K14>K04>K09>K15>K03>K05>原	K13>K12>K02>原	猪八戒/B041	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	73292	Q111	K12>K09>K05>K07>K14>K11>K01>原	K12>K09>K13>原	孙悟空/B001	木叉/B156	bound	false	true	false	no-evidence	
+C	short	73292	Q112	K05>K11>K06>K08>K15>K07>K12>K13>K03>K02>K01>K09>K10>K14>原	K05>K11>K04>原	观音菩萨/B157	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	73371	Q101	K03>K06>K05>K14>K07>K08>K11>原	K03>K06>K12>K03	孙悟空/B120	X	cycle	false	true	true		
+C	short	73371	Q102	K10>K08>K14>K15>K09>K05>K02>原	K10>K08>K03>K01>原	沙僧/B010	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	73371	Q103	K02>K05>原	K02>K12>K11>K15>原	猪八戒/B041	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	short	73371	Q104	K13>K07>K14>K03>原	K13>K07>K02>原	红孩儿/B013	沙僧/B010	bound	false	true	false	no-evidence	
+C	short	73371	Q105	K13>K06>K09>K12>K08>K03>K14>K02>原	K13>K10>K01>原	沙僧/B010	孙悟空/B001	bound	false	true	false	no-evidence	
+C	short	73371	Q106	K14>K03>K08>原	K14>K03>K11>原	沙僧/B096	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	73371	Q107	K10>K14>K09>K06>K11>K15>K01>K12>K05>K08>K03>原	K10>K07>K13>K04>原	红孩儿/B013	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	73371	Q108	K05>K09>原	K05>K02>K15>K06>原	红孩儿/B105	猪八戒/B070	bound	false	true	false	no-evidence	
+C	short	73371	Q109	K09>K03>原	K09>K08>K07>K06>缺	红孩儿/B013	X	missing	false	true	true		
+C	short	73371	Q110	K09>K11>K06>原	K09>K11>K03>K09	猪八戒/B070	X	cycle	false	true	true		
+C	short	73371	Q111	K14>K07>K02>原	K14>K07>K12>缺	沙僧/B010	X	missing	false	true	true		
+C	short	73371	Q112	K09>K01>K15>K03>K07>K05>K12>原	K09>K01>K02>K08>原	观音菩萨/B143	沙僧/B096	bound	false	true	false	no-evidence	
+C	short	73450	Q101	K14>K07>K08>K03>K10>K02>原	K14>K07>K05>原	沙僧/B010	猪八戒/B041	bound	false	true	false	no-evidence	
+C	short	73450	Q102	K15>K07>K14>K11>K13>原	K15>K08>K04>原	木叉/B156	唐僧/B032	bound	false	true	false	no-evidence	
+C	short	73450	Q103	K09>K07>K15>K03>原	K09>K07>K15>K14>原	红孩儿/B013	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	short	73450	Q104	K15>K14>K06>K08>K05>K07>原	K15>K01>K11>原	敖广/B083	孙悟空/B120	bound	false	true	false	no-evidence	
+C	short	73450	Q105	K11>K07>K06>K09>K08>K03>K02>K15>K05>K04>原	K11>K07>K14>K13>缺	唐僧/B032	X	missing	false	true	true		
+C	short	73450	Q106	K05>K03>K12>K04>原	K05>K03>K14>K05	唐僧/B032	X	cycle	false	true	true		
+C	short	73450	Q107	K13>K09>K12>原	K13>K09>K11>K07>原	观音菩萨/B143	敖广/B083	bound	false	true	false	no-evidence	
+C	short	73450	Q108	K02>K15>原	K02>K06>K10>K07>原	红孩儿/B168	敖广/B083	bound	false	true	false	no-evidence	
+C	short	73450	Q109	K01>K14>K05>原	K01>K04>K15>K09>原	猪八戒/B041	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	short	73450	Q110	K01>K06>K02>K15>K09>K13>原	K01>K06>K08>K01	木叉/B156	X	cycle	false	true	true		
+C	short	73450	Q111	K03>K05>原	K03>K15>K14>缺	猪八戒/B041	X	missing	false	true	true		
+C	short	73450	Q112	K02>K11>K03>K09>K10>K14>K05>K15>K07>原	K02>K12>K06>原	敖广/B083	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	75110	Q101	K09>K10>K12>K01>K11>K14>K07>K03>原	K09>K10>K12>K01>K11>K14>K07>K05>K06>K13>K08>原	红孩儿/B013	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75110	Q102	K03>K09>K08>K12>K07>K05>K10>K06>K04>原	K03>K09>K08>K12>K13>K14>K11>K02>K01>K15>原	唐僧/B032	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	75110	Q103	K05>K11>K08>K12>K14>K03>原	K05>K11>K08>K12>K14>K10>K07>K06>K01>K13>原	红孩儿/B013	木叉/B156	bound	false	true	false	no-evidence	
+C	long	75110	Q104	K09>K10>K13>原	K09>K10>K01>K05>K12>K07>K08>K14>K02>原	木叉/B156	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75110	Q105	K13>K11>K09>K04>K03>K06>K12>K14>K02>K05>K15>K01>原	K13>K11>K09>K04>K03>K06>K12>K07>K10>K03	孙悟空/B001	X	cycle	false	true	true		
+C	long	75110	Q106	K04>K03>K08>K14>K12>K06>K15>K02>K09>K13>K10>K01>K11>K07>原	K04>K03>K08>K14>K12>K06>K15>K02>K09>K05>原	敖广/B083	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75110	Q107	K09>K04>K08>K05>K03>K15>K06>K12>原	K09>K04>K08>K05>K03>K01>K14>K11>K10>K02>K13>原	观音菩萨/B143	木叉/B156	bound	false	true	false	no-evidence	
+C	long	75110	Q108	K15>K03>K11>K14>K02>K06>K05>K01>原	K15>K03>K11>K14>K02>K13>K12>K09>K15	孙悟空/B001	X	cycle	false	true	true		
+C	long	75110	Q109	K08>K01>K09>K02>原	K08>K01>K09>K12>K06>K07>K13>K11>缺	沙僧/B010	X	missing	false	true	true		
+C	long	75110	Q110	K04>K02>K07>原	K04>K06>K11>K13>K10>K03>K05>K14>K01>K15>K12>原	敖广/B083	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	75110	Q111	K15>K07>K14>K01>K02>K12>K13>K10>原	K15>K07>K14>K01>K02>K12>K13>K11>K04>K08>原	孙悟空/B112	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75110	Q112	K04>K10>K14>K08>K13>K02>K07>原	K04>K10>K15>K01>K11>K06>K09>K03>缺	敖广/B083	X	missing	false	true	true		
+C	long	75189	Q101	K06>K11>K04>K13>K08>K12>K03>K14>K05>K10>K15>原	K06>K11>K04>K13>K08>K12>K09>K02>原	红孩儿/B168	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75189	Q102	K03>K07>K01>K05>原	K03>K07>K04>K10>K08>K15>K12>K14>K13>原	猪八戒/B041	木叉/B156	bound	false	true	false	no-evidence	
+C	long	75189	Q103	K04>K14>K07>K09>K01>K05>K10>K12>K13>K02>K15>K11>原	K04>K14>K07>K09>K01>K05>K10>K12>K13>K02>K06>K01	孙悟空/B120	X	cycle	false	true	true		
+C	long	75189	Q104	K10>K14>K02>K13>K06>K11>原	K10>K14>K12>K09>K05>K15>K01>K07>原	孙悟空/B120	敖广/B083	bound	false	true	false	no-evidence	
+C	long	75189	Q105	K09>K04>K02>K15>K13>K08>K11>K03>K06>K14>K07>原	K09>K04>K02>K15>K13>K08>K11>K03>K10>K05>K12>原	敖广/B083	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	75189	Q106	K01>K15>K06>K04>K08>原	K01>K15>K02>K12>K05>K09>K07>K10>K13>K05	沙僧/B096	X	cycle	false	true	true		
+C	long	75189	Q107	K08>K14>K01>K04>K05>K03>K06>原	K08>K14>K01>K04>K05>K13>K15>K09>K12>K07>原	猪八戒/B070	敖广/B083	bound	false	true	false	no-evidence	
+C	long	75189	Q108	K12>K11>K07>K08>K15>K02>原	K12>K11>K07>K08>K13>K09>K01>K06>原	沙僧/B010	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	75189	Q109	K05>K06>K15>K11>K09>原	K05>K06>K15>K11>K12>K03>K07>K04>K01>K14>K10>缺	红孩儿/B105	X	missing	false	true	true		
+C	long	75189	Q110	K11>K01>K07>K06>K10>K04>原	K11>K08>K09>K14>K03>K02>K13>K12>缺	唐僧/B032	X	missing	false	true	true		
+C	long	75189	Q111	K10>K11>K04>K05>K14>K13>K03>K09>K08>K02>原	K10>K11>K04>K05>K07>K06>K01>K15>K12>原	沙僧/B010	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	75189	Q112	K09>K10>K14>K11>K07>K12>K06>K08>原	K09>K05>K13>K01>K04>K02>K15>K03>原	沙僧/B096	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	75268	Q101	K03>K11>K10>K06>K05>K07>K02>K12>K15>K04>原	K03>K11>K10>K06>K05>K07>K02>K13>缺	唐僧/B032	X	missing	false	true	true		
+C	long	75268	Q102	K06>K04>K10>K11>K01>K08>原	K06>K04>K10>K11>K02>K14>K12>K05>K07>K13>K04	沙僧/B096	X	cycle	false	true	true		
+C	long	75268	Q103	K08>K14>K05>K11>K02>K01>原	K08>K14>K05>K11>K02>K10>K13>K07>K09>K06>缺	孙悟空/B001	X	missing	false	true	true		
+C	long	75268	Q104	K13>K05>K10>K06>K02>原	K13>K05>K01>K09>K07>K12>K15>K04>原	沙僧/B010	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	75268	Q105	K10>K02>K06>K08>K15>K14>K12>K11>K01>K05>原	K10>K02>K06>K08>K15>K14>K12>K03>K09>原	猪八戒/B041	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	75268	Q106	K14>K06>K15>K08>K01>K09>K03>K02>K10>K04>原	K14>K06>K15>K08>K01>K09>K03>K02>K10>K12>原	唐僧/B032	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	75268	Q107	K12>K13>K09>K03>K08>K14>K02>K11>K05>K15>K04>K01>K07>K10>原	K12>K13>K09>K03>K08>K14>K02>K11>K05>K15>K06>原	孙悟空/B112	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	75268	Q108	K14>K05>K12>K10>K03>原	K14>K05>K02>K09>K15>K04>K11>K13>K07>K01>K08>原	红孩儿/B013	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75268	Q109	K01>K03>K13>K04>原	K01>K03>K07>K12>K02>K11>K08>K09>K06>K05>K10>原	唐僧/B032	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	75268	Q110	K02>K01>K03>K06>K11>K08>原	K02>K01>K03>K05>K14>K13>K12>K04>K10>原	沙僧/B096	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	75268	Q111	K12>K01>K14>K06>K13>K11>K08>原	K12>K01>K14>K06>K13>K02>K04>K07>K09>K05>K02	沙僧/B096	X	cycle	false	true	true		
+C	long	75268	Q112	K10>K05>K02>K13>原	K10>K05>K03>K12>K15>K07>K11>K14>原	木叉/B156	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	75347	Q101	K15>K11>K07>K08>K13>K06>K10>K05>原	K15>K11>K02>K09>K01>K14>K04>K12>K03>原	猪八戒/B041	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	75347	Q102	K02>K08>K13>K15>K10>K06>K14>原	K02>K08>K13>K15>K10>K07>K05>K01>K03>K12>缺	观音菩萨/B157	X	missing	false	true	true		
+C	long	75347	Q103	K11>K10>K14>K12>K09>K03>原	K11>K10>K14>K12>K02>K13>K15>K05>K04>K01>原	红孩儿/B013	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	75347	Q104	K07>K14>K02>K10>原	K07>K14>K02>K09>K13>K06>K15>K12>K01>K09	孙悟空/B112	X	cycle	false	true	true		
+C	long	75347	Q105	K01>K04>K10>K12>K09>K06>K05>K11>K14>K03>原	K01>K04>K10>K12>K09>K06>K05>K11>K14>K02>原	红孩儿/B013	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75347	Q106	K14>K01>K09>K13>K10>K05>K04>K02>K08>K15>K11>原	K14>K01>K09>K13>K10>K05>K04>K12>K06>原	孙悟空/B120	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	75347	Q107	K13>K10>K15>K14>K04>K03>K09>K08>原	K13>K10>K15>K14>K04>K03>K09>K06>K11>K01>K05>原	沙僧/B096	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75347	Q108	K03>K13>K05>K11>K07>K15>K14>K04>K06>原	K03>K13>K05>K11>K07>K09>K02>K10>K08>K12>K01>K12	猪八戒/B070	X	cycle	false	true	true		
+C	long	75347	Q109	K06>K12>K03>K09>K13>K07>K04>原	K06>K12>K03>K14>K05>K10>K08>K02>原	唐僧/B032	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75347	Q110	K10>K06>K05>K12>K04>K07>原	K10>K06>K05>K12>K04>K02>K11>K13>K09>原	敖广/B083	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	75347	Q111	K12>K14>K02>K08>K15>原	K12>K14>K02>K08>K01>K05>K07>K09>K04>K06>K03>原	红孩儿/B168	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	75347	Q112	K13>K03>K09>K05>K04>K07>K01>K12>原	K13>K03>K09>K05>K04>K07>K01>K02>K14>K10>K15>缺	观音菩萨/B143	X	missing	false	true	true		
+C	long	75426	Q101	K12>K15>K07>K04>原	K12>K15>K07>K14>K09>K05>K13>K01>K11>K12	唐僧/B032	X	cycle	false	true	true		
+C	long	75426	Q102	K12>K11>K08>K14>K02>K06>K01>K09>K10>K15>原	K12>K11>K08>K14>K02>K06>K01>K09>K05>原	红孩儿/B168	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75426	Q103	K01>K14>K13>K02>原	K01>K14>K13>K15>K03>K12>K04>K09>K10>原	沙僧/B010	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	75426	Q104	K01>K04>K07>K12>K09>K15>K05>K14>K02>K11>K13>原	K01>K04>K07>K12>K09>K15>K05>K10>K06>K03>K08>缺	木叉/B156	X	missing	false	true	true		
+C	long	75426	Q105	K05>K04>K11>K10>K07>K14>K13>K06>原	K05>K04>K11>K10>K01>K15>K02>K08>K09>缺	猪八戒/B070	X	missing	false	true	true		
+C	long	75426	Q106	K08>K15>K07>K04>K06>K02>K13>K09>K01>K12>原	K08>K15>K07>K04>K06>K02>K13>K09>K01>K14>原	观音菩萨/B143	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	75426	Q107	K04>K06>K15>K09>K11>K02>K10>K05>K03>K12>K07>K08>原	K04>K06>K15>K09>K11>K02>K10>K13>K14>K01>K11	沙僧/B096	X	cycle	false	true	true		
+C	long	75426	Q108	K11>K07>K13>K03>原	K11>K07>K13>K02>K15>K10>K08>K04>原	红孩儿/B013	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	75426	Q109	K14>K10>K09>K08>K04>K05>K07>K06>K15>原	K14>K10>K09>K08>K04>K03>K13>K11>原	红孩儿/B168	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	75426	Q110	K03>K14>K06>K15>K09>K02>K11>原	K03>K14>K06>K15>K09>K05>K13>K04>K10>K12>K08>原	孙悟空/B120	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75426	Q111	K02>K03>K10>K12>K11>K09>K06>K14>原	K02>K03>K10>K12>K11>K09>K13>K08>原	观音菩萨/B157	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75426	Q112	K11>K07>K15>K14>K04>K06>K12>原	K11>K07>K15>K14>K04>K06>K08>K03>K01>原	观音菩萨/B143	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	75505	Q101	K09>K12>K13>K02>K06>K08>K15>K07>K10>原	K09>K12>K13>K02>K06>K08>K15>K07>K03>K05>原	孙悟空/B112	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75505	Q102	K14>K07>K13>K12>K05>K11>K03>K02>K04>原	K14>K07>K13>K15>K01>K10>K06>K09>原	唐僧/B032	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	75505	Q103	K03>K05>K01>K10>K15>K13>原	K03>K05>K01>K10>K15>K11>K06>K12>K14>K07>K09>缺	木叉/B156	X	missing	false	true	true		
+C	long	75505	Q104	K06>K01>K07>K15>K13>K14>原	K06>K01>K07>K15>K04>K05>K02>K12>K02	观音菩萨/B157	X	cycle	false	true	true		
+C	long	75505	Q105	K04>K13>K08>K05>K15>K10>K03>K14>K02>K06>K11>原	K04>K13>K08>K05>K15>K10>K03>K14>K01>K12>K09>原	孙悟空/B120	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	75505	Q106	K02>K14>K15>原	K02>K14>K05>K13>K08>K12>K09>K01>K06>K11>K06	红孩儿/B168	X	cycle	false	true	true		
+C	long	75505	Q107	K10>K03>K07>K08>K13>K02>K15>K11>K06>K12>K05>原	K10>K03>K07>K08>K13>K02>K04>K14>K01>原	猪八戒/B041	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	75505	Q108	K02>K01>K06>K04>K08>K11>K10>K15>K14>K03>K09>K12>K07>原	K02>K01>K06>K04>K08>K11>K13>K05>原	敖广/B083	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75505	Q109	K06>K07>K05>K01>K15>K04>K11>K03>K08>K14>原	K06>K07>K05>K01>K15>K12>K13>K10>K09>K02>缺	观音菩萨/B157	X	missing	false	true	true		
+C	long	75505	Q110	K01>K06>K15>K08>原	K01>K06>K15>K10>K05>K12>K13>K03>K09>K02>原	沙僧/B096	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75505	Q111	K14>K02>K09>K12>K01>K11>原	K14>K02>K09>K06>K07>K15>K13>K03>原	孙悟空/B120	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	75505	Q112	K04>K10>K11>K06>K09>K15>K13>K14>K07>原	K04>K10>K11>K06>K09>K15>K13>K14>K12>K05>K08>原	敖广/B083	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75584	Q101	K05>K12>K15>K13>K03>K02>K10>K11>K01>原	K05>K12>K15>K13>K03>K02>K10>K04>K07>K14>原	孙悟空/B001	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	75584	Q102	K12>K09>K03>K04>K08>K01>K14>K15>K11>原	K12>K09>K03>K04>K05>K10>K02>K07>K06>K13>原	孙悟空/B120	木叉/B156	bound	false	true	false	no-evidence	
+C	long	75584	Q103	K05>K12>K15>原	K05>K12>K06>K07>K01>K13>K03>K09>K11>K02>原	红孩儿/B168	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75584	Q104	K01>K13>K07>K09>K14>K02>原	K01>K13>K07>K09>K12>K05>K04>K03>K10>K06>K11>原	沙僧/B010	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	75584	Q105	K14>K11>K06>K12>K08>原	K14>K11>K07>K02>K09>K03>K15>K04>原	沙僧/B096	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	75584	Q106	K14>K10>K09>K06>K02>K11>K13>原	K14>K10>K09>K06>K02>K11>K01>K05>K08>K03>K04>原	木叉/B156	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	75584	Q107	K01>K15>K02>K11>K12>原	K01>K15>K04>K13>K14>K10>K07>K05>原	观音菩萨/B143	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75584	Q108	K03>K02>K11>K10>K12>K01>原	K03>K07>K08>K06>K14>K09>K05>K04>K13>K09	孙悟空/B001	X	cycle	false	true	true		
+C	long	75584	Q109	K02>K07>K04>K09>K12>原	K02>K07>K04>K11>K03>K15>K13>K06>K08>K01>缺	观音菩萨/B143	X	missing	false	true	true		
+C	long	75584	Q110	K02>K14>K08>K10>K11>K06>K03>K13>K01>原	K02>K14>K08>K05>K15>K09>K12>K04>缺	孙悟空/B001	X	missing	false	true	true		
+C	long	75584	Q111	K01>K06>K02>K03>K13>K07>K08>K10>K09>原	K01>K06>K02>K03>K13>K11>K04>K15>K14>K05>K12>K06	红孩儿/B105	X	cycle	false	true	true		
+C	long	75584	Q112	K10>K14>K15>K07>原	K10>K14>K15>K09>K08>K03>K01>K11>K13>原	敖广/B083	木叉/B156	bound	false	true	false	no-evidence	
+C	long	75663	Q101	K02>K12>K11>K08>K13>K05>K04>K01>K15>原	K02>K12>K11>K08>K13>K05>K04>K01>K03>K06>K07>K05	红孩儿/B168	X	cycle	false	true	true		
+C	long	75663	Q102	K10>K12>K09>原	K10>K12>K05>K01>K15>K11>K06>K08>原	红孩儿/B105	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75663	Q103	K10>K12>K01>K05>K13>K03>K15>K11>K09>原	K10>K12>K01>K05>K14>K04>K06>K02>K08>K07>缺	红孩儿/B105	X	missing	false	true	true		
+C	long	75663	Q104	K01>K14>K02>K07>K04>K09>原	K01>K14>K02>K07>K04>K06>K05>K08>K13>K10>K03>原	红孩儿/B105	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	75663	Q105	K15>K05>K01>K03>K13>K10>原	K15>K05>K01>K03>K13>K12>K11>K02>原	孙悟空/B112	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75663	Q106	K04>K13>原	K04>K14>K01>K12>K06>K11>K15>K10>K08>K07>原	木叉/B156	敖广/B083	bound	false	true	false	no-evidence	
+C	long	75663	Q107	K08>K05>K03>原	K08>K07>K09>K12>K06>K13>K01>K15>K14>K04>K02>K08	红孩儿/B013	X	cycle	false	true	true		
+C	long	75663	Q108	K15>K07>K12>K03>K01>K06>原	K15>K07>K12>K03>K04>K14>K13>K09>K10>K05>原	猪八戒/B070	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75663	Q109	K06>K13>K07>K09>K04>K01>K10>K03>K05>K02>原	K06>K13>K07>K09>K04>K01>K08>K14>K15>K11>K12>原	沙僧/B010	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	75663	Q110	K07>K02>K06>K05>K08>K11>K10>K03>K04>原	K07>K02>K06>K05>K08>K11>K10>K13>原	唐僧/B032	木叉/B156	bound	false	true	false	no-evidence	
+C	long	75663	Q111	K09>K12>K10>K11>K15>K03>K04>原	K09>K12>K10>K11>K02>K08>K13>K06>K05>K01>原	唐僧/B032	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	75663	Q112	K13>K09>K07>K06>K03>K02>K15>K10>K04>K08>K14>K11>原	K13>K09>K07>K06>K03>K02>K15>K05>K12>K01>缺	孙悟空/B120	X	missing	false	true	true		
+C	long	75742	Q101	K14>K13>K03>K05>K02>原	K14>K13>K03>K11>K08>K09>K06>K10>K07>K01>K15>原	沙僧/B010	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	75742	Q102	K10>K07>K13>K12>K02>K03>K11>原	K10>K07>K13>K14>K15>K04>K01>K09>K08>K05>K06>原	孙悟空/B120	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	75742	Q103	K12>K06>K15>K07>K10>K03>K09>原	K12>K06>K15>K07>K10>K02>K01>K11>K04>缺	红孩儿/B105	X	missing	false	true	true		
+C	long	75742	Q104	K15>K04>原	K15>K02>K11>K07>K14>K06>K10>K03>K09>K08>K05>缺	唐僧/B032	X	missing	false	true	true		
+C	long	75742	Q105	K11>K03>K01>K05>K08>K10>K15>K04>K09>K06>K12>原	K11>K03>K01>K05>K07>K14>K02>K13>原	观音菩萨/B143	木叉/B156	bound	false	true	false	no-evidence	
+C	long	75742	Q106	K14>K09>K07>K10>K06>K15>K08>K12>K04>K13>K03>原	K14>K09>K07>K10>K06>K15>K08>K12>K04>K02>K01>原	红孩儿/B013	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	75742	Q107	K14>K07>K06>K10>K08>K12>K04>K02>K09>K05>K01>K15>K11>K13>原	K14>K07>K06>K10>K08>K12>K04>K02>K03>原	木叉/B156	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	75742	Q108	K13>K08>K11>K05>K04>K09>K01>原	K13>K08>K11>K05>K04>K03>K07>K06>K04	孙悟空/B001	X	cycle	false	true	true		
+C	long	75742	Q109	K09>K10>K08>K02>K14>K15>K06>K03>K07>K11>K04>K13>K05>K01>原	K09>K10>K08>K02>K14>K15>K06>K03>K07>K12>K03	孙悟空/B001	X	cycle	false	true	true		
+C	long	75742	Q110	K11>K12>K10>K01>K07>K06>K14>K05>K08>K13>K03>原	K11>K12>K10>K01>K07>K06>K14>K05>K15>原	红孩儿/B013	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	75742	Q111	K07>K08>K05>K03>K01>K09>原	K07>K08>K05>K03>K12>K13>K11>K15>K02>K04>K06>原	红孩儿/B105	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	75742	Q112	K12>K15>K03>K02>原	K12>K15>K05>K11>K08>K07>K10>K14>原	沙僧/B010	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	75821	Q101	K11>K13>K04>K02>原	K11>K13>K09>K01>K05>K03>K08>K10>原	沙僧/B010	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	75821	Q102	K12>K09>K04>原	K12>K09>K10>K01>K07>K02>K06>K14>K05>K15>K11>原	唐僧/B032	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	75821	Q103	K14>K02>K05>K01>K12>K15>K03>K08>K10>原	K14>K02>K05>K01>K12>K07>K13>K06>K11>K09>K04>原	孙悟空/B112	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	75821	Q104	K11>K04>K02>K05>K10>K08>K13>K15>K03>K14>原	K11>K04>K02>K05>K10>K08>K13>K15>K03>K06>K09>原	观音菩萨/B157	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	75821	Q105	K12>K11>K01>K04>K07>K15>K09>K13>原	K12>K11>K14>K10>K06>K03>K02>K08>K05>K10	木叉/B156	X	cycle	false	true	true		
+C	long	75821	Q106	K07>K06>K14>K12>K08>K13>K04>K09>K11>原	K07>K06>K14>K12>K08>K13>K04>K05>K15>K03>缺	孙悟空/B120	X	missing	false	true	true		
+C	long	75821	Q107	K02>K09>K12>K01>原	K02>K09>K12>K05>K03>K13>K11>K15>K07>K14>K04>原	孙悟空/B001	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	75821	Q108	K10>K04>K09>K01>K05>K06>原	K10>K04>K09>K11>K03>K07>K12>K02>原	猪八戒/B070	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	75821	Q109	K13>K12>K06>K08>K07>K04>K15>K03>K09>K10>原	K13>K12>K06>K08>K07>K04>K15>K03>K05>K01>原	孙悟空/B112	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	75821	Q110	K15>K01>K08>K05>原	K15>K10>K13>K04>K09>K12>K03>K11>K07>K14>K06>K10	猪八戒/B041	X	cycle	false	true	true		
+C	long	75821	Q111	K12>K05>K07>K01>原	K12>K13>K04>K15>K03>K09>K02>K06>K10>K08>原	孙悟空/B001	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75821	Q112	K07>K05>K06>K03>原	K07>K05>K08>K12>K02>K04>K11>K01>缺	红孩儿/B013	X	missing	false	true	true		
+C	long	75900	Q101	K08>K13>K01>K07>原	K08>K13>K01>K04>K02>K06>K14>K15>缺	敖广/B083	X	missing	false	true	true		
+C	long	75900	Q102	K15>K05>K03>K01>K12>K04>K09>原	K15>K05>K03>K01>K12>K04>K14>K10>K11>K10	红孩儿/B105	X	cycle	false	true	true		
+C	long	75900	Q103	K02>K12>K10>K07>K03>K01>K14>K06>原	K02>K12>K10>K07>K03>K01>K13>K04>K09>K05>原	猪八戒/B070	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75900	Q104	K04>K12>K02>K13>K15>K09>K10>K07>K11>K03>原	K04>K12>K02>K13>K15>K09>K10>K06>K14>K08>原	红孩儿/B013	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	75900	Q105	K04>K15>K11>K01>K06>K09>K08>原	K04>K15>K11>K01>K13>K14>K02>K10>原	沙僧/B096	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	75900	Q106	K07>K11>K09>K13>K08>K14>K05>K02>K01>原	K07>K11>K09>K13>K08>K14>K10>K03>K06>原	孙悟空/B001	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	75900	Q107	K04>K12>K14>K09>K05>K01>K15>原	K04>K12>K14>K09>K05>K06>K11>K10>K07>原	红孩儿/B168	敖广/B083	bound	false	true	false	no-evidence	
+C	long	75900	Q108	K04>K08>原	K04>K09>K14>K12>K02>K10>K11>K01>K03>K04	沙僧/B096	X	cycle	false	true	true		
+C	long	75900	Q109	K02>K04>K14>K12>K15>K06>原	K02>K04>K11>K05>K13>K09>K08>K03>K01>K10>原	猪八戒/B070	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	75900	Q110	K11>K10>K05>K13>K08>K07>K09>K06>K04>原	K11>K10>K05>K13>K08>K07>K09>K12>K15>原	唐僧/B032	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	75900	Q111	K07>K03>K06>K13>K15>K10>K12>原	K07>K03>K06>K13>K15>K10>K02>K14>K05>原	观音菩萨/B143	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75900	Q112	K09>K10>K05>K04>K06>K11>K01>K02>K15>原	K09>K10>K05>K04>K06>K11>K01>K08>K13>K03>K07>缺	红孩儿/B168	X	missing	false	true	true		
+C	long	75979	Q101	K05>K03>原	K05>K14>K06>K07>K10>K11>K04>K13>K09>原	红孩儿/B013	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	75979	Q102	K09>K03>K02>K08>K13>K06>K07>K01>K10>K12>K05>原	K09>K03>K02>K08>K13>K06>K04>K15>K11>K14>原	猪八戒/B041	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	75979	Q103	K10>K09>K12>K02>K08>K14>K05>K07>K11>原	K10>K09>K12>K02>K08>K14>K05>K07>K01>K13>缺	孙悟空/B120	X	missing	false	true	true		
+C	long	75979	Q104	K04>K02>K11>K07>K03>K09>原	K04>K02>K11>K08>K13>K01>K15>K14>原	红孩儿/B105	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	75979	Q105	K15>K03>K02>K07>原	K15>K03>K05>K08>K04>K09>K01>K13>K10>K12>原	敖广/B083	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	75979	Q106	K09>K14>K05>K03>K12>K07>K02>K11>K10>原	K09>K14>K05>K03>K12>K07>K13>K01>K06>K15>K04>原	孙悟空/B112	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	75979	Q107	K03>K04>K15>K13>K12>K06>K01>原	K03>K04>K15>K09>K11>K02>K14>K07>K08>K10>K05>原	孙悟空/B001	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	75979	Q108	K10>K05>K15>K01>K08>K02>K12>K13>K11>原	K10>K05>K15>K01>K06>K14>K09>K04>K03>K07>K15	孙悟空/B120	X	cycle	false	true	true		
+C	long	75979	Q109	K05>K15>K13>K04>原	K05>K15>K13>K10>K14>K03>K02>K07>原	唐僧/B032	敖广/B083	bound	false	true	false	no-evidence	
+C	long	75979	Q110	K08>K02>K12>K01>K15>K13>K05>K06>K03>K10>原	K08>K02>K12>K01>K15>K13>K05>K06>K07>K04>缺	孙悟空/B112	X	missing	false	true	true		
+C	long	75979	Q111	K01>K02>K11>K09>K14>原	K01>K02>K11>K10>K03>K08>K05>K15>K13>K07>原	观音菩萨/B157	敖广/B083	bound	false	true	false	no-evidence	
+C	long	75979	Q112	K06>K14>K07>K12>原	K06>K15>K11>K03>K01>K10>K08>K13>K02>K03	观音菩萨/B143	X	cycle	false	true	true		
+C	long	76058	Q101	K02>K14>K12>K09>K06>K03>K11>K10>K04>K01>K08>K13>K15>K05>原	K02>K14>K12>K09>K06>K03>K11>K10>K07>原	猪八戒/B041	敖广/B083	bound	false	true	false	no-evidence	
+C	long	76058	Q102	K11>K06>K12>K01>K02>K10>原	K11>K06>K12>K01>K02>K13>K05>K03>K07>K09>K14>缺	孙悟空/B112	X	missing	false	true	true		
+C	long	76058	Q103	K14>K15>K12>K03>K02>K05>K09>K07>K04>原	K14>K15>K12>K03>K02>K05>K09>K10>K13>K06>原	唐僧/B032	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76058	Q104	K06>K10>K09>K12>K03>K08>K04>原	K06>K10>K09>K12>K11>K01>K13>K05>K14>K15>K07>原	唐僧/B032	敖广/B083	bound	false	true	false	no-evidence	
+C	long	76058	Q105	K10>K08>K06>K14>K02>K01>原	K10>K15>K03>K07>K13>K11>K04>K09>K05>K12>原	孙悟空/B001	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	76058	Q106	K06>K04>K10>原	K06>K04>K13>K02>K12>K05>K11>K01>K13	孙悟空/B112	X	cycle	false	true	true		
+C	long	76058	Q107	K14>K11>原	K14>K06>K08>K15>K03>K01>K10>K07>K02>K09>K12>原	孙悟空/B120	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	76058	Q108	K06>K03>K14>K08>原	K06>K03>K14>K11>K10>K01>K04>K15>K12>K02>原	沙僧/B096	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	76058	Q109	K07>K08>K14>K10>K12>K09>K15>K02>原	K07>K08>K14>K10>K12>K09>K15>K13>K05>K06>K03>K09	沙僧/B010	X	cycle	false	true	true		
+C	long	76058	Q110	K03>K11>K02>K10>K07>K12>K04>K13>K08>原	K03>K11>K02>K10>K07>K12>K04>K09>K06>原	沙僧/B096	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76058	Q111	K15>K04>K11>K12>原	K15>K06>K14>K08>K13>K03>K10>K09>K02>缺	观音菩萨/B143	X	missing	false	true	true		
+C	long	76058	Q112	K04>K15>K08>K09>K06>K01>K02>K12>原	K04>K15>K08>K09>K13>K05>K10>K11>K14>原	观音菩萨/B143	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	76137	Q101	K14>K15>K04>K01>K10>K11>原	K14>K15>K04>K12>K03>K07>K08>K09>K13>K05>原	孙悟空/B120	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	76137	Q102	K12>K13>K04>原	K12>K13>K08>K14>K06>K02>K05>K11>K10>原	唐僧/B032	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	76137	Q103	K06>K02>K09>原	K06>K02>K15>K14>K04>K01>K13>K07>K08>原	红孩儿/B105	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	76137	Q104	K03>K15>K13>K04>原	K03>K15>K05>K02>K11>K08>K01>K07>K03	唐僧/B032	X	cycle	false	true	true		
+C	long	76137	Q105	K08>K05>K13>K09>K06>K03>K14>K12>K15>K10>K11>K07>原	K08>K05>K13>K09>K06>K03>K14>K12>K15>K01>原	敖广/B083	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76137	Q106	K01>K13>K15>K09>K11>K07>K05>K14>K02>K03>原	K01>K13>K15>K09>K11>K07>K10>K06>K04>K08>K12>原	红孩儿/B013	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	76137	Q107	K01>K04>K06>K12>K08>K11>K05>K10>K03>K09>K13>K14>K07>原	K01>K04>K06>K12>K08>K11>K05>K10>K03>K09>K15>缺	敖广/B083	X	missing	false	true	true		
+C	long	76137	Q108	K11>K12>K04>K08>K07>原	K11>K12>K04>K08>K10>K09>K15>K01>原	敖广/B083	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76137	Q109	K15>K04>K14>K10>K13>K11>K07>K08>原	K15>K04>K14>K10>K13>K11>K07>K01>原	沙僧/B096	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76137	Q110	K12>K03>K09>K01>K13>K04>K02>K14>K15>K08>K05>原	K12>K03>K09>K01>K13>K04>K02>K14>K11>K07>K01	猪八戒/B041	X	cycle	false	true	true		
+C	long	76137	Q111	K05>K12>K14>K03>K09>K07>K15>原	K05>K12>K14>K03>K09>K07>K10>K04>K11>K06>K13>原	红孩儿/B168	木叉/B156	bound	false	true	false	no-evidence	
+C	long	76137	Q112	K03>K13>K12>K11>K10>K05>K14>K09>原	K03>K13>K12>K11>K10>K05>K02>K15>缺	红孩儿/B105	X	missing	false	true	true		
+C	long	76216	Q101	K10>K01>K15>K07>K06>K04>K12>原	K10>K01>K15>K03>K11>K14>K13>K05>K09>K08>原	观音菩萨/B143	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	76216	Q102	K10>K02>K15>K05>K13>K14>K01>K07>K11>K09>K12>K06>原	K10>K02>K15>K05>K13>K14>K01>K07>K11>K03>K04>原	猪八戒/B070	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	76216	Q103	K07>K15>K10>K05>K08>K12>K03>K14>K01>K11>K06>K04>原	K07>K15>K10>K05>K08>K02>K13>K09>K15	唐僧/B032	X	cycle	false	true	true		
+C	long	76216	Q104	K11>K05>K08>K01>K14>原	K11>K06>K09>K03>K10>K15>K13>K07>K02>K04>原	观音菩萨/B157	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	76216	Q105	K01>K11>K03>K07>K02>K04>K06>K12>原	K01>K11>K03>K07>K02>K04>K06>K14>K05>K15>K13>K15	观音菩萨/B143	X	cycle	false	true	true		
+C	long	76216	Q106	K14>K05>K06>K11>K08>K15>K01>原	K14>K05>K06>K11>K08>K15>K07>K13>原	孙悟空/B001	木叉/B156	bound	false	true	false	no-evidence	
+C	long	76216	Q107	K07>K14>K02>K03>K01>K12>K08>原	K07>K14>K10>K11>K04>K15>K13>K06>K05>K09>原	沙僧/B096	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	76216	Q108	K11>K05>K09>K12>K14>K13>原	K11>K10>K03>K04>K01>K07>K08>K06>缺	木叉/B156	X	missing	false	true	true		
+C	long	76216	Q109	K11>K03>K12>原	K11>K15>K08>K01>K09>K10>K13>K06>原	观音菩萨/B143	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76216	Q110	K14>K08>K11>K04>K03>原	K14>K08>K11>K13>K01>K05>K02>K07>K15>K06>原	红孩儿/B013	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76216	Q111	K05>K15>K08>K09>K07>原	K05>K15>K08>K09>K01>K13>K02>K03>K10>K04>K06>缺	敖广/B083	X	missing	false	true	true		
+C	long	76216	Q112	K10>K06>K05>K12>K03>K01>K13>K08>K09>K02>K07>原	K10>K06>K05>K12>K03>K01>K04>K11>K15>K14>原	敖广/B083	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	76295	Q101	K07>K01>K02>K11>K05>K15>K09>原	K07>K01>K02>K06>K08>K04>K03>K13>K10>K12>K14>K07	红孩儿/B105	X	cycle	false	true	true		
+C	long	76295	Q102	K08>K04>K13>K03>K14>K12>K07>K09>原	K08>K04>K13>K03>K14>K12>K05>K15>K01>原	红孩儿/B105	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76295	Q103	K02>K09>K06>K10>原	K02>K09>K13>K15>K11>K03>K07>K08>缺	孙悟空/B112	X	missing	false	true	true		
+C	long	76295	Q104	K10>K01>K05>K15>K02>K09>K08>K06>K13>K03>K12>K07>K14>原	K10>K01>K05>K15>K02>K09>K08>K06>K04>原	观音菩萨/B157	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	76295	Q105	K04>K10>K13>K08>K06>K09>K14>K07>K11>原	K04>K10>K13>K08>K06>K09>K14>K07>K15>K05>原	孙悟空/B120	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	76295	Q106	K14>K10>K07>K11>K09>K06>K04>K15>K12>K01>原	K14>K10>K07>K11>K09>K06>K04>K15>K12>K02>原	孙悟空/B001	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	76295	Q107	K13>K11>K15>K10>K14>K06>原	K13>K11>K15>K10>K14>K07>K09>K05>K12>原	猪八戒/B070	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	76295	Q108	K01>K15>原	K01>K11>K10>K03>K05>K06>K04>K07>K02>缺	红孩儿/B168	X	missing	false	true	true		
+C	long	76295	Q109	K03>K04>K05>K10>K15>K01>K06>K14>K13>K02>K09>原	K03>K04>K05>K10>K15>K01>K06>K11>K07>K12>K08>原	红孩儿/B105	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	76295	Q110	K14>K02>K06>K08>K04>K13>K12>K07>K15>原	K14>K02>K06>K08>K04>K13>K09>K10>原	红孩儿/B168	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	76295	Q111	K12>K05>K11>K04>K15>K03>K02>K14>原	K12>K05>K11>K04>K15>K03>K08>K06>原	观音菩萨/B157	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76295	Q112	K13>K14>K08>K11>原	K13>K14>K08>K09>K07>K04>K05>K12>K02>K03>K07	孙悟空/B120	X	cycle	false	true	true		
+C	long	76374	Q101	K04>K01>K08>K13>K05>K12>K11>K10>K14>K03>原	K04>K01>K08>K13>K05>K12>K11>K10>K14>K07>K09>原	红孩儿/B013	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	76374	Q102	K03>K05>K12>原	K03>K05>K06>K02>K11>K08>K15>K10>K01>K13>K14>K11	观音菩萨/B143	X	cycle	false	true	true		
+C	long	76374	Q103	K08>K14>K06>K10>K03>K13>K11>K15>K09>原	K08>K14>K06>K10>K03>K02>K07>K04>缺	红孩儿/B105	X	missing	false	true	true		
+C	long	76374	Q104	K09>K11>K12>K15>K14>K10>原	K09>K11>K12>K05>K13>K08>K03>K07>K06>K02>原	孙悟空/B112	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	76374	Q105	K15>K07>K03>K13>K02>原	K15>K07>K03>K13>K08>K11>K09>K04>K10>K12>K06>原	沙僧/B010	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76374	Q106	K09>K06>K10>K14>K04>原	K09>K06>K10>K14>K05>K12>K03>K15>K13>K02>原	唐僧/B032	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	76374	Q107	K04>K14>K05>原	K04>K14>K01>K02>K03>K06>K12>K10>原	猪八戒/B041	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	76374	Q108	K08>K01>K07>K06>K14>K05>K15>原	K08>K01>K07>K06>K04>K02>K11>K10>K03>原	红孩儿/B168	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	76374	Q109	K09>K13>K02>K03>K11>K07>K01>K04>K15>原	K09>K13>K02>K08>K12>K14>K06>K05>K10>原	红孩儿/B168	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	76374	Q110	K14>K05>K02>K09>K03>K01>K15>K12>K10>K07>K06>原	K14>K05>K02>K09>K04>K13>K11>K08>K14	猪八戒/B070	X	cycle	false	true	true		
+C	long	76374	Q111	K04>K05>K02>K08>原	K04>K05>K14>K12>K10>K13>K09>K01>缺	沙僧/B096	X	missing	false	true	true		
+C	long	76374	Q112	K05>K14>K13>K15>K10>K07>K08>K06>K03>原	K05>K14>K13>K15>K09>K04>K01>K02>K12>K11>原	红孩儿/B013	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	76453	Q101	K01>K15>K13>K11>K02>K04>K14>K08>K09>原	K01>K15>K13>K11>K02>K12>K07>K05>原	红孩儿/B105	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	76453	Q102	K06>K10>K03>K04>K15>K02>K09>K05>K12>K08>K07>K13>原	K06>K10>K03>K04>K15>K02>K09>K05>K11>K01>原	木叉/B156	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76453	Q103	K01>K08>K13>原	K01>K08>K03>K07>K06>K09>K10>K11>K12>K04>K14>原	木叉/B156	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	76453	Q104	K01>K04>K15>K10>K06>K07>K08>K12>K03>原	K01>K04>K15>K10>K06>K07>K05>K11>原	红孩儿/B013	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	76453	Q105	K08>K03>K11>K10>K07>K12>K05>原	K08>K03>K11>K15>K04>K13>K14>K06>K02>K09>K01>原	猪八戒/B041	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76453	Q106	K10>K01>K12>K05>K02>K07>K13>K03>K04>K11>K09>原	K10>K01>K12>K05>K02>K08>K15>K14>K01	红孩儿/B105	X	cycle	false	true	true		
+C	long	76453	Q107	K04>K07>K09>K15>K06>K05>K02>K12>原	K04>K07>K09>K15>K06>K05>K02>K10>K14>原	观音菩萨/B143	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	76453	Q108	K14>K08>K15>K12>K02>K13>K01>K09>K03>K05>K04>原	K14>K08>K15>K12>K02>K13>K01>K06>K07>K10>K11>原	唐僧/B032	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	76453	Q109	K04>K05>K07>K06>原	K04>K01>K03>K12>K15>K14>K11>K02>K09>K10>K08>原	猪八戒/B070	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	76453	Q110	K04>K11>K03>K01>K12>K14>K02>K08>K10>K09>K06>K07>原	K04>K11>K03>K01>K12>K14>K02>K08>K10>K09>K15>缺	敖广/B083	X	missing	false	true	true		
+C	long	76453	Q111	K14>K04>K06>K15>K08>K03>K05>K09>K02>原	K14>K04>K06>K15>K08>K12>K11>K13>K10>K07>K01>K14	沙僧/B010	X	cycle	false	true	true		
+C	long	76453	Q112	K01>K09>K07>K11>K12>K08>K13>K05>K02>K04>K14>K10>原	K01>K09>K07>K11>K12>K08>K13>K15>K03>K06>缺	孙悟空/B112	X	missing	false	true	true		
+C	long	76532	Q101	K13>K02>K05>K14>K09>K08>原	K13>K02>K05>K14>K10>K15>K01>K12>K10	沙僧/B096	X	cycle	false	true	true		
+C	long	76532	Q102	K08>K09>K06>K10>K01>K13>原	K08>K09>K04>K12>K03>K14>K11>K02>K05>K07>K15>原	木叉/B156	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	76532	Q103	K05>K12>K03>K15>K07>K09>K14>K11>原	K05>K12>K03>K15>K07>K09>K14>K06>K02>原	孙悟空/B120	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	76532	Q104	K05>K02>K03>K11>K06>K15>K13>K01>K14>原	K05>K02>K09>K08>K12>K07>K10>K04>原	观音菩萨/B157	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	76532	Q105	K14>K07>K10>原	K14>K07>K08>K04>K11>K02>K09>K03>K01>缺	孙悟空/B112	X	missing	false	true	true		
+C	long	76532	Q106	K14>K02>K01>原	K14>K02>K12>K10>K04>K07>K11>K03>K15>K08>K05>原	孙悟空/B001	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	76532	Q107	K01>K10>K05>K03>K11>原	K01>K10>K08>K12>K06>K13>K15>K14>K09>缺	孙悟空/B120	X	missing	false	true	true		
+C	long	76532	Q108	K07>K14>K11>K10>K13>K05>K12>K15>原	K07>K14>K11>K10>K13>K04>K02>K08>K09>K06>K03>原	红孩儿/B168	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	76532	Q109	K05>K07>K11>K10>K02>原	K05>K07>K09>K13>K01>K15>K06>K08>原	沙僧/B010	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	76532	Q110	K07>K11>K14>K06>K15>K02>K04>K10>原	K07>K11>K14>K12>K01>K08>K05>K09>原	孙悟空/B112	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	76532	Q111	K06>K05>K15>K04>K08>K14>K09>原	K06>K05>K01>K10>K02>K12>K11>K07>K13>原	红孩儿/B105	木叉/B156	bound	false	true	false	no-evidence	
+C	long	76532	Q112	K01>K11>K08>K02>K04>K10>K14>K03>K12>K15>K09>原	K01>K11>K08>K02>K04>K10>K14>K03>K13>K05>K06>K05	红孩儿/B105	X	cycle	false	true	true		
+C	long	76611	Q101	K10>K02>K11>K04>K07>K09>K03>K05>K15>K12>K14>K08>K01>K06>原	K10>K02>K11>K04>K07>K09>K03>K13>原	猪八戒/B070	木叉/B156	bound	false	true	false	no-evidence	
+C	long	76611	Q102	K12>K04>K01>K14>K05>K02>K09>原	K12>K04>K01>K14>K05>K15>K07>K13>K11>原	红孩儿/B105	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	76611	Q103	K01>K03>K14>K09>K10>原	K01>K03>K14>K09>K11>K15>K06>K04>原	孙悟空/B112	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	76611	Q104	K11>K08>K13>原	K11>K08>K12>K14>K09>K10>K03>K04>K06>K15>原	木叉/B156	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	76611	Q105	K15>K05>K13>K03>K07>K14>K06>K02>K08>K04>K01>K09>原	K15>K05>K13>K03>K07>K14>K06>K02>K08>K10>K11>K14	红孩儿/B105	X	cycle	false	true	true		
+C	long	76611	Q106	K01>K11>K08>K14>K06>K02>K05>K15>K13>K04>原	K01>K11>K08>K14>K06>K07>K10>K03>K12>K09>原	唐僧/B032	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	76611	Q107	K12>K01>K13>原	K12>K14>K06>K07>K05>K10>K08>K02>原	木叉/B156	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	76611	Q108	K07>K14>K15>K09>K08>原	K07>K14>K15>K09>K01>K04>K02>K06>原	沙僧/B096	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76611	Q109	K13>K12>K10>K08>K07>K11>K09>K05>原	K13>K12>K10>K08>K07>K03>K15>K04>K06>K14>缺	猪八戒/B041	X	missing	false	true	true		
+C	long	76611	Q110	K11>K10>K01>K06>K14>K09>K15>K07>K04>原	K11>K10>K01>K06>K14>K05>K03>K12>K13>K08>K02>K08	唐僧/B032	X	cycle	false	true	true		
+C	long	76611	Q111	K14>K05>K06>K10>K09>K13>K07>K11>原	K14>K15>K08>K01>K03>K04>K12>K02>缺	孙悟空/B120	X	missing	false	true	true		
+C	long	76611	Q112	K02>K03>K04>K13>K05>K10>K07>K14>原	K02>K03>K04>K13>K05>K10>K07>K08>K15>K12>原	观音菩萨/B157	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	76690	Q101	K07>K02>K03>K15>K13>K14>K05>K08>K06>原	K07>K02>K03>K15>K13>K14>K05>K04>K01>原	猪八戒/B070	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76690	Q102	K03>K14>K01>K06>K04>K10>K11>原	K03>K14>K01>K06>K04>K10>K05>K12>K08>K07>K09>缺	孙悟空/B120	X	missing	false	true	true		
+C	long	76690	Q103	K01>K05>原	K01>K13>K11>K04>K03>K15>K08>K09>K12>K07>K06>原	猪八戒/B041	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76690	Q104	K03>K13>K07>K10>K08>K09>K11>K01>原	K03>K13>K07>K10>K08>K09>K11>K04>缺	孙悟空/B001	X	missing	false	true	true		
+C	long	76690	Q105	K12>K07>K03>K13>K01>K02>K15>K11>K10>K08>原	K12>K07>K03>K13>K01>K02>K15>K11>K09>K06>原	沙僧/B096	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76690	Q106	K12>K06>K02>K01>K15>原	K12>K06>K10>K05>K13>K14>K09>K08>K03>K11>K04>原	红孩儿/B168	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	76690	Q107	K03>K14>原	K03>K10>K15>K11>K12>K06>K02>K13>K09>K08>K07>K02	观音菩萨/B157	X	cycle	false	true	true		
+C	long	76690	Q108	K08>K14>K04>原	K08>K14>K11>K13>K01>K12>K06>K07>K02>K15>K03>原	唐僧/B032	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	76690	Q109	K09>K07>K05>K04>K14>K10>K12>K06>原	K09>K07>K05>K04>K14>K10>K12>K03>K13>K02>K08>原	猪八戒/B070	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	76690	Q110	K02>K03>K08>K06>K07>K12>K14>K04>原	K02>K10>K01>K15>K09>K05>K13>K11>原	唐僧/B032	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	76690	Q111	K07>K01>K03>K05>K04>K11>原	K07>K01>K03>K05>K04>K02>K12>K10>原	孙悟空/B120	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	76690	Q112	K02>K14>K04>K15>K13>K09>原	K02>K14>K04>K15>K13>K11>K01>K12>K13	红孩儿/B105	X	cycle	false	true	true		
+C	long	76769	Q101	K04>K03>K09>K10>K11>K06>K15>原	K04>K03>K09>K10>K11>K06>K07>K01>K05>缺	红孩儿/B168	X	missing	false	true	true		
+C	long	76769	Q102	K06>K03>K11>K14>K09>原	K06>K03>K11>K12>K05>K13>K15>K10>K04>缺	红孩儿/B105	X	missing	false	true	true		
+C	long	76769	Q103	K01>K09>K04>K02>K08>K13>K07>K06>原	K01>K09>K04>K10>K11>K15>K12>K05>K14>K03>K11	猪八戒/B070	X	cycle	false	true	true		
+C	long	76769	Q104	K14>K04>K12>K11>K03>原	K14>K04>K12>K05>K15>K13>K07>K01>K02>K09>K08>原	红孩儿/B013	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	76769	Q105	K11>K07>K03>K12>K08>原	K11>K07>K03>K02>K15>K06>K01>K09>原	沙僧/B096	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	76769	Q106	K13>K10>K05>K02>K04>K07>K12>K08>原	K13>K10>K05>K15>K11>K01>K03>K06>原	沙僧/B096	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76769	Q107	K07>K05>K04>K10>K11>原	K07>K05>K12>K14>K06>K13>K15>K03>K01>原	孙悟空/B120	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	76769	Q108	K05>K06>K11>K03>K02>K13>K08>原	K05>K06>K01>K04>K15>K14>K10>K12>K09>K07>K15	沙僧/B096	X	cycle	false	true	true		
+C	long	76769	Q109	K02>K05>K09>K10>原	K02>K05>K09>K01>K15>K08>K04>K13>原	孙悟空/B112	木叉/B156	bound	false	true	false	no-evidence	
+C	long	76769	Q110	K05>K03>K11>K15>K02>K09>K12>原	K05>K03>K11>K15>K02>K04>K14>K06>K07>K10>K13>原	观音菩萨/B143	木叉/B156	bound	false	true	false	no-evidence	
+C	long	76769	Q111	K14>K06>K10>K15>K05>K03>K09>K07>K12>原	K14>K06>K10>K15>K05>K03>K09>K07>K08>K01>K13>原	观音菩萨/B143	木叉/B156	bound	false	true	false	no-evidence	
+C	long	76769	Q112	K08>K09>K02>K11>K06>K07>K03>K10>原	K08>K09>K02>K11>K06>K07>K03>K14>K13>K15>原	孙悟空/B112	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	76848	Q101	K15>K03>K01>K13>K08>K10>K09>K04>K06>原	K15>K03>K01>K13>K08>K10>K09>K07>K12>K05>原	猪八戒/B070	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	76848	Q102	K08>K15>K05>K07>K04>K11>原	K08>K15>K05>K07>K04>K13>K09>K06>原	孙悟空/B120	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76848	Q103	K05>K10>K07>K12>原	K05>K13>K04>K08>K01>K11>K06>K14>K03>K02>K15>缺	观音菩萨/B143	X	missing	false	true	true		
+C	long	76848	Q104	K07>K12>K02>K11>原	K07>K12>K02>K15>K01>K04>K05>K03>K09>K10>原	孙悟空/B120	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	76848	Q105	K11>K14>K10>K03>K02>K09>K13>K08>K01>原	K11>K14>K10>K03>K02>K09>K13>K08>K05>K04>K06>原	孙悟空/B001	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76848	Q106	K09>K08>K10>K11>K13>K01>K15>K06>原	K09>K07>K03>K12>K04>K05>K02>K14>原	猪八戒/B070	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	76848	Q107	K12>K04>K07>原	K12>K04>K11>K01>K08>K03>K05>K10>K06>K02>K15>原	敖广/B083	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	76848	Q108	K05>K07>K10>K13>K09>K08>K06>K01>K11>K03>原	K05>K07>K10>K13>K09>K08>K14>K15>原	红孩儿/B013	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	76848	Q109	K01>K07>K08>K03>K13>原	K01>K07>K08>K03>K14>K09>K15>K10>K02>K06>K11>K06	木叉/B156	X	cycle	false	true	true		
+C	long	76848	Q110	K02>K09>K13>K06>K14>K07>K15>K01>K11>K03>K08>原	K02>K09>K13>K06>K14>K07>K15>K01>K11>K03>K04>K13	沙僧/B096	X	cycle	false	true	true		
+C	long	76848	Q111	K07>K01>K03>K14>K02>K05>K04>K13>原	K07>K01>K03>K14>K02>K05>K04>K12>缺	木叉/B156	X	missing	false	true	true		
+C	long	76848	Q112	K08>K01>K03>K12>K14>K02>K10>K06>K09>原	K08>K01>K03>K12>K14>K02>K10>K11>原	红孩儿/B105	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	76927	Q101	K12>K03>K07>K14>K05>K15>K02>K10>K01>原	K12>K03>K07>K14>K05>K15>K02>K04>K11>K06>原	孙悟空/B001	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	76927	Q102	K06>K11>K08>K04>K09>K01>K14>原	K06>K11>K08>K04>K09>K05>K12>K07>K03>K15>原	观音菩萨/B157	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	76927	Q103	K13>K14>K07>K02>K03>K04>K09>K10>K15>原	K13>K14>K07>K02>K03>K05>K12>K01>K08>K11>K06>K03	红孩儿/B168	X	cycle	false	true	true		
+C	long	76927	Q104	K09>K13>K05>K14>K01>原	K09>K13>K05>K14>K11>K02>K03>K06>K15>K12>K10>原	孙悟空/B001	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	76927	Q105	K08>K13>K02>K03>K11>K12>K10>K06>K15>K09>原	K08>K13>K02>K03>K11>K12>K10>K06>K14>原	红孩儿/B105	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	76927	Q106	K13>K05>K02>K07>K10>K04>K12>K11>K14>K03>原	K13>K05>K02>K07>K10>K04>K01>K15>原	红孩儿/B013	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	76927	Q107	K08>K06>K03>K10>K11>K02>K12>K13>K01>K07>K05>K04>K14>原	K08>K06>K03>K10>K11>K02>K12>K13>K01>K07>K09>原	观音菩萨/B157	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	76927	Q108	K01>K04>K03>K09>K13>K14>K02>K05>K06>K10>K08>原	K01>K04>K03>K09>K13>K14>K02>K07>缺	沙僧/B096	X	missing	false	true	true		
+C	long	76927	Q109	K05>K04>K09>K08>K01>K07>K12>K15>K13>K06>K10>K02>K14>K11>原	K05>K04>K09>K08>K01>K07>K12>K15>K03>原	孙悟空/B120	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	76927	Q110	K14>K06>K08>K02>K04>K01>K12>K15>K05>K07>K09>K10>K11>原	K14>K06>K08>K02>K04>K01>K13>K03>K04	孙悟空/B120	X	cycle	false	true	true		
+C	long	76927	Q111	K10>K07>K13>K09>K11>K12>K05>K01>K08>K15>K02>K14>K03>原	K10>K07>K13>K09>K11>K12>K05>K01>K06>K04>缺	红孩儿/B013	X	missing	false	true	true		
+C	long	76927	Q112	K11>K06>K07>K03>K13>K08>K10>原	K11>K06>K07>K03>K13>K08>K01>K12>K02>原	孙悟空/B112	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77006	Q101	K09>K04>K12>K06>K02>K11>K10>原	K09>K04>K12>K06>K02>K07>K14>K01>K08>K13>K03>原	孙悟空/B112	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	77006	Q102	K10>K07>K02>K14>K13>K06>K11>K09>原	K10>K04>K12>K15>K01>K03>K05>K08>原	红孩儿/B105	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	77006	Q103	K06>K11>K01>K09>K07>K05>原	K06>K11>K15>K04>K03>K14>K02>K13>K10>K08>K12>K03	猪八戒/B041	X	cycle	false	true	true		
+C	long	77006	Q104	K06>K13>K08>K04>K03>K07>K01>原	K06>K13>K08>K04>K03>K02>K09>K10>K05>原	孙悟空/B001	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	77006	Q105	K07>K13>K08>K05>原	K07>K03>K14>K04>K06>K11>K15>K01>缺	猪八戒/B041	X	missing	false	true	true		
+C	long	77006	Q106	K05>K03>K11>K08>K01>K10>K02>原	K05>K03>K11>K08>K01>K04>K14>K15>K13>原	沙僧/B010	木叉/B156	bound	false	true	false	no-evidence	
+C	long	77006	Q107	K09>K03>K01>K10>K14>K11>K15>K13>K05>K02>原	K09>K03>K01>K10>K14>K11>K15>K06>K04>K12>K07>原	沙僧/B010	敖广/B083	bound	false	true	false	no-evidence	
+C	long	77006	Q108	K09>K15>K12>K07>K11>K04>K13>原	K09>K15>K12>K07>K11>K04>K06>K10>原	木叉/B156	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	77006	Q109	K01>K08>K06>K07>K11>K13>K05>K04>K15>K12>K09>K03>原	K01>K08>K06>K07>K11>K13>K05>K04>K02>K14>缺	红孩儿/B013	X	missing	false	true	true		
+C	long	77006	Q110	K09>K07>K01>K11>K06>K12>K10>K13>K05>K15>原	K09>K07>K01>K11>K14>K03>K08>K02>K14	红孩儿/B168	X	cycle	false	true	true		
+C	long	77006	Q111	K07>K06>K15>K01>K13>K14>K08>K09>K03>K12>K11>K04>原	K07>K06>K15>K01>K13>K14>K08>K09>K10>K02>原	唐僧/B032	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77006	Q112	K15>K03>K13>K04>K14>K02>K11>K09>K07>原	K15>K03>K13>K04>K14>K12>K06>K01>K10>原	敖广/B083	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	77085	Q101	K06>K04>K14>K09>K10>K11>K07>K15>K12>K08>K02>K13>原	K06>K04>K14>K09>K10>K11>K07>K15>K05>K01>K03>原	木叉/B156	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	77085	Q102	K09>K02>K14>K12>K10>K13>K08>原	K09>K02>K14>K12>K10>K07>K05>K03>K01>原	沙僧/B096	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	77085	Q103	K06>K10>K01>K09>K04>K13>K08>原	K06>K10>K01>K09>K04>K13>K11>K02>原	沙僧/B096	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77085	Q104	K06>K11>K09>K04>K10>K05>K13>原	K06>K11>K09>K04>K02>K01>K14>K15>K03>K15	木叉/B156	X	cycle	false	true	true		
+C	long	77085	Q105	K04>K06>K05>K11>K08>K12>K07>K10>K02>K15>原	K04>K06>K05>K11>K08>K12>K07>K09>K14>原	红孩儿/B168	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	77085	Q106	K15>K09>K02>K14>原	K15>K09>K02>K01>K13>K07>K06>K12>K08>原	观音菩萨/B157	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	77085	Q107	K07>K14>K06>K03>K13>K08>K09>K05>K10>K01>K15>K11>原	K07>K14>K06>K03>K13>K08>K09>K05>K10>K12>原	孙悟空/B120	观音菩萨/B143	bound	false	true	false	no-evidence	no-context
+C	long	77085	Q108	K07>K14>K02>K13>K05>K12>K01>K06>K15>K11>K10>K09>K08>原	K07>K14>K02>K13>K05>K12>K01>K06>K15>K04>K03>缺	沙僧/B096	X	missing	false	true	true		
+C	long	77085	Q109	K12>K07>K01>K03>K04>K11>K05>K15>原	K12>K07>K01>K03>K04>K11>K14>K02>K13>K14	红孩儿/B168	X	cycle	false	true	true		
+C	long	77085	Q110	K12>K11>K09>K05>K03>原	K12>K11>K09>K05>K04>K06>K15>K13>原	红孩儿/B013	木叉/B156	bound	false	true	false	no-evidence	
+C	long	77085	Q111	K15>K02>K01>K04>K09>K06>原	K15>K02>K01>K04>K08>K10>K07>K03>K11>原	猪八戒/B070	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	77085	Q112	K04>K08>K09>K12>K02>原	K04>K05>K13>K14>K15>K01>K06>K07>缺	沙僧/B010	X	missing	false	true	true		
+C	long	77164	Q101	K03>K04>K02>K12>K06>原	K03>K04>K10>K11>K07>K14>K09>K15>K03	猪八戒/B070	X	cycle	false	true	true		
+C	long	77164	Q102	K10>K09>K01>K05>K13>原	K10>K02>K07>K11>K03>K14>K15>K12>K06>K04>K08>原	木叉/B156	沙僧/B096	bound	false	true	false	no-evidence	
+C	long	77164	Q103	K04>K14>K05>K09>K15>K13>K08>原	K04>K14>K05>K11>K06>K03>K07>K02>K10>K01>原	沙僧/B096	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	77164	Q104	K14>K15>K01>K05>K13>K03>K11>K06>K07>K02>K09>K12>K10>原	K14>K15>K01>K05>K13>K03>K11>K06>K07>K08>K04>原	孙悟空/B112	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	77164	Q105	K08>K13>K09>K03>K06>K02>K10>K05>K01>K12>原	K08>K13>K09>K03>K06>K02>K10>K05>K04>原	观音菩萨/B143	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	77164	Q106	K13>K04>K14>K10>K05>K11>K01>K15>K09>原	K13>K04>K14>K10>K05>K11>K01>K07>K08>缺	红孩儿/B105	X	missing	false	true	true		
+C	long	77164	Q107	K15>K07>K12>K11>原	K15>K07>K02>K08>K10>K01>K13>K14>K05>K09>K03>原	孙悟空/B120	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	77164	Q108	K12>K10>K11>K04>原	K12>K08>K05>K13>K01>K15>K03>K14>K02>K13	唐僧/B032	X	cycle	false	true	true		
+C	long	77164	Q109	K09>K13>K12>K07>K01>K08>原	K09>K13>K12>K07>K01>K11>K14>K15>缺	沙僧/B096	X	missing	false	true	true		
+C	long	77164	Q110	K11>K10>K08>K01>K12>K05>K03>原	K11>K02>K07>K13>K14>K04>K15>K06>原	红孩儿/B013	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	77164	Q111	K09>K07>K10>K08>K06>K12>K04>K13>K03>K14>原	K09>K07>K10>K08>K06>K12>K04>K11>K05>原	观音菩萨/B157	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	77164	Q112	K14>K04>K10>K13>K08>原	K14>K04>K10>K07>K12>K15>K05>K03>K02>原	沙僧/B096	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77243	Q101	K15>K04>K02>K13>K05>原	K15>K04>K02>K13>K14>K08>K12>K10>原	猪八戒/B041	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	77243	Q102	K06>K15>K07>K13>K04>K11>K01>K08>K14>K09>原	K06>K15>K07>K13>K04>K11>K01>K08>K14>K03>K10>原	红孩儿/B105	孙悟空/B112	bound	false	true	false	no-evidence	
+C	long	77243	Q103	K07>K15>K03>K04>K08>K14>K13>K05>K06>K01>原	K07>K15>K03>K04>K08>K14>K13>K09>K02>原	孙悟空/B001	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77243	Q104	K07>K03>K13>K12>原	K07>K03>K06>K15>K11>K05>K09>K10>K04>原	观音菩萨/B143	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	77243	Q105	K14>K03>K08>K12>K06>K11>K02>K01>K10>K07>原	K14>K03>K08>K12>K06>K11>K02>K04>K09>K05>缺	敖广/B083	X	missing	false	true	true		
+C	long	77243	Q106	K13>K12>K09>K04>K11>K02>K14>K10>K08>K07>K01>原	K13>K12>K09>K04>K11>K02>K06>K03>K05>K15>原	孙悟空/B001	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	77243	Q107	K02>K13>K11>K14>K09>K07>K01>K12>K03>K05>K10>K08>原	K02>K13>K11>K14>K09>K07>K01>K12>K03>K04>K06>原	沙僧/B096	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	77243	Q108	K09>K01>K04>K11>K13>K02>K14>K03>K12>K08>原	K09>K01>K04>K10>K07>K15>K05>K06>缺	沙僧/B096	X	missing	false	true	true		
+C	long	77243	Q109	K06>K14>K05>K01>K10>K08>K15>K09>K13>K03>原	K06>K14>K05>K01>K10>K08>K02>K11>K06	红孩儿/B013	X	cycle	false	true	true		
+C	long	77243	Q110	K07>K03>K05>K12>K13>K11>K15>K10>K08>原	K07>K03>K05>K12>K13>K09>K01>K14>K04>原	沙僧/B096	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	77243	Q111	K09>K14>K06>K03>K04>K12>K05>原	K09>K14>K06>K03>K08>K15>K11>K13>K01>K11	猪八戒/B041	X	cycle	false	true	true		
+C	long	77243	Q112	K05>K09>原	K05>K02>K03>K10>K04>K01>K08>K15>K14>K06>原	红孩儿/B105	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	77322	Q101	K12>K05>K08>K14>K01>K11>K03>K07>K15>K09>K13>K10>原	K12>K05>K08>K14>K01>K11>K04>K06>K02>原	孙悟空/B112	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77322	Q102	K10>K08>K02>K12>K07>K09>K04>K03>原	K10>K08>K02>K12>K07>K09>K04>K14>K05>K01>K11>原	红孩儿/B013	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	77322	Q103	K02>K12>K13>K01>K05>原	K02>K12>K10>K06>K04>K14>K07>K03>缺	猪八戒/B041	X	missing	false	true	true		
+C	long	77322	Q104	K15>K06>K03>原	K15>K06>K10>K08>K11>K07>K09>K05>K01>K14>K04>原	红孩儿/B013	唐僧/B032	bound	false	true	false	no-evidence	
+C	long	77322	Q105	K07>K06>K03>K13>K08>K05>K12>K01>K02>原	K07>K06>K03>K13>K08>K09>K11>K04>K15>K14>原	沙僧/B010	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	77322	Q106	K09>K15>K07>K11>原	K09>K15>K06>K04>K13>K01>K12>K02>K03>K14>K15	孙悟空/B120	X	cycle	false	true	true		
+C	long	77322	Q107	K07>K05>K04>K08>K11>K14>K10>K09>K06>K12>原	K07>K05>K04>K08>K02>K15>K13>K01>K03>原	观音菩萨/B143	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	77322	Q108	K08>K13>K12>K10>K01>原	K08>K03>K02>K14>K04>K15>K05>K07>K08	孙悟空/B001	X	cycle	false	true	true		
+C	long	77322	Q109	K12>K07>K08>K10>原	K12>K07>K08>K14>K15>K02>K05>K11>K04>K09>K01>原	孙悟空/B112	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	77322	Q110	K09>K12>K11>K10>K07>原	K09>K12>K11>K14>K02>K08>K05>K15>K03>K13>缺	敖广/B083	X	missing	false	true	true		
+C	long	77322	Q111	K09>K15>K01>K08>K06>K02>K10>K03>原	K09>K15>K01>K08>K06>K02>K12>K07>K14>原	红孩儿/B013	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	77322	Q112	K01>K07>K06>K12>K10>K15>K02>原	K01>K14>K09>K11>K04>K05>K08>K13>K03>原	沙僧/B010	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	77401	Q101	K09>K05>K13>K08>K12>K04>K01>K11>原	K09>K05>K13>K08>K12>K14>K06>K03>K10>缺	孙悟空/B120	X	missing	false	true	true		
+C	long	77401	Q102	K13>K11>K10>K06>K09>K01>K02>K08>原	K13>K11>K12>K05>K07>K04>K15>K14>K03>原	沙僧/B096	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	77401	Q103	K15>K11>K05>K13>K10>K04>K03>K01>K02>K09>K08>原	K15>K11>K05>K13>K10>K04>K03>K01>K02>K09>K06>缺	沙僧/B096	X	missing	false	true	true		
+C	long	77401	Q104	K11>K07>K09>K02>K08>K05>K04>原	K11>K07>K09>K02>K08>K13>K15>K14>原	唐僧/B032	观音菩萨/B157	bound	false	true	false	no-evidence	no-context
+C	long	77401	Q105	K07>K03>K10>K08>K02>K04>K06>K11>K13>K12>K01>K14>K09>K15>原	K07>K03>K10>K08>K02>K04>K06>K11>K05>原	红孩儿/B168	猪八戒/B041	bound	false	true	false	no-evidence	
+C	long	77401	Q106	K12>K05>K15>K07>原	K12>K05>K15>K10>K02>K11>K09>K14>K09	敖广/B083	X	cycle	false	true	true		
+C	long	77401	Q107	K10>K14>K13>K07>K01>K02>K09>原	K10>K14>K13>K07>K01>K02>K08>K11>K15>K03>K06>原	红孩儿/B105	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	77401	Q108	K12>K10>K11>原	K12>K10>K15>K04>K07>K09>K06>K14>K13>原	孙悟空/B120	木叉/B156	bound	false	true	false	no-evidence	
+C	long	77401	Q109	K15>K06>K04>K01>K13>K14>原	K15>K06>K04>K01>K13>K03>K11>K02>原	观音菩萨/B157	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77401	Q110	K01>K08>K07>K03>K13>K15>K09>K04>原	K01>K08>K07>K03>K13>K15>K05>K12>K14>K10>K02>原	唐僧/B032	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77401	Q111	K10>K01>K11>K06>原	K10>K01>K11>K05>K14>K13>K07>K12>K14	猪八戒/B070	X	cycle	false	true	true		
+C	long	77401	Q112	K13>K07>K02>K04>K11>K15>K03>K08>K14>原	K13>K07>K02>K04>K11>K15>K03>K05>K06>K01>K09>原	观音菩萨/B157	红孩儿/B105	bound	false	true	false	no-evidence	no-context
+C	long	77480	Q101	K05>K15>K06>K01>K04>K03>K13>K07>原	K05>K15>K06>K10>K14>K09>K08>K12>K02>K11>原	敖广/B083	孙悟空/B120	bound	false	true	false	no-evidence	
+C	long	77480	Q102	K06>K14>K13>K08>K10>K01>K05>K11>K03>K02>K04>原	K06>K14>K13>K08>K10>K07>K12>K15>K09>K15	唐僧/B032	X	cycle	false	true	true		
+C	long	77480	Q103	K04>K01>K05>K02>K11>K13>K08>K14>K09>原	K04>K01>K05>K02>K11>K13>K08>K14>K15>原	红孩儿/B105	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	77480	Q104	K13>K07>K11>K10>K15>K14>K04>K12>原	K13>K07>K11>K10>K01>K08>K06>K02>K09>K03>K05>缺	观音菩萨/B143	X	missing	false	true	true		
+C	long	77480	Q105	K14>K10>K03>K15>K02>K08>原	K14>K10>K03>K15>K06>K11>K13>K09>K05>缺	沙僧/B096	X	missing	false	true	true		
+C	long	77480	Q106	K09>K07>原	K09>K04>K03>K15>K02>K11>K08>K10>K05>K02	敖广/B083	X	cycle	false	true	true		
+C	long	77480	Q107	K02>K09>K07>K08>K11>K14>K12>K04>K06>K05>K13>K10>原	K02>K09>K07>K08>K11>K14>K12>K04>K06>K15>原	孙悟空/B112	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	77480	Q108	K15>K05>K08>原	K15>K05>K02>K13>K01>K04>K14>K06>K07>原	沙僧/B096	敖广/B083	bound	false	true	false	no-evidence	
+C	long	77480	Q109	K10>K07>K03>K12>K05>K11>K01>K08>K14>原	K10>K07>K03>K12>K05>K11>K01>K08>K06>原	观音菩萨/B157	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	77480	Q110	K07>K14>原	K07>K06>K11>K04>K15>K10>K08>K09>K13>K01>原	观音菩萨/B157	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	77480	Q111	K01>K09>K07>K06>K11>K04>K08>K14>原	K01>K09>K07>K06>K11>K03>K02>K15>原	观音菩萨/B157	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	77480	Q112	K12>K06>K03>K08>原	K12>K06>K03>K01>K04>K11>K10>K14>K05>K02>原	沙僧/B096	沙僧/B010	bound	false	true	false	no-evidence	
+C	long	77559	Q101	K02>K06>K09>原	K02>K06>K11>K01>K15>K13>K12>K05>K14>K07>原	红孩儿/B105	敖广/B083	bound	false	true	false	no-evidence	
+C	long	77559	Q102	K04>K03>K02>K06>K15>原	K04>K03>K02>K06>K14>K07>K11>K10>K05>K12>K13>原	红孩儿/B168	木叉/B156	bound	false	true	false	no-evidence	
+C	long	77559	Q103	K10>K15>K03>K05>K07>原	K10>K13>K12>K06>K04>K11>K09>K01>原	敖广/B083	孙悟空/B001	bound	false	true	false	no-evidence	
+C	long	77559	Q104	K11>K08>K01>K15>K12>K14>K02>原	K11>K08>K01>K15>K12>K14>K03>K06>K04>K05>K07>原	沙僧/B010	敖广/B083	bound	false	true	false	no-evidence	
+C	long	77559	Q105	K03>K11>K02>K14>K15>K09>K12>K07>K05>K04>原	K03>K11>K02>K14>K15>K09>K12>K07>K13>K06>原	唐僧/B032	猪八戒/B070	bound	false	true	false	no-evidence	
+C	long	77559	Q106	K08>K02>K15>K06>K01>K07>原	K08>K02>K05>K14>K09>K10>K13>K11>K12>K04>K03>缺	敖广/B083	X	missing	false	true	true		
+C	long	77559	Q107	K05>K09>K04>K02>K15>K01>K03>K11>K07>原	K05>K09>K04>K10>K12>K06>K08>K14>K13>K12	敖广/B083	X	cycle	false	true	true		
+C	long	77559	Q108	K10>K13>K11>K14>K04>K09>K15>K01>K02>K12>原	K10>K13>K11>K14>K04>K09>K06>K03>原	观音菩萨/B143	红孩儿/B013	bound	false	true	false	no-evidence	no-context
+C	long	77559	Q109	K05>K07>K03>K08>K13>原	K05>K07>K03>K02>K11>K10>K14>K09>K15>原	木叉/B156	红孩儿/B168	bound	false	true	false	no-evidence	no-context
+C	long	77559	Q110	K02>K13>K14>K10>K04>K03>K12>K15>K06>原	K02>K13>K14>K10>K01>K07>K11>K05>K08>K09>K07	猪八戒/B070	X	cycle	false	true	true		
+C	long	77559	Q111	K04>K12>K14>原	K04>K12>K07>K08>K01>K02>K05>K15>K10>缺	观音菩萨/B157	X	missing	false	true	true		
+C	long	77559	Q112	K08>K05>K01>K03>K14>K07>K15>K02>K04>K09>原	K08>K05>K01>K03>K14>K07>K10>K11>K12>原	红孩儿/B105	观音菩萨/B143	bound	false	true	false	no-evidence	no-context

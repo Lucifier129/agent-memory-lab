@@ -1,0 +1,56 @@
+// 24 extra test cases, 32 moves each. Independent stocks from B010, B048,
+// B041, B058, B157, B158. No imports of the agent-built memory or its checker.
+export data Stimulus { line: string, key: string }
+fn nextSeed(x: number): number { (x * 173 + 2017) % 65521 }
+export fn stress(): Stimulus[] {
+  const names = ["落地","查數","倒樹","復樹","會後"];
+  const onBranch = [25,22,0,23,13];
+  const inEarth = [1,1,23,0,0];
+  const labels = "PTYYPTTYPYTPPYTYTPTPYYPT";
+  let seed: number = 49341;
+  const results: Stimulus[] = [];
+  let index = 0;
+  while index < 24 {
+    seed = nextSeed(seed);
+    const at = seed % 5;
+    let b: number = onBranch[at];
+    let e: number = inEarth[at];
+    const tag = labels.charAt(index);
+    const id = "L" ++ (if index < 9 { "0" } else { "" }) ++ String(index + 1);
+    const steps: string[] = [];
+    seed = nextSeed(seed);
+    const fault = 4 + seed % 25;
+    let i = 0;
+    while i < 32 {
+      seed = nextSeed(seed);
+      if i == fault && tag == "P" {
+        // Overdraw one bucket by exactly one. Repay immediately so that the
+        // endpoint is indistinguishable from a legal pair of transfers.
+        if e <= b {
+          steps.push("復EB" ++ String(e + 1));
+          steps.push("落BE" ++ String(e + 1));
+        } else {
+          steps.push("落BE" ++ String(b + 1));
+          steps.push("復EB" ++ String(b + 1));
+        }
+        i = i + 2;
+      } else {
+        const pick = b > 0 && b + e > 10 && seed % 6 == 0;
+        const rise = !pick && (b == 0 || (e > 0 && seed % 2 == 1));
+        const available = if rise { e } else { b };
+        seed = nextSeed(seed);
+        const qty = 1 + seed % Math.min(available, if pick { Math.min(3,b + e - 10) } else { 12 });
+        let verb = if rise { "復" } else { if pick { "摘" } else { "落" } };
+        const path = if rise { "EB" } else { if pick { "BS" } else { "BE" } };
+        if i == fault && tag == "T" { verb = if rise { "落" } else { "復" }; }
+        steps.push(verb ++ path ++ String(qty));
+        if rise { b = b + qty; e = e - qty; }
+        else { b = b - qty; if !pick { e = e + qty; } }
+        i = i + 1;
+      }
+    }
+    results.push(Stimulus {line: id ++ "\t" ++ names[at] ++ "\t" ++ steps.join(" "), key: id ++ "\tlong\t" ++ tag ++ "\t-"});
+    index = index + 1;
+  }
+  results
+}

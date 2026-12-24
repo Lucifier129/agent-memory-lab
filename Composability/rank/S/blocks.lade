@@ -1,0 +1,70 @@
+export fn containsAny(body:string,terms:string[]):boolean {
+  for t in terms {
+    if t!="" && body.includes(t) {return true;}
+  }
+  return false;
+}
+
+export fn hasAll(body:string,groups:string[]):boolean {
+  for g in groups {
+    if !containsAny(body,g.split("|")) {return false;}
+  }
+  return true;
+}
+
+export fn windowIds(raw:string,lo:number,hi:number,here:string[],exclude:string,there:string[],avoid:string,left:number,right:number,minimum:number,maximum:number):string[] {
+  const rows=raw.trim().split("\n");
+  const ids:string[]=[];
+  const bad=exclude.split("|");
+  const skip=avoid.split("|");
+  let i=lo-1;
+  while i<hi {
+    const body=rows[i].slice(5);
+    if hasAll(body,here) && !containsAny(body,bad) {
+      let j=i+left;
+      if j<lo-1 {j=lo-1;}
+      let n=0;
+      while j<=i+right && j<hi {
+        const other=rows[j].slice(5);
+        if hasAll(other,there) && !containsAny(other,skip) {n=n+1;}
+        j=j+1;
+      }
+      if n>=minimum && (maximum<0 || n<=maximum) {ids.push(rows[i].slice(0,4));}
+    }
+    i=i+1;
+  }
+  ids
+}
+
+export fn allIds(raw:string,lo:number,hi:number,groups:string[],exclude:string):string[] {
+  const empty:string[]=[];
+  windowIds(raw,lo,hi,groups,exclude,empty,"",1,0,0,0)
+}
+
+export fn sameIds(raw:string,lo:number,hi:number,a:string,b:string,c:string):string[] {
+  allIds(raw,lo,hi,[a,b],c)
+}
+
+export fn followingIds(raw:string,lo:number,hi:number,a:string,b:string,c:string,width:number):string[] {
+  windowIds(raw,lo,hi,[a],c,[b],"",1,width,1,-1)
+}
+
+export fn adjacentIds(raw:string,lo:number,hi:number,a:string,b:string,c:string):string[] {
+  windowIds(raw,lo,hi,[a,b],"",[c],"",1,1,1,-1)
+}
+
+export fn stats(ids:string[]):string {
+  if ids.length==0 {return "0\t-\t-";}
+  String(ids.length) ++ "\t" ++ ids[0] ++ "\t" ++ ids[ids.length-1]
+}
+
+export fn rankedIds(ids:string[],first:number,step:number):string[] {
+  const out:string[]=[];
+  if first<1 || step<1 || first%1!=0 || step%1!=0 {return out;}
+  let i=first-1;
+  while i<ids.length {
+    out.push(ids[i]);
+    i=i+step;
+  }
+  out
+}

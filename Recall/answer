@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+./ladec policy.lade --target ts --out-dir out >/dev/null
+node emit.mjs

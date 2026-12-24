@@ -1,0 +1,9 @@
+{
+  "benchmark":"https://github.com/pgasawa/continual-learning-bench/tree/5f8c50eb1e84b2eda2ef4faff757dfc812a0ea26",
+  "host":"v24.22.1, Python 3.13.18, codex-cli 0.180.0-alpha.5.1, @lade/lang 0.1.0",
+  "compilerSHA256":"df4ee951f036f0bfa80f57e0faa69420bea0f54271ee03f7fc482888dd5607eb",
+  "offline":"CL=/absolute/cl PY=/absolute/python3.13 COMPILER=/absolute/ladec ROOT=/absolute/lade bash verify.sh",
+  "usage":"Scores, root and child tokens come from stored CLI receipts and official task replays. Estimated savings for the stopping rule use the corresponding prefix of a real run. No skipped future calls charged to the rule; the original full runs were executed. Clock measurements vary by machine. Time summed across sessions is not elapsed time. Extra continuation time includes starting Node and replaying suffixes. The original shared start is counted in full for both arms.",
+  "selection":"The 45 rollouts use 5 archive orders; the 5 test orders are new official prepare_run() permutations, not a new underlying corpus. The rule is diagnostic if the development criteria failed. No additional tuning on these test scores.",
+  "FM":"Checkout letta-ai/frontiermemory 475c3b4722daea2ceb7ce4154631106bd192fc51. Install fm/requirements.txt separately. PYTHONPATH=/absolute/frontiermemory/src python fm/run.py smoke performs only an interface test. The other phases operate on an explicit private working directory. No gated files or credentials included."
+}

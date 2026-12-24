@@ -1,0 +1,5 @@
+{
+ "trigger":"Two archived reader sessions (22baseD and 31rankS) produced non-answers with zero command executions. They remain errors in the primary evaluation and count toward cost. Never retry to obtain a better answer.",
+ "review":"Flag a batch on any unparseable answer with zero tool actions or final text longer than 1000 bytes and zero correct rows. Report complete-case sensitivity excluding all arms of the affected task. For 22 and 31, run an independent, once-only replication of both snapshots and all three methods, six fresh sessions per affected task. Report separately and compare conclusions. No feedback, state mutation or point replacement. Identical prompts, check for further failures, no retries.",
+ "usage":"Audit actual calls to rank syntax and CLI outputs. Distinguish agent-chosen reuse from forced algebra evaluation. Mark the existing-operator test as a placebo for D if its library is byte-identical. Do not credit savings to an unchanged implementation."
+}

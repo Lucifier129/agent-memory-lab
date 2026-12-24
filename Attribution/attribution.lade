@@ -1,0 +1,25 @@
+export data PairRow {i:number,n:number,repeat:number,clock:number,full:number,refresh:number,repair:number,noLimits:number,programNoLimits:number}
+fn frac(a:number,b:number):string {
+ if b<=0 {"NA"} else {String(a/b)}
+}
+fn line(rs:PairRow[],label:string,equal:boolean):string {
+ let n:number=0;let d:number=0;let g:number=0;let clock:number=0;
+ let base:number=0;let fresh:number=0;let always:number=0;let repair:number=0;let unlim:number=0;
+ for x in rs {
+  const w=if equal {1/x.n} else {1.0};
+  n=n+x.n;d=d+w*x.n;
+  base=base+w*x.repeat;clock=clock+w*x.clock;fresh=fresh+w*x.full;always=always+w*x.refresh;
+  repair=repair+w*x.repair;unlim=unlim+w*x.noLimits;g=g+w*x.programNoLimits;
+ }
+ [label,String(n),String(base/d),String(clock/d),String(fresh/d),String(always/d),String((clock-base)/d),String((fresh-clock)/d),String((fresh-base)/d),frac(fresh-base,always-base),frac(fresh-base,repair-base),frac(g,unlim)].join("\t")
+}
+export fn summary(rs:PairRow[]):string[] {
+ const xs=["scope\tpostCutScans\trepeat\tfrozenInput\tnewInput\trefresh\tclockMinusRepeat\tnewMinusFrozen\tnewMinusRepeat\tshareOriginal\tshareWithoutRunnerTimeout\tshareWithoutEitherTimeout"];
+ xs.push(line(rs,"all",false));
+ xs.push(line(rs,"equalOrder",true));
+ for r in rs {
+  xs.push(line(rs.filter((q)=>q.i!=r.i),"omit" ++ String(r.i),false));
+  xs.push(line([r],"order" ++ String(r.i),false));
+ }
+ xs
+}

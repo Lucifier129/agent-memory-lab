@@ -1,0 +1,33 @@
+import {Card,enumerate,bit,observe,possibilities,keep} from "./index";
+export data Step {j:number,id:string,b:string,pre:number,yes:number,post:number,quote:string}
+export data State {values:string[],log:Step[],answer:string}
+export fn start(card:Card):State {
+ const values=enumerate(card);const log:Step[]=[];
+ State{values,log,answer:if values.length==1 {values[0]} else {""}}
+}
+export fn add(t:Card,s:State,j:number,line:string):State {
+ if j<0 || j>=t.ids.length || j%1!=0 || !line.startsWith(t.ids[j] ++ " ") {throw Error("block");}
+ const pre=s.values.length;const yes=possibilities(s.values,j);
+ if yes==0 || yes==pre {throw Error("not disputed");}
+ const b=observe(line,t.name);const values=keep(s.values,j,b);const post=values.length;
+ const log=s.log.concat([Step{j,id:t.ids[j],pre,yes,post,b,quote:line}]);
+ State{values,log,answer:if post==1 {values[0]} else {""}}
+}
+export fn show(t:Card,s:State,full:boolean):string {
+ const out=["target " ++ t.name ++ "道：「   alternatives " ++ String(s.values.length)];
+ if full {
+  for r in t.counts {out.push(t.ids[r.lo] ++ ".." ++ t.ids[r.hi-1] ++ "=" ++ String(r.n));}
+  let j=0;const split:string[]=[];
+  for id in t.ids {split.push(id ++ ":" ++ String(possibilities(s.values,j)));j=j+1;}
+  out.push("positive counts " ++ split.join(" "));
+  if s.values.length<=16 {out.push(s.values.join(" "));}
+ }
+ if s.answer!="" {out.push("answer " ++ s.answer);}
+ out.join("\n")
+}
+export fn summary(step:Step,name:string):string {
+ const row=step.quote;
+ const k=row.indexOf(name ++ "道：「");
+ const at=if k>=0 {k} else {row.indexOf(name)};
+ return [step.id,step.b,String(step.pre) ++ ">" ++ String(step.post),row.slice(Math.max(5,at-5),at+15)].join(" ");
+}

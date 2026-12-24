@@ -1,0 +1,1 @@
+用 Lade 编程。提供 ./ask 参数... 编译 mem/*.lade 并调用 mem/cli.lade 中的 export fn main(raw:string,args:string[]):string，raw 为 source.txt 内容，args 为命令行参数。内部导入同目录用 import {函数名} from "./库名";。可自由设计命令与批量参数。如果复用训练里的源码要复制到 mem/。请导出可在临时 q.lade 中使用的 API。除 .md 外仅可持久化 .lade 文件。避免使用保留字 match。

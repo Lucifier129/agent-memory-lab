@@ -1,0 +1,44 @@
+// book-into-code/xiyouji b50e9da. Pass only the edits to game/engine/rules.js.
+export data Edit { at: string, code: string? }
+export data Branch { name: string, edits: Edit[] }
+
+fn change(edits: Edit[], start: string, stop: string, mode: string) {
+  if mode == "同行" {
+    edits.push(Edit { at: start, code: None });
+    edits.push(Edit { at: stop, code: None });
+  } else if mode != "离队" {
+    edits.push(Edit { at: start, code: Some("转身(悟空, 同行, " ++ mode ++ ")") });
+    edits.push(Edit { at: stop, code: Some("转身(悟空, " ++ mode ++ ", 同行)") });
+  }
+}
+
+export fn branches(): Branch[] {
+  const modes = ["离队", "受伤", "被擒", "同行"];
+  const out: Branch[] = [];
+  for first in modes {
+    for second in modes {
+      for third in modes {
+        const edits: Edit[] = [];
+        change(edits, "14.3.1", "14.5.1", first);
+        change(edits, "27.5.3", "31.5.4", second);
+        change(edits, "56.5.2", "58.6.2", third);
+        out.push(Branch { name: first ++ "/" ++ second ++ "/" ++ third, edits });
+      }
+    }
+  }
+  out
+}
+
+// Read a pair of deltas at fixed positions from this edition. A skipped event
+// leaves an empty delta in its original slot. Do not infer a move from a title.
+export fn interval(outbound: string[][], inbound: string[][]): string {
+  if outbound.length == 0 && inbound.length == 0 { return "同行"; }
+  if outbound.length != 1 || inbound.length != 1 { return "不成对"; }
+  const a = outbound[0];
+  const b = inbound[0];
+  if a[0] != "people" || a[1] != "悟空" || a[2] != "同行" { return "起点不符"; }
+  if b[0] != "people" || b[1] != "悟空" || b[2] != a[3] || b[3] != "同行" {
+    return "终点不符";
+  }
+  a[3]
+}

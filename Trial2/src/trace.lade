@@ -1,0 +1,31 @@
+import {materialize} from "./bridge";
+import {origin} from "./chain";
+export fn trace(row: string): string[] {
+  const f = row.split("\t");
+  const state = origin(f[1]);
+  const lines = ["position\top\traw_tree\traw_earth\traw_spent\treachable"];
+  lines.push("0\t" ++ f[1] ++ "\t" ++ String(state.b) ++ "\t" ++ String(state.e) ++ "\t" ++ String(30 - state.b - state.e) ++ "\ttrue");
+  const ops = f[2].split(" ");
+  ops.push(f[3]);
+  ops.push(f[4]);
+  const prefix: string[] = [];
+  for op in ops {
+    prefix.push(op);
+    const report = materialize(f[0] ++ "\t" ++ f[1] ++ "\t" ++ prefix.join(" ")).summary;
+    const raw = report.split("→")[1].split(" ")[0].split("/").join("\t");
+    const allowed = report.split("=")[1];
+    lines.push([String(prefix.length),op,raw,allowed].join("\t"));
+  }
+  lines
+}
+
+// Counterfactual control for batch 8, D107. Swap adjacent calls 21/22.
+// This is an offline diagnostic, excluded from the evaluated sessions.
+export fn swapped(row: string): string {
+  const fields = row.split("\t");
+  const steps = fields[2].split(" ");
+  if steps[20] != "復EB10" || steps[21] != "落BE10" { throw Error("wrong case"); }
+  steps[20] = "落BE10"; steps[21] = "復EB10";
+  fields[2] = steps.join(" ");
+  fields.join("\t")
+}

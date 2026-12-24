@@ -1,0 +1,62 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='1040' viewBox='0 0 1040 1040' font-family='Helvetica Neue, PingFang SC, sans-serif'>
+<rect x='0' y='0' width='1040' height='1040' rx='5' fill='#f6f7f9'/>
+<text x='50' y='56' font-size='19' fill='#00796b' font-weight='700'>西游记    /    可组合性实验                                         AGENT MEMORY     01</text>
+<text x='48' y='119' font-size='39' fill='#172c40' font-weight='700'>已有算子能省多少输出？新学的算子能回本吗？</text>
+<rect x='35' y='151' width='970' height='315' rx='5' fill='white'/>
+<text x='62' y='196' font-size='26' fill='#172c40' font-weight='700'>01    未见组合     4 种结构 × 2 组章节</text>
+<text x='62' y='232' font-size='19' fill='#50657a' font-weight='400'>三组均答对 40 / 40 行。条形仅含答题输出，右栏加入从同一批历史抽象知识的成本。</text>
+<text x='220' y='269' font-size='17' fill='#50657a' font-weight='500'>8 批答题输出 token</text>
+<text x='827' y='269' font-size='17' fill='#50657a' font-weight='500'>含建库</text>
+<text x='62' y='308' font-size='21' fill='#172c40' font-weight='600'>算子 DSL</text>
+<rect x='220' y='287' width='282.8' height='25' rx='5' fill='#00796b'/>
+<text x='706' y='308' font-size='22' fill='#00796b' font-weight='700'>2828</text>
+<text x='827' y='308' font-size='22' fill='#172c40' font-weight='600'>6659</text>
+<text x='62' y='363' font-size='21' fill='#172c40' font-weight='600'>专用函数</text>
+<rect x='220' y='342' width='459.5' height='25' rx='5' fill='#627c98'/>
+<text x='706' y='363' font-size='22' fill='#627c98' font-weight='700'>4595</text>
+<text x='827' y='363' font-size='22' fill='#172c40' font-weight='600'>8270</text>
+<text x='62' y='418' font-size='21' fill='#172c40' font-weight='600'>强文本</text>
+<rect x='220' y='397' width='446.4' height='25' rx='5' fill='#627c98'/>
+<text x='706' y='418' font-size='22' fill='#627c98' font-weight='700'>4464</text>
+<text x='827' y='418' font-size='22' fill='#172c40' font-weight='600'>7107</text>
+<rect x='35' y='486' width='970' height='493' rx='5' fill='white'/>
+<text x='62' y='531' font-size='26' fill='#172c40' font-weight='700'>02    新增按次序取样的算子     3 种结构 × 2 组章节</text>
+<text x='62' y='568' font-size='19' fill='#50657a' font-weight='400'>同一道题分别交给新旧 DSL 的独立 Agent。正数表示节省输出，负数表示多花。</text>
+<text x='62' y='608' font-size='17' fill='#50657a' font-weight='500'>批次 / 章节</text>
+<text x='288' y='608' font-size='17' fill='#50657a' font-weight='500'>旧版 → 新版</text>
+<text x='643' y='608' font-size='17' fill='#50657a' font-weight='500'>输出节省</text>
+<text x='845' y='608' font-size='17' fill='#50657a' font-weight='500'>实际调用</text>
+<text x='62' y='648' font-size='19' fill='#172c40' font-weight='500'>31    27–28 回</text>
+<text x='288' y='648' font-size='19' fill='#172c40' font-weight='500'>610  →  320</text>
+<rect x='588' y='632' width='113.10000000000001' height='17' rx='5' fill='#00796b'/>
+<text x='766' y='648' font-size='18' fill='#00796b' font-weight='600'>+290</text>
+<text x='845' y='648' font-size='18' fill='#50657a' font-weight='500'>未调用</text>
+<text x='62' y='691' font-size='19' fill='#172c40' font-weight='500'>32    40–42 回</text>
+<text x='288' y='691' font-size='19' fill='#172c40' font-weight='500'>356  →  318</text>
+<rect x='588' y='675' width='14.82' height='17' rx='5' fill='#00796b'/>
+<text x='766' y='691' font-size='18' fill='#00796b' font-weight='600'>+38</text>
+<text x='845' y='691' font-size='18' fill='#50657a' font-weight='500'>未调用</text>
+<text x='62' y='734' font-size='19' fill='#172c40' font-weight='500'>33    27–28 回</text>
+<text x='288' y='734' font-size='19' fill='#172c40' font-weight='500'>530  →  828</text>
+<rect x='471.78' y='718' width='116.22' height='17' rx='5' fill='#b54129'/>
+<text x='766' y='734' font-size='18' fill='#b54129' font-weight='600'>-298</text>
+<text x='845' y='734' font-size='18' fill='#b54129' font-weight='500'>无效回答</text>
+<text x='62' y='777' font-size='19' fill='#172c40' font-weight='500'>34    40–42 回</text>
+<text x='288' y='777' font-size='19' fill='#172c40' font-weight='500'>604  →  309</text>
+<rect x='588' y='761' width='115.05' height='17' rx='5' fill='#00796b'/>
+<text x='766' y='777' font-size='18' fill='#00796b' font-weight='600'>+295</text>
+<text x='845' y='777' font-size='18' fill='#50657a' font-weight='500'>新算子</text>
+<text x='62' y='820' font-size='19' fill='#172c40' font-weight='500'>35    27–28 回</text>
+<text x='288' y='820' font-size='19' fill='#172c40' font-weight='500'>720  →  282</text>
+<rect x='588' y='804' width='170.82' height='17' rx='5' fill='#00796b'/>
+<text x='766' y='820' font-size='18' fill='#00796b' font-weight='600'>+438</text>
+<text x='845' y='820' font-size='18' fill='#50657a' font-weight='500'>新算子</text>
+<text x='62' y='863' font-size='19' fill='#172c40' font-weight='500'>36    40–42 回</text>
+<text x='288' y='863' font-size='19' fill='#172c40' font-weight='500'>491  →  282</text>
+<rect x='588' y='847' width='81.51' height='17' rx='5' fill='#00796b'/>
+<text x='766' y='863' font-size='18' fill='#00796b' font-weight='600'>+209</text>
+<text x='845' y='863' font-size='18' fill='#50657a' font-weight='500'>新算子</text>
+<rect x='587' y='624' width='2' height='254' rx='5' fill='#abbcca'/>
+<text x='62' y='930' font-size='25' fill='#172c40' font-weight='700'>合计节省 972   −   新算子编写 818   =   净节省 154 个输出 token</text>
+<text x='50' y='1016' font-size='18' fill='#50657a' font-weight='400'>保留所有失败。仅计算输出 token，未折算输入、缓存、用时和价格。两组章节均取自同一部小说。</text>
+</svg>

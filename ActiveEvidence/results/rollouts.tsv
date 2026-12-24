@@ -1,0 +1,7 @@
+id	leaf	worlds	sequential	agent	correct	reward	next
+1	small light	30	5	5	true	0.5	large dense
+2	large dense	90	6	6	true	0.5	small dense
+3	small dense	24	5	5	true	0.5	large light
+4	large light	450	10	10	true	0.5	small light
+5	small light	96	9	9	true	0.5	large dense
+6	large dense	12	2	2	true	0.5	small light

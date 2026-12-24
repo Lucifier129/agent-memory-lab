@@ -1,0 +1,56 @@
+import {materialize} from "./bridge";
+import {origin, judge} from "./chain";
+fn validAt(row: string): boolean { materialize(row).summary.includes("前綴庫存通過=true") }
+// Cross-check the independent codata oracle against three replays of the original KB.
+export fn control(row: string): string {
+  const f = row.split("\t");
+  const extended = f[0] ++ "\t" ++ f[1] ++ "\t" ++ f[2] ++ " " ++ f[3];
+  if !validAt(row) { return "X"; }
+  if !validAt(extended) { return "A"; }
+  if !validAt(extended ++ " " ++ f[4]) { return "B"; }
+  "Y"
+}
+export data Score {
+  hit: number, x: number, accept: number, falseX: number, falseY: number,
+  flip: number, flipHit: number, items: string[]
+}
+export fn grade(rows: string[], answers: string[]): Score {
+  let x = 0;
+  let hit = 0;
+  let accept = 0;
+  let falseX = 0;
+  let falseY = 0;
+  let flip = 0;
+  let flipHit = 0;
+  const items: string[] = [];
+  if rows.length != answers.length { throw Error("wrong number of lines"); }
+  for row in rows {
+    const a = row.split("\t");
+    const key = judge(row);
+    if key != control(row) { throw Error("mismatched oracles"); }
+    const m = answers.filter((ans) => ans.startsWith(a[0] ++ " "));
+    if m.length != 1 { throw Error("duplicate or missing " ++ a[0]); }
+    const ans = m[0].slice(5).trim();
+    if !["X","A","B","Y"].includes(ans) { throw Error("bad answer " ++ ans); }
+    if ans == key { hit = hit + 1; }
+    if key == "X" && ans == key { x = x + 1; }
+    if key == "Y" && ans == key { accept = accept + 1; }
+    if ans == "X" && key != ans { falseX = falseX + 1; }
+    if ans == "Y" && key != ans { falseY = falseY + 1; }
+    let switched = false;
+    if key == "B" || key == "Y" {
+      let s = origin(a[1]);
+      for op in a[2].split(" ") { s = s.call(op); }
+      switched = s.can(a[4]) != s.call(a[3]).can(a[4]);
+      if switched {
+        flip = flip + 1;
+        if ans == key { flipHit = flipHit + 1; }
+      }
+    }
+    items.push([a[0],key,ans,String(switched)].join("\t"));
+  }
+  Score { hit,x,accept,falseX,falseY,flip,flipHit,items }
+}
+export fn won(c: number, f: number, ct: number, ft: number): boolean {
+  c > f || (c == f && 4 * ct <= 3 * ft)
+}

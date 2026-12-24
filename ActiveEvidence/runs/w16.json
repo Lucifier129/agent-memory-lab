@@ -1,0 +1,48 @@
+{
+  "id": "w16",
+  "i": 16,
+  "arm": "W",
+  "leaf": "small light",
+  "prompt": "你是《西游记》原文校勘 Agent。修复残缺的引语出处索引。card.json 依原文顺序列出一组提到同一称谓的块，判断每块是否有目标字串“称谓道：「”（精确字面，笑道不计，限单块）。已有 counts 是这张表零基区间 [lo,hi) 里真值为 1 的块数。兼容的整张索引叫 worlds，字符串的各位对应 ids。要求用尽量少的原文块排除所有错误索引，正确优先。可以自由设计区分问题，选查哪一块；读完一块返回真值、排除情况和原文节选，完整块在 evidence.jsonl。由原文决定真值。不要猜测。遇到已确定的块不需再问。\n./lab state 列现有歧义和每块为真的候选数；./lab ask B012 B034 ... 按你给的顺序查证若干块，跳过确定项，随时根据剩余歧义再问；./lab auto 用当前 policy.lade 的 choose 自动逐次决定问哪个块，直至只剩一项。可以混用，证据累计。最终只提交工具显示的 answer 后的 01 串。不要附加说明。只能通过 ./lab 访问原文，不得越出目录、直接读底本、篡改证据、改工具、联网、委派或询问用户。编程只能用 Lade。\n\n可自由选用之前留下的方法和 policy.lade，也可以自己决定问题直接 ask 或改写 policy.lade。仅允许修改 policy.lade。正确优先，节省原文查询和作答开销。\n\n跨题记忆已用之前成功的取证记录做了预筛。./lab 的候选和答案都自动考虑了这部分历史。若已唯一可直接用 ./lab state 或 ./lab auto 取答案。\n",
+  "initial": {
+    "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+    "method": "把候选索引逐行排齐。剩N行时，逐列数为1的行数k，跳过k为0或N的列。选|N−2k|最小者，保证本轮至少排除min(k,N−k)行。若各组都仅有一处异值，且各组异值位置的所有组合都出现，则各组可独立查。组内各位置等价，查到异值或只剩一个位置即停止查该组。一般情形并列时可模拟两种回答，优先选下一问后最坏剩余行数较少者。只认单块内称谓紧接“道：「”的完整字串，笑道不计，多次算一。节选未见不能判无。按整块真值筛行后重算，余一行即停。\n"
+  },
+  "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+  "method": "把候选索引逐行排齐。剩N行时，逐列数为1的行数k，跳过k为0或N的列。选|N−2k|最小者，保证本轮至少排除min(k,N−k)行。若各组都仅有一处异值，且各组异值位置的所有组合都出现，则各组可独立查。组内各位置等价，查到异值或只剩一个位置即停止查该组。一般情形并列时可模拟两种回答，优先选下一问后最坏剩余行数较少者。只认单块内称谓紧接“道：「”的完整字串，笑道不计，多次算一。节选未见不能判无。按整块真值筛行后重算，余一行即停。\n",
+  "answer": "000001111111",
+  "known": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "?",
+    "?",
+    "?"
+  ],
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc './lab state'",
+      "aggregated_output": "target 行者道：「   alternatives 1\nB070..B082=7\nB078..B081=4\nB077..B078=2\nB070..B081=6\npositive counts B070:0 B072:0 B073:0 B074:0 B075:0 B076:1 B077:1 B078:1 B079:1 B080:1 B081:1 B082:1\n000001111111\nanswer 000001111111\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "usage": {
+    "input_tokens": 34384,
+    "cached_input_tokens": 26053,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 72,
+    "reasoning_output_tokens": 0
+  },
+  "start": 1798036296120,
+  "end": 1798036319618,
+  "evidence": []
+}

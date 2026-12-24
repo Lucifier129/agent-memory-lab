@@ -1,0 +1,58 @@
+import {trial,Article,Question,key,path,oracle,linksAfter} from "./engine";
+import {consult,identity,Response} from "./memory";
+fn check(r:Response,k:number,book:Article,reuse:boolean):void {
+  if r.reused!=reuse || r.terminal!=k {throw Error("cache verdict or terminal");}
+  if k<0 {
+    if r.actor!="X" || r.ref!="-" || r.source!="" {throw Error("unjustified claim");}
+  } else if r.actor!=book.actors[k] || r.ref!=book.refs[k] || r.action!=book.actions[k] || !r.source.startsWith(r.ref ++ " ") {throw Error("stale binding");}
+}
+export fn stress(name:string,book:Article,source:string[],offset:number):string[] {
+  const rows:string[]=[];
+  for depth in ["short","long"] {
+    let n=0;
+    while n<32 {
+      const seed=offset+n*79+(if depth=="long" {4109} else {0});
+      for q in trial(seed,"delta",depth) {
+        const old=path(q.start,q.links);
+        const live=linksAfter(q);
+        const current=path(q.start,live);
+        const k=oracle(q,false);
+        const prev=oracle(q,true);
+        const hit=consult(name,q,old,book,source);
+        check(hit,k,book,false);
+        const forged:number[]=[q.start,-1];
+        check(consult(name,q,forged,book,source),k,book,false);
+        const short=current.slice(0,current.length-1);
+        check(consult(name,q,short,book,source),k,book,false);
+        let j=0;
+        while current.includes(j) {j=j+1;}
+        const side=Question{id:q.id,start:q.start,links:live,edit:j,target:if live[j]==j {-2} else {j}};
+        check(consult(name,side,current,book,source),oracle(side,false),book,true);
+        const missing=Question{id:q.id,start:q.start,links:live,edit:q.edit,target:-2};
+        const deleted=consult(name,missing,current,book,source);
+        check(deleted,-1,book,false);
+        if deleted.status!="missing" {throw Error("deleted dependency");}
+        let anchor="";let loss="";
+        if k>=0 {
+          const ref=book.refs[k];
+          const absent=consult(name,q,current,book,source.filter((s)=>!s.startsWith(ref ++ " ")));
+          check(absent,-1,book,true);
+          loss=absent.status;
+          const required=identity(name,book.actors[k]);
+          if required!="" {
+            const lost=consult(name,q,current,book,source.filter((s)=>!s.startsWith(required ++ " ")));
+            check(lost,-1,book,true);
+            anchor=lost.status;
+          }
+          const actors=book.actors.slice(0);actors[k]="";
+          check(consult(name,q,current,Article{actors,refs:book.refs,actions:book.actions},source),-1,book,true);
+        }
+        const naive=if prev<0 {"X"} else {book.actors[prev] ++ "/" ++ book.refs[prev]};
+        const truth=if k<0 {"X"} else {book.actors[k] ++ "/" ++ book.refs[k]};
+        rows.push([name,depth,String(seed),q.id,old.map((x)=>key(x)).join(">"),hit.route.join(">"),naive,truth,hit.status,String(hit.reused),String(naive!=truth),String(prev>=0 && k<0),loss,anchor].join("\t"));
+      }
+      n=n+1;
+    }
+  }
+  rows
+}

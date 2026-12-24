@@ -1,0 +1,54 @@
+// Post-hoc reference client. Participants never see this code.
+import {query} from "./dsl";
+import {allIds,followingIds,rankedIds} from "./special";
+fn next(i:number,targets:string[]):boolean {
+ for t in targets {
+  const n=Number(t.slice(1));
+  if n>i && n<=i+2 {return true;}
+ }
+ false
+}
+export fn specialized(raw:string,lo:number,hi:number,g:number,p:string[]):string[] {
+ if g==12 {
+   const matches=allIds(raw,lo,hi,[p[0],p[1]],"");
+   const exclude=allIds(raw,lo,hi,[p[2]],"");
+   return rankedIds(matches,2,2).filter((id)=>!exclude.includes(id));
+ }
+ if g==13 {
+   const start=allIds(raw,lo,hi,[p[0]],"");
+   const eligible=followingIds(raw,lo,hi,p[0],p[1],p[2],2);
+   return rankedIds(start,2,2).filter((id)=>eligible.includes(id));
+ }
+ const target=rankedIds(followingIds(raw,lo,hi,p[1],p[2],"",2),2,2);
+ allIds(raw,lo,hi,[p[0]],"").filter((id)=>next(Number(id.slice(1)),target))
+}
+// Each block has one of eight possible sets of A, B, C. Compare all sequences of 1..4 blocks.
+// Also count where moving an even-rank selection through intersection changes the result.
+export fn small():string[] {
+ const lines=["length\tcorpora\tagreements\tdifferentOrder"];
+ let n=1;let count=8;
+ while n<=4 {
+  let z=0;let different=0;let checks=0;
+  while z<count {
+   let k:number=z;let i=1;
+   const raw:string[]=[];
+   while i<=n {
+    const letters=["无","甲","乙","甲乙","丙","甲丙","乙丙","甲乙丙"];
+    raw.push("B00" ++ String(i) ++ " " ++ letters[k%8]);
+    k=Math.floor(k/8);i=i+1;
+   }
+   const corpus=raw.join("\n");
+   const cols=["甲","乙","丙"];
+   let g=12;
+   for expr in ["A B & #2:2 C -","A #2:2 C - B @1:2 &","A B C @1:2 & #2:2 @1:2 &"] {
+    if query(corpus,1,n,expr,cols).join(" ")!=specialized(corpus,1,n,g,cols).join(" ") {throw Error("operators disagree");}
+    g=g+1;checks=checks+1;
+   }
+   if query(corpus,1,n,"A B & #2:2",cols).join(" ")!=query(corpus,1,n,"A #2:2 B &",cols).join(" ") {different=different+1;}
+   z=z+1;
+  }
+  lines.push([String(n),String(count),String(checks),String(different)].join("\t"));
+  count=count*8;n=n+1;
+ }
+ lines
+}

@@ -1,0 +1,34 @@
+import { Dag, Change } from "./model";
+export fn edit(g:Dag,pos:string,seed:number):Change {
+  const w=g.width;
+  const hub=(seed%8)*8;
+  const lane=hub+1+seed%7;
+  const ids:number[]=[];
+  if pos=="root" {ids.push(0);}
+  else if pos=="shared" {ids.push(hub*w+1+g.fork-2);}
+  else if pos=="middle" {ids.push(lane*w+1+g.fork);}
+  else if pos=="tail" {ids.push((lane+1)*w);}
+  else if pos=="near" {ids.push((lane+1)*w-2*(1+seed%4));}
+  else if pos=="multi" {
+    let j=0;
+    while j<8 {
+      ids.push((8*j+2)*w-2*(1+seed%7));
+      j=j+1;
+    }
+  } else {throw Error(pos);}
+  const labels=ids.map((i): string => if i==0 {"落BE2"} else {if i%w==0 {"摘BS6"} else {"落BE10"}});
+  const before=ids.map((i)=>g.vertices[i].label);
+  Change {ids,labels,before,name:pos}
+}
+export fn choose(n:number,gap:number,cost:number,pos:string,horizon:number):string {
+  if pos=="root" {return "F";}
+  const width=n/64-1;
+  const penalty=if pos=="multi" {8} else {1};
+  const late=pos=="tail" || pos=="near" || pos=="multi";
+  const touched=if late {12*penalty} else {if pos=="shared" {7.5*width} else {width/2}};
+  const saved=if late {Math.max(0,(width%gap-6)*penalty)+45} else {55};
+  const unit=100+cost*32;
+  const index=n*160/horizon;
+  if saved*unit > index + touched*70 + 1500 {return "D";}
+  "K"
+}

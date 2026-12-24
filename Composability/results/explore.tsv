@@ -1,0 +1,7 @@
+i	leaf	Drows	Srows	Trows	Dout	Sout	Tout	reward	next
+1	fork positive	5	5	5	251	592	476	0.5945378151260504	chain positive
+2	chain positive	5	5	5	299	458	477	0.5694323144104804	fork negative
+3	fork negative	5	5	5	501	548	495	0.49760479041916167	chain negative
+4	chain negative	5	5	5	284	569	537	0.5942271880819366	chain negative
+5	chain negative	5	5	5	334	549	577	0.5783242258652095	fork positive
+6	fork positive	5	5	5	277	538	497	0.5885311871227364	fork positive

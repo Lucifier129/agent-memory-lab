@@ -1,0 +1,8 @@
+Checking MissingId (negative/MissingId.agda).
+negative/MissingId.agda:8.7-11: error: [UnequalTerms]
+The terms
+  2
+and
+  3
+are not equal at type Agda.Builtin.Nat.Nat
+when checking that the expression refl has type old 1 ≡ new 1

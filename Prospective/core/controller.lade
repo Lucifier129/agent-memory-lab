@@ -1,0 +1,106 @@
+import {Entry} from "./input";
+import {restrict} from "./support";
+import {mean} from "./cost";
+export data ObservedScan {transmitters:Entry[]}
+export data HaltOption {family:string,n:number}
+export fn space():HaltOption[] {
+ let xs:HaltOption[]=[];
+ for k in [3,4,5] {xs.push(HaltOption{family:"fixed",n:k});}
+ for f in ["stable","supported"] {
+  for k in [5,10,14] {xs.push(HaltOption{family:f,n:k});}
+ }
+ xs
+}
+export fn name(c:HaltOption):string {c.family ++ String(c.n)}
+// Require comparable geometry in both directions. Ignore active status and power,
+// since the benchmark measures the latent union of occupied intervals.
+fn near(a:Entry,b:Entry):boolean {
+ const scale=Math.min(a.bandwidth,b.bandwidth);
+ scale>0 && Math.abs(a.center_freq-b.center_freq)+0.5*Math.abs(a.bandwidth-b.bandwidth)<=0.05*scale
+}
+fn matches(xs:Entry[],ys:Entry[]):boolean {
+ for x in xs {
+  if ys.filter((y)=>near(x,y)).length==0 {return false;}
+ }
+ true
+}
+fn agrees(xs:Entry[],ys:Entry[]):boolean {
+ xs.length==ys.length && xs.length>0 && matches(xs,ys) && matches(ys,xs)
+}
+fn covered(es:Entry[],xs:string[]):boolean {
+ if restrict(es,xs).length!=es.length {return false;}
+ // A peak not covered by the emitted bands is a counterexample if it
+ // recurs within 1 MHz in at least three distinct scans.
+ for s in xs {
+  const f=Number(s.split("\t")[1]);
+  if es.filter((e)=>Math.abs(e.center_freq-f)<=0.5*e.bandwidth).length==0 {
+   let last="";let n=0;
+   for p in xs {
+    const row=p.split("\t");
+    if row[0]!=last && Math.abs(Number(row[1])-f)<=1 {
+     last=row[0];n=n+1;
+     if n>=3 {return false;}
+    }
+   }
+  }
+ }
+ true
+}
+export fn terminate(c:HaltOption,paid:number,rs:ObservedScan[],prefix:string[]):boolean {
+ if paid<2 {return false;}
+ if c.family=="fixed" {return paid>=c.n;}
+ if rs.length!=15 {return false;}
+ const current=rs[14].transmitters;
+ let h=15-c.n;
+ while h<14 {
+  if !agrees(current,rs[h].transmitters) {return false;}
+  h=h+1;
+ }
+ if c.family=="supported" {covered(current,prefix)} else {true}
+}
+export data Rollout {family:string,n:number,i:number,k:number,score:number,base:number,cost:number,ref:number}
+fn utility(rs:Rollout[]):number {mean(rs.map((r)=>r.score-0.08*r.cost/r.ref))}
+fn ucb(rs:Rollout[],visits:number):number {
+ if rs.length==0 {100} else {utility(rs)+0.1*Math.sqrt(Math.log(Math.max(1,visits))/rs.length)}
+}
+export fn next(rs:Rollout[]):HaltOption {
+ const xs=space();
+ if rs.length<18 {return xs[rs.length%9];}
+ let best:number=-10;let chosen=xs[0];
+ for f in ["fixed","stable","supported"] {
+  const parent=rs.filter((r)=>r.family==f);
+  const v=ucb(parent,rs.length);
+  if parent.length<15 && v>best {
+   best=v;let hi:number=-10;
+   for c in xs {
+    if c.family==f {
+     const s=parent.filter((r)=>r.n==c.n);
+     const u=ucb(s,parent.length);
+     if s.length<5 && u>hi {hi=u;chosen=c;}
+    }
+   }
+  }
+ }
+ chosen
+}
+export fn passes(s:Rollout[]):boolean {
+ const g=mean(s.map((r)=>r.score-r.base));
+ const cheaper=s.filter((r)=>r.cost<r.ref).length;
+ s.length==5 && cheaper>=4 && g>=-0.01 && mean(s.map((r)=>r.cost))<=0.8*mean(s.map((r)=>r.ref))
+}
+export fn rank(rs:Rollout[]):string[] {
+ const t=["candidate\tn\tscore\tchange\tsaving\tutility\tpasses\tpaidWindows"];
+ let best:number=-100.0;let winner="";
+ for c in space() {
+  const s=rs.filter((r)=>r.family==c.family && r.n==c.n);
+  const gate=passes(s);
+  const gain=mean(s.map((r)=>r.score-r.base));
+  const v=utility(s);
+  const merit=if gate {v+10} else {v};
+  const saving=1-mean(s.map((r)=>r.cost))/mean(s.map((r)=>r.ref));
+  t.push([name(c),String(s.length),String(mean(s.map((r)=>r.score))),String(gain),String(saving),String(v),String(gate),s.map((r)=>String(r.k)).join(",")].join("\t"));
+  if s.length==5 && merit>best {best=merit;winner=name(c);}
+ }
+ t.push(winner);
+ t
+}

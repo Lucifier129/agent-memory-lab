@@ -1,0 +1,93 @@
+export data Row {id:string,arm:string,stage:string,book:string,i:number,v:number,n:number,correct:number,full:number,changed:number,stale:number,badChange:number,pairs:number,same:number,calls:number,failed:number,input:number,cached:number,uncached:number,out:number,thinking:number,ms:number}
+export fn sum(xs:Row[],k:string):number {
+ let n:number=0;
+ for x in xs {
+  if k=="n" {n=n+x.n;}
+  if k=="correct" {n=n+x.correct;}
+  if k=="full" {n=n+x.full;}
+  if k=="changed" {n=n+x.changed;}
+  if k=="stale" {n=n+x.stale;}
+  if k=="badChange" {n=n+x.badChange;}
+  if k=="pairs" {n=n+x.pairs;}
+  if k=="same" {n=n+x.same;}
+  if k=="calls" {n=n+x.calls;}
+  if k=="failed" {n=n+x.failed;}
+  if k=="input" {n=n+x.input;}
+  if k=="cached" {n=n+x.cached;}
+  if k=="uncached" {n=n+x.uncached;}
+  if k=="out" {n=n+x.out;}
+  if k=="thinking" {n=n+x.thinking;}
+  if k=="ms" {n=n+x.ms;}
+ }
+ n
+}
+fn subset(rows:Row[],a:string,s:string):Row[] {
+ rows.filter((r)=>{
+  if s=="observed" {return true;}
+  if s=="primaryObserved" {return r.stage!="extra";}
+  if r.stage=="build" {
+   if s=="build" || s=="main" || s=="withPilot" || s=="all" {
+    return if a=="F" {r.id=="M1"} else {r.arm==a};
+   }
+   return false;
+  }
+  if r.arm!=a {return false;}
+  if s=="all" {return true;}
+  if s=="withPilot" {return r.stage=="pilot" || r.stage=="confirm";}
+  if s=="main" {return r.stage=="confirm";}
+  if s=="B" || s=="C" {return r.stage=="confirm" && r.book==s;}
+  if s=="v2" || s=="v3" {return r.stage=="confirm" && ("v" ++ String(r.v))==s;}
+  r.stage==s
+ })
+}
+export fn totals(rows:Row[]):string[] {
+ const cols=["n","correct","full","changed","stale","badChange","pairs","same","calls","failed","input","cached","uncached","out","thinking","ms"];
+ const out=["group\tarm\tsessions\t" ++ cols.join("\t")];
+ for s in ["build","pilot","confirm","v2","v3","B","C","main","withPilot","repeat","all","extra","primaryObserved","observed"] {
+  const names=if s=="primaryObserved" || s=="observed" {["*"]} else if s=="extra" {["E","D","P"]} else {["M","T","F"]};
+  for a in names {
+   const part=subset(rows,a,s);
+   if part.length>0 {out.push([s,a,String(part.length),cols.map((k)=>String(sum(part,k))).join("\t")].join("\t"));}
+  }
+ }
+ out
+}
+export fn pairs(rows:Row[]):string[] {
+ const out=["stage\ti\tbook\tv\tarm\tbase\tnewOut\tbaseOut\tnetCumulativeNew\tnetCumulativeBase\tnewFull\tbaseFull"];
+ for a in ["T","F","D","P"] {
+  const m=if a=="T" || a=="F" {"M"} else {"E"};
+  for s in ["confirm","repeat","extra"] {
+   const x=subset(rows,m,s);const y=subset(rows,a,s);
+   let left=if s=="confirm" {sum(subset(rows,m,"build"),"out")} else {0};
+   let right=if s=="confirm" {sum(subset(rows,a,"build"),"out")} else {0};
+   for r in x {
+    const matches=y.filter((z)=>z.i==r.i);
+    if matches.length==1 {
+     const b=matches[0];
+     left=left+r.out;right=right+b.out;
+     out.push([s,String(r.i),r.book,String(r.v),m,a,String(r.out),String(b.out),String(left),String(right),String(r.full),String(b.full)].join("\t"));
+    }
+   }
+  }
+ }
+ out
+}
+export fn gates(rows:Row[]):string[] {
+ const out=["base\tgate\tM\tbaseline\tpass"];
+ for a in ["T","F"] {
+  const x=subset(rows,"M","confirm");const y=subset(rows,a,"confirm");
+  const left=sum(subset(rows,"M","main"),"out");const right=sum(subset(rows,a,"main"),"out");
+  out.push([a,"mainOutput",String(left),String(right),String(left*10<=right*7)].join("\t"));
+  const exact=sum(x,"correct")==sum(x,"n") && sum(x,"full")==12 && sum(x,"stale")==0;
+  out.push([a,"confirmedExact",String(sum(x,"correct")),String(sum(y,"correct")),String(exact && sum(x,"correct")>=sum(y,"correct") && sum(x,"full")>=sum(y,"full"))].join("\t"));
+  const wins=x.filter((r)=>r.out<sum(y.filter((z)=>z.i==r.i),"out")).length;
+  out.push([a,"pairedWins",String(wins),"12",String(wins>=9)].join("\t"));
+  for s in ["B","C","v2","v3","repeat"] {
+   const m=subset(rows,"M",s);const b=subset(rows,a,s);
+   const u=sum(m,"out");const v=sum(b,"out");
+   const valid=if s=="repeat" {m.length==4 && b.length==4 && sum(m,"full")==4 && sum(m,"stale")==0} else {m.length==6 && b.length==6};
+   out.push([a,s,String(u),String(v),String(valid && u<v)].join("\t"));
+  }
+ }
+ out
+}

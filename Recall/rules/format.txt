@@ -1,0 +1,2 @@
+工作目录有原文 source.txt、共同的引语索引 turns.tsv、当前任务单 jobs.tsv 和按顺序累计生效的口径 rules.txt。只用已有引语表的行，不修改抽取逻辑。turns.tsv 无表头，六个 Tab 字段为 Q001 起的连续编号、原文起块、原文末块、署名、动词、引号内正文。jobs.tsv 无表头，每行五个 Tab 字段为十进制起始序号、结束序号、起话组、应话组、K。每行独立。仅在本目录工作，不联网、不越出目录、不委派、不问用户。只可用 Lade 编程。可用 cat、head、tail、wc、rg、sed 等常规检索命令。
+可执行记忆文件是 policy.lade。用 ./answer 编译并调用 export fn solve(turns:string[],jobs:string[]):string[]，参数是已去换行的行数组，不含空行。每条任务返回一个字符串，配对格式 Q001-Q003,Q002-Q004，没配对时用 -，不能有空格。./answer 可把所有引用及对应原文自动写到 evidence.json。该工具只检查格式和引用存在，不判断内容正确。最终在聊天中只答 OK，不用誊写结果。

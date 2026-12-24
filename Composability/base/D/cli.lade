@@ -1,0 +1,28 @@
+import {blocks,words,evaluate,select,stats} from "./lib";
+
+fn bound(s:string):number {
+  if s.slice(0,1)=="B" {return Number(s.slice(1));}
+  Number(s)
+}
+
+export fn main(raw:string,args:string[]):string {
+  if args.length<4 {return "usage: ./ask tsv|stat|ids|text LO HI 'expr' 'row' ...";}
+  const mode=args[0];
+  const rows=blocks(raw,bound(args[1]),bound(args[2]));
+  if rows.length==0 {return "ERR range";}
+  const out:string[]=[];
+  if mode=="tsv" {out.push(rows[0].slice(0,4) ++ "\t" ++ rows[rows.length-1].slice(0,4));}
+  const lines=args.slice(4).join("\n").split("\n").filter((x)=>x.trim()!="");
+  if lines.length==0 {lines.push("");}
+  for line in lines {
+    const bits=evaluate(rows,args[3],words(line.trim()));
+    if bits.slice(0,3)=="ERR" {return bits ++ " in " ++ line;}
+    const ids=select(rows,bits,mode=="text");
+    if mode=="tsv" || mode=="stat" {out.push(stats(ids));}
+    else if mode=="ids" {
+      if ids.length==0 {out.push("-");} else {out.push(ids.join(" "));}
+    } else if mode=="text" {out.push(ids.join("\n"));}
+    else {return "ERR mode";}
+  }
+  out.join("\n")
+}

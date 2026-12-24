@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+mkdir -p out
+./ladec lib.lade core.lade q.lade --root-dir "$PWD" --target ts --out-dir out >/dev/null
+for f in out/*.ts;do ln -sf "$(basename "$f")" "${f%.ts}.js";done
+node --input-type=module -e "import {discover} from './out/q.ts';import fs from 'node:fs';console.log(discover(fs.readFileSync('bag.txt','utf8'),JSON.parse(fs.readFileSync('examples.json','utf8'))).join('\n'))"

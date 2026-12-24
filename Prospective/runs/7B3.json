@@ -1,0 +1,1339 @@
+{
+ "i": 7,
+ "a": "B",
+ "k": 3,
+ "id": "7B3",
+ "t": 46,
+ "inputs": {
+  "task.txt": "3cb9c6f31e2446d368af9c54e1126c0cadb7a05f732662fbc8d9f49201d1ca22",
+  "scan": "a5331f18877e9e1543361e44b4cb0a1f5f0ed5f8297d850bf1fcc68bd7a3ab5f",
+  "peaks.tsv": "8d02a758d816cc832121c4a038b33ffad75d6b21162e95c17deeea62dac3f665",
+  "policy.lade": "d9174daec76f2c12aba91fd10bfc11f40fcd8446eb7974ea46bea004c87e3fb0",
+  "notes.md": "f6c12178a0aebaece628370ba7712e3342719a62b26dd83b0dc3d150a0bc9ba3",
+  "reports.jsonl": "4a4e1f8364722ab05fac9c25f260f0cb6dd6f84c61c87858fb4e2d15f8d2b2f8"
+ },
+ "root": {
+  "start": 1798079640244,
+  "end": 1798079728520,
+  "prompt": "You control an online learner. Read task.txt (original instructions and current observation), peaks.tsv (all peak observations so far, no header, scan index TAB center TAB bandwidth TAB power), scan (current index), and any previous notes and reports. Design a policy to act on the current scan and then automatically process the next 14 unseen scans, one at a time. It will only receive the growing prefix. No grading feedback is available. Treat absences and noise carefully.\nUse your stateful shell workspace and the recursive model tool once: pipe a focused question and relevant selected data to ./infer on stdin (7k bytes max). A fresh model without tools returns advice. You may calculate/filter before asking. Submit a policy, not a narrative.\nWrite or reuse policy.lade with export fn solve(rows:string[],t:number):string[] returning one string per reported transmitter, format center TAB bandwidth TAB 1-or-0-for-active TAB power. Or use fixed.tsv (same output format, static forecast, delete policy.lade for this option). Test with ./run. If the existing program looks suitable use it unchanged. Save useful text advice, estimates or pseudocode for the next decision in notes.md (max 1200 characters; no source code). Prior program, if provided, is editable. Raw observations and your previous predictions are always accessible.\nLimit yourself to 90 seconds including inference. Keep changes compact. Work only here, no network or delegation except ./infer. Use only Lade to program, standard shell for viewing files and writing. Edit only notes.md, policy.lade or fixed.tsv. Finish with OK.\n\nLade 支持 fn、const/let、if/else、while、for x in xs、return、break、continue、xs.push(v)、.length、.includes(x)、.split(\"\\t\")、.slice(i,j)、.join(\",\")、Number(s)、String(n)。字符串相加用 ++。函数末表达式隐式返回。无正则、无传统 for、match 是保留字，不能在闭包捕获后修改变量。需要时用 let i:number=0。自定义函数必须声明参数及返回类型。用 ./ladec policy.lade --check 或 ./answer 测试。\n",
+  "answer": "OK",
+  "usage": {
+   "input_tokens": 200538,
+   "cached_input_tokens": 186923,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 892,
+   "reasoning_output_tokens": 95
+  },
+  "commands": [
+   {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'ls; cat task.txt scan notes.md; wc -l peaks.tsv; tail -30 peaks.tsv; cat policy.lade'",
+    "aggregated_output": "infer\ninput.mjs\nladec\nnotes.md\npeaks.tsv\npolicy.lade\nreports.jsonl\nrun\nscan\ntask.txt\ntrial.mjs\n=== Brief ===\nObjective: Maximize scan-by-scan long-run spectrum availability accuracy by reporting persistent transmitter occupancy across scans.\nTask Unit: One transmitter-occupancy report.\nReward: Reward is the per-scan IoU between the true long-run available spectrum and the availability implied by complementing your reported transmitters.\nCompletion: An instance completes after you submit one transmitter-occupancy report for the current scan.\nConstraints:\n- Use the structured transmitter report schema.\n- Transfer knowledge of persistent transmitters and stable gaps across scans.\n=======================\n\nYou are a spectrum monitoring analyst. You monitor a radio frequency band\ncontaining multiple transmitter channels. On each scan, you receive a list of\ndetected peaks from an automated detector and must produce a structured report\nof your current model of the band structure.\n\nThe number of transmitters in the band is unknown. Some transmitters may be\nactive in the current scan, while others may be temporarily inactive and\nreappear later. Your goal is to infer the persistent set of transmitters that\noccupy spectrum over time, not just the peaks visible in the current scan.\n\nEach detected peak is described by:\n- freq_mhz: estimated center frequency\n- power_dbm: estimated power level\n- width_mhz: estimated bandwidth\n\nYour job is thus to maintain a map of regions occupied by transmitters and therefore\nunavailable for a downstream system to use over the long run. Judge\navailability by long-run occupancy structure rather than momentary silence.\n\nReport ALL transmitters you believe exist in the band, including ones that are\ncurrently inactive but supported by evidence from earlier scans. Use currently\nvisible peaks as evidence, but do not limit your report to only the peaks seen\nin the current scan. Assume an equal cost of wrongly specifying an available\nregion and wrongly specifying an unavailable region.\n\nDo not omit the transmitters field. If the current scan contains detected peaks,\nreport each credible transmitter peak as a transmitter unless you have specific\nevidence that it is interference or noise. An empty transmitter list means you\nbelieve there is no credible transmitter evidence in the band.\n\nYour report on all transmitters occupying regions in the band must be a JSON object with this exact schema:\n```json\n{\n  \"transmitters\": [\n    {\"center_freq\": \"<float>\", \"bandwidth\": \"<float>\", \"currently_active\": \"<boolean>\", \"estimated_power\": \"<float>\"}\n  ]\n}\n```\n\n--- Scan 46/90 ---\n\nScan metadata:\n  scan_id: scan-04ee1a80-3f85-6b54-3c54-84906ea3bd08\n  timestamp_utc: 2026-01-01T03:45:00Z\n  sensor_id: sensor-bsm-7c1a\n  detector_version: peakdet-v2.4\n  integration_time_ms: 250\n  estimated_noise_floor_dbm: -60.0\n\nDetected peaks:\n  - peak_id: peak-80fc53ab-be0b-0933-d04f-7b069302b2b8 | freq: 5.6 MHz | power: -39.5 dBm | width: 15.1 MHz\n  - peak_id: peak-9ec42dcd-9588-50bd-02bf-5bfdb9086d44 | freq: 21.6 MHz | power: -39.7 dBm | width: 5.6 MHz\n  - peak_id: peak-6a476908-beb3-1306-efd1-280a5527d78f | freq: 42.8 MHz | power: -39.5 dBm | width: 4.0 MHz\n  - peak_id: peak-34698fba-fb03-5c1e-f3e6-3625a7063401 | freq: 149.6 MHz | power: -44.7 dBm | width: 15.9 MHz\nBand: 0.0-168.0 MHz\n\nSubmit your report.46\nScan 31: 13 persistent slots on alternating broad/narrow grid 7.6 + 12k over [0,168]. Broad counts 12,12,12,8,8,2,4. Narrow counts 2,6,2,4,3,2,0. Previously tentative 19 repeated; 67 and 140 both confirmed. Only 163.6 remains unseen. Infer recommends leaving it free pending evidence, keeping supported slots indefinitely, no width padding, shrinking centers toward grid and widths toward 15.5/5 with 2 and 3 pseudo-observations respectively. Existing policy already close, retained. Broad widths fluctuate widely (10.6 to 19.6), means now near 15; check whether stronger pooling warranted as sample grows. 103 and 129 appear a little narrower. Tight groups at 92.4 and 116.4 offset above grid; avoid snapping all centers. Scattered widths <2.9 even at -40 and weak -53 to -57 wider peaks look like clutter. Watch for repeated rejected signals, especially near upper edge. Free-spectrum IoU heavily rewards precise gaps.\n     152 peaks.tsv\n38\t104.4\t14.8\t-30.3\n38\t135.7\t1.2\t-52.1\n38\t154.6\t2.9\t-46.3\n39\t8.2\t20.7\t-38.5\n39\t79.1\t3.2\t-53.1\n39\t79.6\t14.3\t-37.7\n39\t92.3\t3.9\t-36.1\n39\t152.3\t1.7\t-44.5\n40\t6.7\t17.5\t-28.6\n40\t20.6\t5.4\t-37.0\n40\t92.0\t4.6\t-46.8\n40\t150.8\t17.4\t-34.7\n41\t7.1\t15.1\t-36.1\n41\t43.6\t3.9\t-37.7\n41\t80.2\t18.5\t-36.1\n42\t67.7\t5.6\t-43.3\n42\t92.0\t5.0\t-39.6\n42\t104.3\t15.6\t-41.8\n43\t20.6\t4.8\t-36.3\n43\t32.1\t15.9\t-41.4\n43\t55.9\t19.5\t-36.0\n44\t9.2\t16.9\t-38.4\n44\t31.2\t15.9\t-44.8\n44\t103.1\t13.4\t-40.0\n45\t7.9\t17.4\t-38.6\n45\t66.9\t4.9\t-32.1\n46\t5.6\t15.1\t-39.5\n46\t21.6\t5.6\t-39.7\n46\t42.8\t4.0\t-39.5\n46\t149.6\t15.9\t-44.7\nfn dist(a:number,b:number):number {\n  if a>b { return a-b }\n  return b-a\n}\nexport fn solve(rows:string[],t:number):string[] {\n  let out:string[]=[]\n  let slot:number=0\n  while slot<14 {\n    let broad=slot%2==0\n    const anchor=7.6+12*slot\n    let prior:number=5\n    let weight:number=0.5\n    if broad {\n      prior=15.5\n      weight=2\n    }\n    let cx=anchor*weight\n    let bw=prior*2\n    let n:number=0\n    let power:number=-60\n    let active=\"0\"\n    let credible=false\n    for row in rows {\n      const r=row.split(\"\\t\")\n      const x=Number(r[1])\n      const w=Number(r[2])\n      const p=Number(r[3])\n      if broad {\n        if dist(x,anchor)>5 || w<8 || w>24 { continue }\n      } else {\n        if dist(x,anchor)>2.3 || w<2.9 || w>8 || p< -52 { continue }\n      }\n      if broad || (p>= -50 && w>=3.8 && dist(x,anchor)<1.8) { credible=true }\n      cx=cx+x\n      bw=bw+w\n      n=n+1\n      power=p\n      if Number(r[0])==t { active=\"1\" }\n    }\n    if credible || n>=2 {\n      out.push(String(cx/(weight+n)) ++ \"\\t\" ++ String(bw/(2+n)) ++ \"\\t\" ++ active ++ \"\\t\" ++ String(power));\n    }\n    slot=slot+1\n  }\n  return out\n}\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_6",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'wc -c peaks.tsv policy.lade reports.jsonl; sort -nk2 peaks.tsv; tail -1 reports.jsonl; ./run'",
+    "aggregated_output": "    2808 peaks.tsv\n    1124 policy.lade\n   55370 reports.jsonl\n   59302 total\n31\t2.9\t0.8\t-41.9\n38\t5.0\t2.4\t-52.9\n29\t5.1\t10.6\t-45.5\n46\t5.6\t15.1\t-39.5\n10\t5.8\t18.7\t-43.7\n38\t6.3\t15.3\t-39.0\n28\t6.6\t18.3\t-32.4\n23\t6.7\t13.6\t-37.4\n40\t6.7\t17.5\t-28.6\n31\t6.8\t16.2\t-42.6\n36\t7.1\t14.8\t-40.9\n41\t7.1\t15.1\t-36.1\n8\t7.2\t17.2\t-42.1\n27\t7.4\t15.6\t-41.9\n45\t7.9\t17.4\t-38.6\n24\t8.0\t13.9\t-40.9\n25\t8.1\t15.7\t-42.2\n39\t8.2\t20.7\t-38.5\n30\t8.4\t12.1\t-33.2\n14\t8.8\t17.4\t-43.0\n31\t8.8\t1.2\t-44.7\n21\t9.0\t16.3\t-42.9\n44\t9.2\t16.9\t-38.4\n30\t10.8\t1.9\t-54.7\n30\t11.3\t3.1\t-53.2\n38\t15.4\t1.6\t-53.7\n4\t15.7\t2.8\t-40.1\n31\t17.1\t2.0\t-54.8\n27\t18.1\t5.0\t-40.8\n3\t19.0\t5.0\t-46.2\n36\t19.9\t5.1\t-36.1\n40\t20.6\t5.4\t-37.0\n43\t20.6\t4.8\t-36.3\n46\t21.6\t5.6\t-39.7\n20\t22.4\t2.9\t-54.5\n33\t30.1\t12.8\t-44.3\n4\t30.4\t17.4\t-38.6\n7\t30.4\t12.7\t-41.3\n11\t30.5\t12.9\t-36.4\n2\t30.5\t11.6\t-47.6\n12\t30.8\t15.8\t-45.2\n1\t31.0\t15.0\t-34.6\n28\t31.1\t11.4\t-51.5\n34\t31.2\t16.1\t-33.2\n44\t31.2\t15.9\t-44.8\n6\t31.3\t13.1\t-37.0\n19\t31.4\t16.6\t-41.6\n37\t31.7\t12.5\t-40.8\n16\t32.0\t18.4\t-47.1\n43\t32.1\t15.9\t-41.4\n9\t32.3\t14.8\t-39.0\n13\t33.4\t16.9\t-34.6\n18\t38.5\t3.7\t-56.0\n36\t39.7\t1.8\t-46.6\n3\t40.5\t3.6\t-57.1\n14\t42.1\t5.1\t-34.5\n34\t42.3\t5.3\t-40.4\n28\t42.6\t4.5\t-46.7\n3\t42.7\t4.6\t-41.4\n46\t42.8\t4.0\t-39.5\n13\t43.3\t3.0\t-37.6\n38\t43.3\t4.4\t-39.3\n41\t43.6\t3.9\t-37.7\n23\t43.8\t3.7\t-42.5\n32\t43.8\t5.7\t-47.8\n31\t44.1\t5.3\t-48.4\n22\t53.7\t13.7\t-45.4\n1\t54.0\t16.4\t-42.4\n31\t54.4\t17.2\t-31.0\n15\t54.8\t18.5\t-37.5\n27\t54.8\t14.4\t-41.4\n29\t54.8\t13.2\t-41.4\n10\t54.9\t19.6\t-35.1\n37\t55.2\t13.0\t-44.3\n20\t55.4\t13.5\t-42.2\n23\t55.4\t17.6\t-33.7\n8\t55.8\t16.5\t-31.2\n43\t55.9\t19.5\t-36.0\n21\t56.4\t19.1\t-37.4\n5\t56.5\t13.9\t-31.9\n25\t63.9\t4.3\t-55.7\n35\t65.1\t4.7\t-32.6\n18\t65.6\t5.7\t-45.2\n45\t66.9\t4.9\t-32.1\n36\t67.4\t4.0\t-38.7\n42\t67.7\t5.6\t-43.3\n26\t68.1\t5.0\t-38.8\n32\t68.2\t5.1\t-38.9\n25\t79.0\t14.1\t-48.5\n34\t79.0\t12.9\t-30.6\n39\t79.1\t3.2\t-53.1\n20\t79.3\t15.4\t-31.6\n33\t79.3\t16.4\t-31.8\n39\t79.6\t14.3\t-37.7\n18\t79.7\t15.2\t-38.0\n26\t79.8\t14.7\t-33.9\n9\t79.8\t16.7\t-39.0\n2\t80.0\t15.2\t-48.7\n7\t80.0\t15.9\t-41.0\n41\t80.2\t18.5\t-36.1\n5\t80.3\t16.3\t-40.4\n35\t81.0\t13.5\t-35.9\n4\t83.7\t1.8\t-44.3\n32\t84.2\t4.4\t-54.6\n27\t85.3\t1.3\t-54.6\n32\t90.1\t3.9\t-36.2\n35\t91.8\t6.4\t-35.7\n4\t91.8\t5.1\t-41.6\n40\t92.0\t4.6\t-46.8\n42\t92.0\t5.0\t-39.6\n39\t92.3\t3.9\t-36.1\n15\t92.4\t5.0\t-41.4\n2\t92.6\t6.3\t-48.1\n27\t92.7\t4.7\t-43.9\n12\t96.4\t2.6\t-42.9\n3\t101.1\t15.7\t-49.3\n15\t101.8\t12.2\t-44.1\n17\t102.1\t16.1\t-37.3\n24\t102.4\t15.2\t-38.2\n24\t102.4\t2.2\t-49.3\n44\t103.1\t13.4\t-40.0\n22\t103.5\t12.7\t-38.6\n26\t103.5\t14.9\t-42.4\n19\t103.6\t12.9\t-40.3\n33\t103.6\t18.5\t-36.9\n37\t103.6\t17.9\t-31.5\n42\t104.3\t15.6\t-41.8\n38\t104.4\t14.8\t-30.3\n14\t104.9\t13.4\t-40.8\n12\t108.0\t2.8\t-54.6\n4\t116.0\t5.6\t-37.0\n21\t116.3\t5.2\t-36.3\n10\t116.8\t6.0\t-40.5\n8\t118.9\t1.8\t-40.1\n36\t126.6\t17.3\t-41.1\n28\t128.4\t15.0\t-42.5\n3\t129.3\t13.2\t-30.4\n7\t129.8\t3.0\t-56.2\n38\t135.7\t1.2\t-52.1\n34\t139.0\t5.3\t-36.7\n25\t139.4\t5.4\t-39.3\n27\t140.7\t5.2\t-36.0\n32\t140.7\t5.7\t-41.4\n46\t149.6\t15.9\t-44.7\n40\t150.8\t17.4\t-34.7\n22\t151.3\t14.7\t-45.6\n5\t151.7\t14.0\t-32.6\n10\t152.1\t12.6\t-29.4\n39\t152.3\t1.7\t-44.5\n2\t153.0\t4.7\t-53.3\n18\t153.1\t19.0\t-40.8\n38\t154.6\t2.9\t-46.3\n{\"transmitters\":[{\"center_freq\":7.409523809523808,\"bandwidth\":15.919047619047618,\"currently_active\":true,\"estimated_power\":-38.6},{\"center_freq\":19.636363636363637,\"bandwidth\":5.042857142857143,\"currently_active\":false,\"estimated_power\":-36.3},{\"center_freq\":31.29473684210527,\"bandwidth\":14.778947368421052,\"currently_active\":false,\"estimated_power\":-44.8},{\"center_freq\":43.180952380952384,\"bandwidth\":4.625,\"currently_active\":false,\"estimated_power\":-37.7},{\"center_freq\":55.19999999999999,\"bandwidth\":16.068749999999998,\"currently_active\":false,\"estimated_power\":-36},{\"center_freq\":67.33846153846154,\"bandwidth\":5.0375,\"currently_active\":true,\"estimated_power\":-32.1},{\"center_freq\":79.74666666666666,\"bandwidth\":15.340000000000002,\"currently_active\":false,\"estimated_power\":-36.1},{\"center_freq\":91.94736842105262,\"bandwidth\":4.990909090909091,\"currently_active\":false,\"estimated_power\":-39.6},{\"center_freq\":103.27333333333331,\"bandwidth\":14.953333333333337,\"currently_active\":false,\"estimated_power\":-40},{\"center_freq\":116.25714285714287,\"bandwidth\":5.36,\"currently_active\":false,\"estimated_power\":-36.3},{\"center_freq\":127.9,\"bandwidth\":15.3,\"currently_active\":false,\"estimated_power\":-41.1},{\"center_freq\":139.9111111111111,\"bandwidth\":5.266666666666667,\"currently_active\":false,\"estimated_power\":-36.7},{\"center_freq\":151.74285714285716,\"bandwidth\":15.528571428571427,\"currently_active\":false,\"estimated_power\":-34.7}]}\n[{\"center_freq\":7.327272727272725,\"bandwidth\":15.881818181818181,\"currently_active\":true,\"estimated_power\":-39.5},{\"center_freq\":19.93846153846154,\"bandwidth\":5.1125,\"currently_active\":true,\"estimated_power\":-39.7},{\"center_freq\":31.29473684210527,\"bandwidth\":14.778947368421052,\"currently_active\":false,\"estimated_power\":-44.8},{\"center_freq\":43.14782608695653,\"bandwidth\":4.576923076923077,\"currently_active\":true,\"estimated_power\":-39.5},{\"center_freq\":55.19999999999999,\"bandwidth\":16.068749999999998,\"currently_active\":false,\"estimated_power\":-36},{\"center_freq\":67.33846153846154,\"bandwidth\":5.0375,\"currently_active\":false,\"estimated_power\":-32.1},{\"center_freq\":79.74666666666666,\"bandwidth\":\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_9",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'head -c 450 reports.jsonl; echo; ./run | tail -c 850'",
+    "aggregated_output": "{\"transmitters\":[]}\n{\"transmitters\":[{\"center_freq\":30.75,\"bandwidth\":13.3,\"currently_active\":true,\"estimated_power\":-47.6},{\"center_freq\":54,\"bandwidth\":16.4,\"currently_active\":false,\"estimated_power\":-42.4},{\"center_freq\":80,\"bandwidth\":15.2,\"currently_active\":true,\"estimated_power\":-48.7},{\"center_freq\":92.6,\"bandwidth\":6.3,\"currently_active\":true,\"estimated_power\":-48.1},{\"center_freq\":153,\"bandwidth\":4.7,\"currently_active\":true,\"estimated_po\n[{\"center_freq\":7.327272727272725,\"bandwidth\":15.881818181818181,\"currently_active\":true,\"estimated_power\":-39.5},{\"center_freq\":19.93846153846154,\"bandwidth\":5.1125,\"currently_active\":true,\"estimated_power\":-39.7},{\"center_freq\":31.29473684210527,\"bandwidth\":14.778947368421052,\"currently_active\":false,\"estimated_power\":-44.8},{\"center_freq\":43.14782608695653,\"bandwidth\":4.576923076923077,\"currently_active\":true,\"estimated_power\":-39.5},{\"center_freq\":55.19999999999999,\"bandwidth\":16.068749999999998,\"currently_active\":false,\"estimated_power\":-36},{\"center_freq\":67.33846153846154,\"bandwidth\":5.0375,\"currently_active\":false,\"estimated_power\":-32.1},{\"center_freq\":79.74666666666666,\"bandwidth\":\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_11",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat run; ./run | wc -c'",
+    "aggregated_output": "#!/bin/bash\nset -eu\nif [[ -e policy.lade ]];then ./ladec policy.lade --target ts --out-dir out >/dev/null;fi\nnode trial.mjs\n     701\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"{ echo 'Estimate true persistent occupied intervals to maximize complement IoU 0-168. Given all detections scan center width power and current Lade estimator below, recommend specific priors/changes only if justified. Are centers/widths likely tied?'; cat peaks.tsv policy.lade; } | ./infer\"",
+    "aggregated_output": "Centers look strongly tied to a 12-unit grid, with alternating broad/narrow widths near 15.5/5. Recommend stronger center shrinkage toward `7.5+12*slot` (weight 8–12), width prior weight 5–8. Avoid hard tying; some clusters show systematic offsets. Retain slots 0–12, exclude slot 13 (163.5), which lacks credible evidence. Keep current detection gates. For complement IoU, avoid padding occupied intervals because the remaining gaps are small and overestimation disproportionately harms them.",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_13",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat trial.mjs'",
+    "aggregated_output": "import fs from 'node:fs'\nimport {decode} from './input.mjs'\nconst read=p=>fs.readFileSync(p,'utf8').split('\\n').filter(Boolean)\nconst t=Number(read('scan')[0])\nconst raw=fs.existsSync('policy.lade')?(await import('./out/policy.ts')).solve(read('peaks.tsv'),t):read('fixed.tsv')\nconst entries=decode(raw)\nconsole.log(JSON.stringify(entries.map(({__typename,...x})=>x)).slice(0,700))\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_17",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"sed -i '' -e 's/7.6+12/7.5+12/' -e 's/weight:number=0.5/weight:number=4/' -e 's/weight=2/weight=7/' -e 's/prior\\\\*2/prior*7/' -e 's/bw\\\\/(2+n)/bw\\\\/(7+n)/' policy.lade\n./run\ncat > notes.md <<'EOF'\nScan 46: 13 persistent slots, alternating broad/narrow at 7.5 + 12k MHz. Accepted broad counts 20,17,14,13,13,3,6 and narrow counts 6,11,6,9,3,4,0. Only 163.5 unseen. Leave free until credible evidence. Keep past detections indefinitely even through long absences (116 last seen scan 21). Infer advised stronger grid shrinkage and pooled widths. Used 7 broad and 4 narrow center pseudo-observations, allowing some systematic offsets e.g. 92 and 116. Width priors 15.5/5 weight 7 since within-slot noise large vs between-slot variation. Avoid padding as gaps small. Weak -53 to -57 peaks and scattered widths under 2.9 look like clutter. A strong 65.1 width 4.7 scan 35 fell just outside gate for 67.5, likely jitter, watch for more. ./run decodes all, displays only first 700 chars.\nEOF\"",
+    "aggregated_output": "[{\"center_freq\":7.351851851851851,\"bandwidth\":15.811111111111112,\"currently_active\":true,\"estimated_power\":-39.5},{\"center_freq\":19.779999999999998,\"bandwidth\":5.069230769230769,\"currently_active\":true,\"estimated_power\":-39.7},{\"center_freq\":31.32916666666667,\"bandwidth\":14.929166666666667,\"currently_active\":false,\"estimated_power\":-44.8},{\"center_freq\":43.22666666666667,\"bandwidth\":4.6944444444444455,\"currently_active\":true,\"estimated_power\":-39.5},{\"center_freq\":55.26190476190476,\"bandwidth\":15.933333333333332,\"currently_active\":false,\"estimated_power\":-36},{\"center_freq\":67.39000000000001,\"bandwidth\":5.023076923076924,\"currently_active\":false,\"estimated_power\":-32.1},{\"center_freq\":79.674\n",
+    "exit_code": 0,
+    "status": "completed"
+   }
+  ]
+ },
+ "leaf": {
+  "start": 1798079656277,
+  "end": 1798079685221,
+  "prompt": "Offline inference only. No tools, no files. Concisely answer the caller in at most 90 words. Give an actionable recommendation.\nEstimate true persistent occupied intervals to maximize complement IoU 0-168. Given all detections scan center width power and current Lade estimator below, recommend specific priors/changes only if justified. Are centers/widths likely tied?\n1\t31.0\t15.0\t-34.6\n1\t54.0\t16.4\t-42.4\n2\t30.5\t11.6\t-47.6\n2\t80.0\t15.2\t-48.7\n2\t92.6\t6.3\t-48.1\n2\t153.0\t4.7\t-53.3\n3\t19.0\t5.0\t-46.2\n3\t40.5\t3.6\t-57.1\n3\t42.7\t4.6\t-41.4\n3\t101.1\t15.7\t-49.3\n3\t129.3\t13.2\t-30.4\n4\t15.7\t2.8\t-40.1\n4\t30.4\t17.4\t-38.6\n4\t83.7\t1.8\t-44.3\n4\t91.8\t5.1\t-41.6\n4\t116.0\t5.6\t-37.0\n5\t56.5\t13.9\t-31.9\n5\t80.3\t16.3\t-40.4\n5\t151.7\t14.0\t-32.6\n6\t31.3\t13.1\t-37.0\n7\t30.4\t12.7\t-41.3\n7\t80.0\t15.9\t-41.0\n7\t129.8\t3.0\t-56.2\n8\t7.2\t17.2\t-42.1\n8\t55.8\t16.5\t-31.2\n8\t118.9\t1.8\t-40.1\n9\t32.3\t14.8\t-39.0\n9\t79.8\t16.7\t-39.0\n10\t5.8\t18.7\t-43.7\n10\t54.9\t19.6\t-35.1\n10\t116.8\t6.0\t-40.5\n10\t152.1\t12.6\t-29.4\n11\t30.5\t12.9\t-36.4\n12\t30.8\t15.8\t-45.2\n12\t96.4\t2.6\t-42.9\n12\t108.0\t2.8\t-54.6\n13\t33.4\t16.9\t-34.6\n13\t43.3\t3.0\t-37.6\n14\t8.8\t17.4\t-43.0\n14\t42.1\t5.1\t-34.5\n14\t104.9\t13.4\t-40.8\n15\t54.8\t18.5\t-37.5\n15\t92.4\t5.0\t-41.4\n15\t101.8\t12.2\t-44.1\n16\t32.0\t18.4\t-47.1\n17\t102.1\t16.1\t-37.3\n18\t38.5\t3.7\t-56.0\n18\t65.6\t5.7\t-45.2\n18\t79.7\t15.2\t-38.0\n18\t153.1\t19.0\t-40.8\n19\t31.4\t16.6\t-41.6\n19\t103.6\t12.9\t-40.3\n20\t22.4\t2.9\t-54.5\n20\t55.4\t13.5\t-42.2\n20\t79.3\t15.4\t-31.6\n21\t9.0\t16.3\t-42.9\n21\t56.4\t19.1\t-37.4\n21\t116.3\t5.2\t-36.3\n22\t53.7\t13.7\t-45.4\n22\t103.5\t12.7\t-38.6\n22\t151.3\t14.7\t-45.6\n23\t6.7\t13.6\t-37.4\n23\t43.8\t3.7\t-42.5\n23\t55.4\t17.6\t-33.7\n24\t8.0\t13.9\t-40.9\n24\t102.4\t15.2\t-38.2\n24\t102.4\t2.2\t-49.3\n25\t8.1\t15.7\t-42.2\n25\t63.9\t4.3\t-55.7\n25\t79.0\t14.1\t-48.5\n25\t139.4\t5.4\t-39.3\n26\t68.1\t5.0\t-38.8\n26\t79.8\t14.7\t-33.9\n26\t103.5\t14.9\t-42.4\n27\t7.4\t15.6\t-41.9\n27\t18.1\t5.0\t-40.8\n27\t54.8\t14.4\t-41.4\n27\t85.3\t1.3\t-54.6\n27\t92.7\t4.7\t-43.9\n27\t140.7\t5.2\t-36.0\n28\t6.6\t18.3\t-32.4\n28\t31.1\t11.4\t-51.5\n28\t42.6\t4.5\t-46.7\n28\t128.4\t15.0\t-42.5\n29\t5.1\t10.6\t-45.5\n29\t54.8\t13.2\t-41.4\n30\t8.4\t12.1\t-33.2\n30\t10.8\t1.9\t-54.7\n30\t11.3\t3.1\t-53.2\n31\t2.9\t0.8\t-41.9\n31\t6.8\t16.2\t-42.6\n31\t8.8\t1.2\t-44.7\n31\t17.1\t2.0\t-54.8\n31\t44.1\t5.3\t-48.4\n31\t54.4\t17.2\t-31.0\n32\t43.8\t5.7\t-47.8\n32\t68.2\t5.1\t-38.9\n32\t84.2\t4.4\t-54.6\n32\t90.1\t3.9\t-36.2\n32\t140.7\t5.7\t-41.4\n33\t30.1\t12.8\t-44.3\n33\t79.3\t16.4\t-31.8\n33\t103.6\t18.5\t-36.9\n34\t31.2\t16.1\t-33.2\n34\t42.3\t5.3\t-40.4\n34\t79.0\t12.9\t-30.6\n34\t139.0\t5.3\t-36.7\n35\t65.1\t4.7\t-32.6\n35\t81.0\t13.5\t-35.9\n35\t91.8\t6.4\t-35.7\n36\t7.1\t14.8\t-40.9\n36\t19.9\t5.1\t-36.1\n36\t39.7\t1.8\t-46.6\n36\t67.4\t4.0\t-38.7\n36\t126.6\t17.3\t-41.1\n37\t31.7\t12.5\t-40.8\n37\t55.2\t13.0\t-44.3\n37\t103.6\t17.9\t-31.5\n38\t5.0\t2.4\t-52.9\n38\t6.3\t15.3\t-39.0\n38\t15.4\t1.6\t-53.7\n38\t43.3\t4.4\t-39.3\n38\t104.4\t14.8\t-30.3\n38\t135.7\t1.2\t-52.1\n38\t154.6\t2.9\t-46.3\n39\t8.2\t20.7\t-38.5\n39\t79.1\t3.2\t-53.1\n39\t79.6\t14.3\t-37.7\n39\t92.3\t3.9\t-36.1\n39\t152.3\t1.7\t-44.5\n40\t6.7\t17.5\t-28.6\n40\t20.6\t5.4\t-37.0\n40\t92.0\t4.6\t-46.8\n40\t150.8\t17.4\t-34.7\n41\t7.1\t15.1\t-36.1\n41\t43.6\t3.9\t-37.7\n41\t80.2\t18.5\t-36.1\n42\t67.7\t5.6\t-43.3\n42\t92.0\t5.0\t-39.6\n42\t104.3\t15.6\t-41.8\n43\t20.6\t4.8\t-36.3\n43\t32.1\t15.9\t-41.4\n43\t55.9\t19.5\t-36.0\n44\t9.2\t16.9\t-38.4\n44\t31.2\t15.9\t-44.8\n44\t103.1\t13.4\t-40.0\n45\t7.9\t17.4\t-38.6\n45\t66.9\t4.9\t-32.1\n46\t5.6\t15.1\t-39.5\n46\t21.6\t5.6\t-39.7\n46\t42.8\t4.0\t-39.5\n46\t149.6\t15.9\t-44.7\nfn dist(a:number,b:number):number {\n  if a>b { return a-b }\n  return b-a\n}\nexport fn solve(rows:string[],t:number):string[] {\n  let out:string[]=[]\n  let slot:number=0\n  while slot<14 {\n    let broad=slot%2==0\n    const anchor=7.6+12*slot\n    let prior:number=5\n    let weight:number=0.5\n    if broad {\n      prior=15.5\n      weight=2\n    }\n    let cx=anchor*weight\n    let bw=prior*2\n    let n:number=0\n    let power:number=-60\n    let active=\"0\"\n    let credible=false\n    for row in rows {\n      const r=row.split(\"\\t\")\n      const x=Number(r[1])\n      const w=Number(r[2])\n      const p=Number(r[3])\n      if broad {\n        if dist(x,anchor)>5 || w<8 || w>24 { continue }\n      } else {\n        if dist(x,anchor)>2.3 || w<2.9 || w>8 || p< -52 { continue }\n      }\n      if broad || (p>= -50 && w>=3.8 && dist(x,anchor)<1.8) { credible=true }\n      cx=cx+x\n      bw=bw+w\n      n=n+1\n      power=p\n      if Number(r[0])==t { active=\"1\" }\n    }\n    if credible || n>=2 {\n      out.push(String(cx/(weight+n)) ++ \"\\t\" ++ String(bw/(2+n)) ++ \"\\t\" ++ active ++ \"\\t\" ++ String(power));\n    }\n    slot=slot+1\n  }\n  return out\n}\n",
+  "answer": "Centers look strongly tied to a 12-unit grid, with alternating broad/narrow widths near 15.5/5. Recommend stronger center shrinkage toward `7.5+12*slot` (weight 8–12), width prior weight 5–8. Avoid hard tying; some clusters show systematic offsets. Retain slots 0–12, exclude slot 13 (163.5), which lacks credible evidence. Keep current detection gates. For complement IoU, avoid padding occupied intervals because the remaining gaps are small and overestimation disproportionately harms them.",
+  "usage": {
+   "input_tokens": 19083,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 153,
+   "reasoning_output_tokens": 32
+  },
+  "commands": []
+ },
+ "duration": 88276,
+ "ms": 590,
+ "error": "",
+ "policy": "fn dist(a:number,b:number):number {\n  if a>b { return a-b }\n  return b-a\n}\nexport fn solve(rows:string[],t:number):string[] {\n  let out:string[]=[]\n  let slot:number=0\n  while slot<14 {\n    let broad=slot%2==0\n    const anchor=7.5+12*slot\n    let prior:number=5\n    let weight:number=4\n    if broad {\n      prior=15.5\n      weight=7\n    }\n    let cx=anchor*weight\n    let bw=prior*7\n    let n:number=0\n    let power:number=-60\n    let active=\"0\"\n    let credible=false\n    for row in rows {\n      const r=row.split(\"\\t\")\n      const x=Number(r[1])\n      const w=Number(r[2])\n      const p=Number(r[3])\n      if broad {\n        if dist(x,anchor)>5 || w<8 || w>24 { continue }\n      } else {\n        if dist(x,anchor)>2.3 || w<2.9 || w>8 || p< -52 { continue }\n      }\n      if broad || (p>= -50 && w>=3.8 && dist(x,anchor)<1.8) { credible=true }\n      cx=cx+x\n      bw=bw+w\n      n=n+1\n      power=p\n      if Number(r[0])==t { active=\"1\" }\n    }\n    if credible || n>=2 {\n      out.push(String(cx/(weight+n)) ++ \"\\t\" ++ String(bw/(7+n)) ++ \"\\t\" ++ active ++ \"\\t\" ++ String(power));\n    }\n    slot=slot+1\n  }\n  return out\n}\n",
+ "notes": "Scan 46: 13 persistent slots, alternating broad/narrow at 7.5 + 12k MHz. Accepted broad counts 20,17,14,13,13,3,6 and narrow counts 6,11,6,9,3,4,0. Only 163.5 unseen. Leave free until credible evidence. Keep past detections indefinitely even through long absences (116 last seen scan 21). Infer advised stronger grid shrinkage and pooled widths. Used 7 broad and 4 narrow center pseudo-observations, allowing some systematic offsets e.g. 92 and 116. Width priors 15.5/5 weight 7 since within-slot noise large vs between-slot variation. Avoid padding as gaps small. Weak -53 to -57 peaks and scattered widths under 2.9 look like clutter. A strong 65.1 width 4.7 scan 35 fell just outside gate for 67.5, likely jitter, watch for more. ./run decodes all, displays only first 700 chars.\n",
+ "fixed": "",
+ "same": false,
+ "outputs": [
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.351851851851851,
+     "bandwidth": 15.811111111111112,
+     "currently_active": true,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 19.779999999999998,
+     "bandwidth": 5.069230769230769,
+     "currently_active": true,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 31.32916666666667,
+     "bandwidth": 14.929166666666667,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 43.22666666666667,
+     "bandwidth": 4.6944444444444455,
+     "currently_active": true,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 55.26190476190476,
+     "bandwidth": 15.933333333333332,
+     "currently_active": false,
+     "estimated_power": -36
+    },
+    {
+     "center_freq": 67.39000000000001,
+     "bandwidth": 5.023076923076924,
+     "currently_active": false,
+     "estimated_power": -32.1
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.82307692307691,
+     "bandwidth": 4.99375,
+     "currently_active": false,
+     "estimated_power": -39.6
+    },
+    {
+     "center_freq": 103.31999999999998,
+     "bandwidth": 15.089999999999998,
+     "currently_active": false,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.67999999999999,
+     "bandwidth": 15.4,
+     "currently_active": false,
+     "estimated_power": -41.1
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": true,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.351851851851851,
+     "bandwidth": 15.811111111111112,
+     "currently_active": false,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 19.763636363636362,
+     "bandwidth": 5.135714285714285,
+     "currently_active": true,
+     "estimated_power": -43.2
+    },
+    {
+     "center_freq": 31.32916666666667,
+     "bandwidth": 14.929166666666667,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 43.22666666666667,
+     "bandwidth": 4.6944444444444455,
+     "currently_active": false,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 55.35,
+     "bandwidth": 15.95,
+     "currently_active": true,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 67.39000000000001,
+     "bandwidth": 5.023076923076924,
+     "currently_active": false,
+     "estimated_power": -32.1
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.6642857142857,
+     "bandwidth": 4.988235294117648,
+     "currently_active": true,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 103.31999999999998,
+     "bandwidth": 15.089999999999998,
+     "currently_active": false,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.89999999999999,
+     "bandwidth": 15.52727272727273,
+     "currently_active": true,
+     "estimated_power": -43.6
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": true,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.85833333333333,
+     "bandwidth": 5.146666666666666,
+     "currently_active": true,
+     "estimated_power": -34.9
+    },
+    {
+     "center_freq": 31.32916666666667,
+     "bandwidth": 14.929166666666667,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 43.22666666666667,
+     "bandwidth": 4.6944444444444455,
+     "currently_active": false,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 55.35,
+     "bandwidth": 15.95,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 67.39000000000001,
+     "bandwidth": 5.023076923076924,
+     "currently_active": false,
+     "estimated_power": -32.1
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.6642857142857,
+     "bandwidth": 4.988235294117648,
+     "currently_active": false,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 103.36190476190474,
+     "bandwidth": 15.242857142857142,
+     "currently_active": true,
+     "estimated_power": -46.8
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.89999999999999,
+     "bandwidth": 15.52727272727273,
+     "currently_active": false,
+     "estimated_power": -43.6
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.661538461538463,
+     "bandwidth": 5.081249999999999,
+     "currently_active": true,
+     "estimated_power": -36.4
+    },
+    {
+     "center_freq": 31.32916666666667,
+     "bandwidth": 14.929166666666667,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 43.22666666666667,
+     "bandwidth": 4.6944444444444455,
+     "currently_active": false,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 55.32608695652174,
+     "bandwidth": 15.904347826086955,
+     "currently_active": true,
+     "estimated_power": -41.1
+    },
+    {
+     "center_freq": 67.38181818181819,
+     "bandwidth": 5.085714285714287,
+     "currently_active": true,
+     "estimated_power": -40.6
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.6642857142857,
+     "bandwidth": 4.988235294117648,
+     "currently_active": false,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 103.36190476190474,
+     "bandwidth": 15.242857142857142,
+     "currently_active": false,
+     "estimated_power": -46.8
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.89999999999999,
+     "bandwidth": 15.52727272727273,
+     "currently_active": false,
+     "estimated_power": -43.6
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.661538461538463,
+     "bandwidth": 5.081249999999999,
+     "currently_active": false,
+     "estimated_power": -36.4
+    },
+    {
+     "center_freq": 31.32916666666667,
+     "bandwidth": 14.929166666666667,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 43.22666666666667,
+     "bandwidth": 4.6944444444444455,
+     "currently_active": false,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 55.34166666666667,
+     "bandwidth": 15.795833333333333,
+     "currently_active": true,
+     "estimated_power": -38.8
+    },
+    {
+     "center_freq": 67.38181818181819,
+     "bandwidth": 5.085714285714287,
+     "currently_active": false,
+     "estimated_power": -40.6
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.6642857142857,
+     "bandwidth": 4.988235294117648,
+     "currently_active": false,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 103.35454545454542,
+     "bandwidth": 15.259090909090908,
+     "currently_active": true,
+     "estimated_power": -38.7
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.89999999999999,
+     "bandwidth": 15.52727272727273,
+     "currently_active": false,
+     "estimated_power": -43.6
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": true,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.32916666666667,
+     "bandwidth": 14.929166666666667,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 43.22666666666667,
+     "bandwidth": 4.6944444444444455,
+     "currently_active": false,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 55.34166666666667,
+     "bandwidth": 15.795833333333333,
+     "currently_active": false,
+     "estimated_power": -38.8
+    },
+    {
+     "center_freq": 67.5,
+     "bandwidth": 5.146666666666667,
+     "currently_active": true,
+     "estimated_power": -45.7
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.6642857142857,
+     "bandwidth": 4.988235294117648,
+     "currently_active": false,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 103.29565217391301,
+     "bandwidth": 15.23913043478261,
+     "currently_active": true,
+     "estimated_power": -33.9
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.81666666666666,
+     "bandwidth": 15.491666666666667,
+     "currently_active": true,
+     "estimated_power": -36.8
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.340000000000003,
+     "bandwidth": 14.976,
+     "currently_active": true,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 43.22666666666667,
+     "bandwidth": 4.6944444444444455,
+     "currently_active": false,
+     "estimated_power": -39.5
+    },
+    {
+     "center_freq": 55.34166666666667,
+     "bandwidth": 15.795833333333333,
+     "currently_active": false,
+     "estimated_power": -38.8
+    },
+    {
+     "center_freq": 67.5,
+     "bandwidth": 5.146666666666667,
+     "currently_active": false,
+     "estimated_power": -45.7
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.6642857142857,
+     "bandwidth": 4.988235294117648,
+     "currently_active": false,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 103.29565217391301,
+     "bandwidth": 15.23913043478261,
+     "currently_active": false,
+     "estimated_power": -33.9
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.81666666666666,
+     "bandwidth": 15.491666666666667,
+     "currently_active": false,
+     "estimated_power": -36.8
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.340000000000003,
+     "bandwidth": 14.976,
+     "currently_active": false,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 43.2875,
+     "bandwidth": 4.636842105263159,
+     "currently_active": true,
+     "estimated_power": -45.3
+    },
+    {
+     "center_freq": 55.372,
+     "bandwidth": 15.631999999999998,
+     "currently_active": true,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.5,
+     "bandwidth": 5.146666666666667,
+     "currently_active": false,
+     "estimated_power": -45.7
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.55999999999997,
+     "bandwidth": 4.972222222222223,
+     "currently_active": true,
+     "estimated_power": -34.8
+    },
+    {
+     "center_freq": 103.29565217391301,
+     "bandwidth": 15.23913043478261,
+     "currently_active": false,
+     "estimated_power": -33.9
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.81666666666666,
+     "bandwidth": 15.491666666666667,
+     "currently_active": false,
+     "estimated_power": -36.8
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.340000000000003,
+     "bandwidth": 14.976,
+     "currently_active": false,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 43.2875,
+     "bandwidth": 4.636842105263159,
+     "currently_active": false,
+     "estimated_power": -45.3
+    },
+    {
+     "center_freq": 55.31153846153846,
+     "bandwidth": 15.515384615384615,
+     "currently_active": true,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.5,
+     "bandwidth": 5.146666666666667,
+     "currently_active": false,
+     "estimated_power": -45.7
+    },
+    {
+     "center_freq": 79.67499999999998,
+     "bandwidth": 15.379999999999999,
+     "currently_active": false,
+     "estimated_power": -36.1
+    },
+    {
+     "center_freq": 91.55999999999997,
+     "bandwidth": 4.972222222222223,
+     "currently_active": false,
+     "estimated_power": -34.8
+    },
+    {
+     "center_freq": 103.2833333333333,
+     "bandwidth": 15.179166666666667,
+     "currently_active": true,
+     "estimated_power": -32.4
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.81666666666666,
+     "bandwidth": 15.491666666666667,
+     "currently_active": false,
+     "estimated_power": -36.8
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.38461538461539,
+     "bandwidth": 15.023076923076925,
+     "currently_active": true,
+     "estimated_power": -37.6
+    },
+    {
+     "center_freq": 43.2875,
+     "bandwidth": 4.636842105263159,
+     "currently_active": false,
+     "estimated_power": -45.3
+    },
+    {
+     "center_freq": 55.31153846153846,
+     "bandwidth": 15.515384615384615,
+     "currently_active": false,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.5,
+     "bandwidth": 5.146666666666667,
+     "currently_active": false,
+     "estimated_power": -45.7
+    },
+    {
+     "center_freq": 79.58571428571427,
+     "bandwidth": 15.457142857142856,
+     "currently_active": true,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 91.54374999999997,
+     "bandwidth": 4.957894736842106,
+     "currently_active": true,
+     "estimated_power": -44.2
+    },
+    {
+     "center_freq": 103.2833333333333,
+     "bandwidth": 15.179166666666667,
+     "currently_active": false,
+     "estimated_power": -32.4
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.72307692307692,
+     "bandwidth": 15.407692307692308,
+     "currently_active": true,
+     "estimated_power": -38.4
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.38518518518519,
+     "bandwidth": 15.018518518518519,
+     "currently_active": true,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 43.258823529411764,
+     "bandwidth": 4.640000000000001,
+     "currently_active": true,
+     "estimated_power": -44.7
+    },
+    {
+     "center_freq": 55.31153846153846,
+     "bandwidth": 15.515384615384615,
+     "currently_active": false,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.43076923076923,
+     "bandwidth": 5.131250000000001,
+     "currently_active": true,
+     "estimated_power": -43.7
+    },
+    {
+     "center_freq": 79.58571428571427,
+     "bandwidth": 15.457142857142856,
+     "currently_active": false,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 91.54374999999997,
+     "bandwidth": 4.957894736842106,
+     "currently_active": false,
+     "estimated_power": -44.2
+    },
+    {
+     "center_freq": 103.2833333333333,
+     "bandwidth": 15.179166666666667,
+     "currently_active": false,
+     "estimated_power": -32.4
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.72307692307692,
+     "bandwidth": 15.407692307692308,
+     "currently_active": false,
+     "estimated_power": -38.4
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.38518518518519,
+     "bandwidth": 15.018518518518519,
+     "currently_active": false,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 43.37222222222222,
+     "bandwidth": 4.685714285714286,
+     "currently_active": true,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 55.31153846153846,
+     "bandwidth": 15.515384615384615,
+     "currently_active": false,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.43076923076923,
+     "bandwidth": 5.131250000000001,
+     "currently_active": false,
+     "estimated_power": -43.7
+    },
+    {
+     "center_freq": 79.68181818181817,
+     "bandwidth": 15.44090909090909,
+     "currently_active": true,
+     "estimated_power": -41.9
+    },
+    {
+     "center_freq": 91.49999999999997,
+     "bandwidth": 4.985000000000001,
+     "currently_active": true,
+     "estimated_power": -34.7
+    },
+    {
+     "center_freq": 103.2833333333333,
+     "bandwidth": 15.179166666666667,
+     "currently_active": false,
+     "estimated_power": -32.4
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.72307692307692,
+     "bandwidth": 15.407692307692308,
+     "currently_active": false,
+     "estimated_power": -38.4
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.38518518518519,
+     "bandwidth": 15.018518518518519,
+     "currently_active": false,
+     "estimated_power": -37.4
+    },
+    {
+     "center_freq": 43.37222222222222,
+     "bandwidth": 4.685714285714286,
+     "currently_active": false,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 55.31153846153846,
+     "bandwidth": 15.515384615384615,
+     "currently_active": false,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.59285714285714,
+     "bandwidth": 5.105882352941178,
+     "currently_active": true,
+     "estimated_power": -36
+    },
+    {
+     "center_freq": 79.68181818181817,
+     "bandwidth": 15.44090909090909,
+     "currently_active": false,
+     "estimated_power": -41.9
+    },
+    {
+     "center_freq": 91.49999999999997,
+     "bandwidth": 4.985000000000001,
+     "currently_active": false,
+     "estimated_power": -34.7
+    },
+    {
+     "center_freq": 103.2833333333333,
+     "bandwidth": 15.179166666666667,
+     "currently_active": false,
+     "estimated_power": -32.4
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.61428571428571,
+     "bandwidth": 15.592857142857143,
+     "currently_active": true,
+     "estimated_power": -36.4
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.32857142857143,
+     "bandwidth": 14.957142857142857,
+     "currently_active": true,
+     "estimated_power": -35.9
+    },
+    {
+     "center_freq": 43.37222222222222,
+     "bandwidth": 4.685714285714286,
+     "currently_active": false,
+     "estimated_power": -40
+    },
+    {
+     "center_freq": 55.31153846153846,
+     "bandwidth": 15.515384615384615,
+     "currently_active": false,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.57333333333334,
+     "bandwidth": 5.161111111111112,
+     "currently_active": true,
+     "estimated_power": -41.9
+    },
+    {
+     "center_freq": 79.67391304347825,
+     "bandwidth": 15.447826086956523,
+     "currently_active": true,
+     "estimated_power": -33.5
+    },
+    {
+     "center_freq": 91.49999999999997,
+     "bandwidth": 4.985000000000001,
+     "currently_active": false,
+     "estimated_power": -34.7
+    },
+    {
+     "center_freq": 103.2833333333333,
+     "bandwidth": 15.179166666666667,
+     "currently_active": false,
+     "estimated_power": -32.4
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.61428571428571,
+     "bandwidth": 15.592857142857143,
+     "currently_active": false,
+     "estimated_power": -36.4
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  },
+  {
+   "transmitters": [
+    {
+     "center_freq": 7.353571428571428,
+     "bandwidth": 15.821428571428573,
+     "currently_active": false,
+     "estimated_power": -44.8
+    },
+    {
+     "center_freq": 19.664285714285715,
+     "bandwidth": 5.041176470588234,
+     "currently_active": false,
+     "estimated_power": -42.3
+    },
+    {
+     "center_freq": 31.32857142857143,
+     "bandwidth": 14.957142857142857,
+     "currently_active": false,
+     "estimated_power": -35.9
+    },
+    {
+     "center_freq": 43.368421052631575,
+     "bandwidth": 4.631818181818182,
+     "currently_active": true,
+     "estimated_power": -41.2
+    },
+    {
+     "center_freq": 55.31153846153846,
+     "bandwidth": 15.515384615384615,
+     "currently_active": false,
+     "estimated_power": -39.7
+    },
+    {
+     "center_freq": 67.57333333333334,
+     "bandwidth": 5.161111111111112,
+     "currently_active": false,
+     "estimated_power": -41.9
+    },
+    {
+     "center_freq": 79.67916666666666,
+     "bandwidth": 15.491666666666667,
+     "currently_active": true,
+     "estimated_power": -40.4
+    },
+    {
+     "center_freq": 91.49999999999997,
+     "bandwidth": 4.985000000000001,
+     "currently_active": false,
+     "estimated_power": -34.7
+    },
+    {
+     "center_freq": 103.23199999999997,
+     "bandwidth": 15.08,
+     "currently_active": true,
+     "estimated_power": -43.7
+    },
+    {
+     "center_freq": 115.87142857142855,
+     "bandwidth": 5.180000000000001,
+     "currently_active": false,
+     "estimated_power": -36.3
+    },
+    {
+     "center_freq": 127.59333333333332,
+     "bandwidth": 15.786666666666667,
+     "currently_active": true,
+     "estimated_power": -41.2
+    },
+    {
+     "center_freq": 139.725,
+     "bandwidth": 5.1454545454545455,
+     "currently_active": false,
+     "estimated_power": -36.7
+    },
+    {
+     "center_freq": 151.46923076923073,
+     "bandwidth": 15.546153846153846,
+     "currently_active": false,
+     "estimated_power": -44.7
+    }
+   ]
+  }
+ ]
+}

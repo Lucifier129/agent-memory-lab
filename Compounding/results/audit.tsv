@@ -1,0 +1,65 @@
+id	loadedLade	retainedLade	calledPriorFunctions	invocations	queryBytes	textBytes	moduleBytes	stdoutBytes	failedCommands	retryWarnings
+buildB				0	0	6018	0	41923	0	0
+B1P				0	0	6402	0	2370	0	0
+B1T				0	0	6411	0	2731	0	0
+B2P		window.lade		2	307	7118	688	6191	0	0
+B2T				0	0	6363	0	5458	0	0
+B2F				2	602	5991	0	4198	0	0
+B3P	window.lade	window.lade	followingIds	2	421	7787	688	4038	0	0
+B3T				0	0	6363	0	6746	0	0
+B4P	window.lade	window.lade		1	328	8035	1120	3381	0	0
+B4T				0	0	6667	0	4565	0	0
+B4F				0	0	6399	0	3546	0	0
+B5P	window.lade	window.lade		0	0	8035	1120	7067	0	0
+B5T				0	0	6667	0	6677	0	0
+B6P	window.lade	window.lade	followingIds	1	294	8035	1120	5456	0	0
+B6T				2	648	6667	0	2445	0	0
+B7P	window.lade	window.lade	followingIds	2	406	8728	1120	11381	0	0
+B7T				0	0	6667	0	4760	0	0
+B7F				1	546	6193	0	8241	0	0
+B7D		window.lade		2	526	8930	551	5462	0	0
+B8P	window.lade	window.lade	followingIds	1	428	8750	1120	22718	1	0
+B8T				1	742	6962	0	5610	0	0
+B8F				0	569	6504	0	4112	1	0
+B9P	window.lade	window.lade	followingIds	1	428	8750	1120	6401	0	0
+B9T				1	550	6962	0	5143	0	0
+B9F				1	566	6071	0	4924	0	0
+B10P	window.lade	window.lade	followingIds	1	428	8750	1120	6305	0	0
+B10T				2	560	7316	0	8693	0	0
+B10F				2	585	6455	0	2656	0	0
+B10D		window.lade		1	428	9166	643	3810	0	0
+B11P	window.lade	window.lade		1	291	9069	1571	4698	0	0
+B11T				1	510	7316	0	3762	0	0
+B11F				1	544	6015	0	4321	1	0
+buildC				0	0	6133	0	58187	0	0
+C1P		lib.lade		0	616	5914	511	7397	1	0
+C1T				2	622	6558	0	12523	1	0
+C2P	lib.lade	lib.lade		1	412	6214	782	5417	0	0
+C2T				0	0	6430	0	4960	0	0
+C2F				0	0	5969	0	6089	0	0
+C3P	lib.lade	lib.lade	sameBlock	1	483	6214	782	8763	0	0
+C3T				0	0	6430	0	5328	1	0
+C4P	lib.lade	lib.lade		1	438	6469	962	7879	0	0
+C4T				1	633	6730	0	5649	0	0
+C4F				1	564	6156	0	3585	0	0
+C5P	lib.lade	lib.lade	sameBlock	1	502	6469	962	8821	0	0
+C5T				0	0	6730	0	1713	0	0
+C6P	lib.lade	lib.lade	followingExcept	1	403	6469	962	8139	0	0
+C6T				1	553	6730	0	5753	0	0
+C7P	lib.lade	lib.lade	followingExcept	1	341	6469	962	10029	0	0
+C7T				1	555	7143	0	8448	1	0
+C7F				1	633	6172	0	6632	1	0
+C7D		lib.lade		1	430	6620	656	6386	1	0
+C8P	lib.lade	lib.lade	followingExcept	1	340	6469	962	10473	0	0
+C8T				1	533	7143	0	8970	0	0
+C8F				0	0	6119	0	7286	0	0
+C9P	lib.lade	lib.lade	followingExcept	1	383	6469	962	9276	0	0
+C9T				2	590	7629	0	6838	1	0
+C9F				3	802	6177	0	8802	0	0
+C10P	lib.lade	lib.lade	followingExcept	1	343	6469	962	11033	0	0
+C10T				1	584	7236	0	4952	0	0
+C10F				1	532	6577	0	4443	0	0
+C10D		lib.lade		1	446	6555	645	7748	1	0
+C11P	lib.lade	lib.lade		1	363	6725	1269	7693	0	0
+C11T				1	531	7586	0	4562	0	0
+C11F				1	529	6112	0	4843	0	0

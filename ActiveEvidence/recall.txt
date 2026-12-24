@@ -1,0 +1,3 @@
+你在为会持续查证《西游记》原始引语的 Agent 编写跨题记忆工具。已见案例和原文见 past.json。每张新卡给出同书一组提到 name 的块和若干区间命中数，要消除所有歧义，精确恢复各块是否含有 name ++ "道：「"。每次翻开一个未知块花一份成本。新题可能区间部分重叠，也可能改查另一称谓。请自己设计并实现尽可能减少未来原文查询的记忆复用算法，让已经可靠解决的信息不必再问。只新建 recall.lade，不联网、不越出本目录、不委派。不读未来测试。接口如下
+export fn recall(book:string,name:string,ids:string[],history:string[]):string[]
+返回与 ids 对齐的字符串数组，每格 "1"、"0" 或 "?"，必须有依据，禁止猜测。history 每行一条已成功恢复到唯一索引的历史题的一个块，字段 Tab 分隔，依次为带底本版本的书号、当时检索的称谓、块号、已证实的真值（0 或 1）、该块原文（不含编号，如果这块当时没有直接读过则为空串）。不同书号的块不可互用。只在单个块中按原字面判断，不能跨块，笑道不算道。原文不含 Tab。可阅读 policy.lade 参考语法。Lade 支持 let、const、for x in xs、while、if、else、return、s.includes(t)、s.split("\t")、s.slice(i,j)、xs.push(x)，字符串拼接用 ++。使用 ./ladec recall.lade --check 检查。最后只回答 OK。

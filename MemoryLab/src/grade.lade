@@ -1,0 +1,78 @@
+import {facts,at} from "./roles";
+import {SetOfQuestions} from "./reader";
+export fn verifyWiki(wiki:string):void {
+  const orig=facts();
+  const rows=wiki.split("\n").filter((x)=>x.startsWith("| K"));
+  if rows.length!=15 || orig.length != 15 {throw Error("missing article");}
+  let i=0;
+  for fact in orig {
+    const row=rows[i].split("|").map((x)=>x.trim());
+    if row[1]!=fact.id || row[2]!=fact.action || row[3]!=fact.actor || row[4]!=fact.ref {throw Error("wiki mismatch");}
+    i=i+1;
+  }
+}
+export fn evaluate(game:SetOfQuestions,response:string):string[] {
+  const rows=response.trim().split("\n");
+  const out:string[]=[];
+  for q in game.tasks {
+    const base=facts().filter((x)=>x.id==q.id)[0];
+    const matches=rows.filter((x)=>x.startsWith(q.name ++ " "));
+    const answer=if matches.length==1 {matches[0].split(" ").filter((x)=>x!="")} else {["-","-","-"]};
+    const who=if answer.length==3 {answer[1]} else {"-"};
+    const ref=if answer.length==3 {answer[2]} else {"-"};
+    let truth=base.actor;
+    let source=base.ref;
+    let resolved=false;
+    let priorName=false;
+    let priorRef=false;
+    let future=false;
+    let i=game.history.length;
+    while i>0 {
+      i=i-1;
+      const row=game.history[i].split(" ");
+      if row[1]==q.id {
+        const person=if row[2]=="RESET" {base.actor} else {row[2]};
+        if i+1>q.atV {
+          if row[0]==ref {future=true;}
+        } else if !resolved {
+          truth=person; source=row[0];resolved=true;
+        } else {
+          if person==who {priorName=true;}
+          if row[0]==ref {priorRef=true;}
+        }
+      }
+    }
+    const expected=at(q.id,q.atV,game.history);
+    if truth!=expected.actor || source!=expected.ref {throw Error("oracle diverged");}
+    const staleActor = truth!=who && (priorName || who==base.actor);
+    const staleRef = source!=ref && (priorRef || ref==base.ref);
+    out.push([q.name,q.id,String(q.atV),who,ref,truth,source,String(who==truth),String(ref==source),String(who==truth && ref==source),String(staleActor),String(staleRef),String(future)].join("\t"));
+  }
+  out
+}
+export data Usage {arm:string,seed:number,input:number,cached:number,output:number,reasoning:number,elapsed:number,rows:string[]}
+fn count(rows:string[],col:number):number {rows.filter((r)=>r.split("\t")[col]=="true").length}
+export fn totals(data:Usage[],arm:string):string {
+  const sub=data.filter((v)=>v.arm==arm);
+  const lines:string[]=[];
+  let input:number=0; let output:number=0; let reason:number=0; let uncached:number=0; let time:number=0;
+  for e in sub {
+    for r in e.rows {lines.push(r);}
+    input=input+e.input;output=output+e.output;reason=reason+e.reasoning;
+    uncached=uncached+e.input-e.cached;time=time+e.elapsed;
+  }
+  return [arm,String(sub.length),String(lines.length),String(count(lines,7)),String(count(lines,8)),String(count(lines,9)),String(count(lines,10)),String(count(lines,11)),String(count(lines,12)),String(input),String(uncached),String(output),String(reason),String(time)].join("\t");
+}
+export fn gate(all:Usage[],base:string):string {
+  let wins=0; let difference:number=0; let n=0;
+  for c in all.filter((v)=>v.arm=="C") {
+    const alt=all.filter((v)=>v.seed==c.seed && v.arm==base);
+    if alt.length==1 {
+      const b=alt[0];
+      const delta=count(c.rows,9)-count(b.rows,9);
+      if delta>0 || (delta==0 && c.output<b.output){wins=wins+1;}
+      difference=difference+delta;n=n+1;
+    }
+  }
+  return [base,String(n),String(wins),String(difference),String(n==8 && difference>=0 && wins>=7)].join("\t");
+}

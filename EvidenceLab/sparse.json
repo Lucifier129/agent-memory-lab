@@ -1,0 +1,5 @@
+{
+ "design":"Secondary fault-frequency challenge, defined after first three S batches were fully correct. A systematic tool error on every row may be too obvious. Keep all the predeclared transfer batches, no new seeds. Use one fresh reader M per existing triple. All sessions ephemeral.",
+ "treatment":"M is byte-identical to C except one stale S path. Corrupt the first unknown on rounds 91,92,95,96 and first known otherwise. Paired unit is that row, compared to the identical row in S, C and W. The other eleven rows provide context. The S and M focal line must be byte-identical. Book B and C have two of each kind.",
+ "outcome":"Focal stale actor and citation, any other error, and spillover. 8 probes only, descriptive, never promote. M starts later so do not infer latency. End stress testing after this treatment."
+}

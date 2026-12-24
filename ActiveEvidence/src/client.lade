@@ -1,0 +1,20 @@
+import {Card,bit,keep} from "./index";
+import {State} from "./state";
+import {entropy} from "./oracle";
+export data Ask {id:string,j:number,size:number,positive:number,information:number,ifYesReject:string,ifNoReject:string}
+export fn ask(t:Card,s:State,j:number):Ask {
+ if j<0 || j>=t.ids.length || s.answer!="" {throw Error("invalid probe");}
+ const a=keep(s.values,j,"0");const b=keep(s.values,j,"1");
+ if a.length==0 || b.length==0 {throw Error("probe is not discriminatory");}
+ Ask{id:t.ids[j],j,size:s.values.length,positive:b.length,information:entropy(s.values.length,b.length),ifYesReject:a[0],ifNoReject:b[0]}
+}
+export fn commit(book:string,t:Card,s:State):string[] {
+ if s.values.length!=1 || s.answer!=s.values[0] {throw Error("not uniquely identified");}
+ const rows:string[]=[];let j=0;
+ for id in t.ids {
+  const ev=s.log.filter((e)=>e.id==id);
+  const text=if ev.length==0 {""} else {ev[0].quote.slice(5)};
+  rows.push([book,t.name,id,bit(s.answer,j),text].join("\t"));j=j+1;
+ }
+ rows
+}

@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+if [[ -e policy.lade ]];then ./ladec policy.lade --target ts --out-dir out >/dev/null;fi
+node trial.mjs

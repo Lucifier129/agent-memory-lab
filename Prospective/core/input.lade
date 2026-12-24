@@ -1,0 +1,25 @@
+export fn rows(prompts:string[]):string[] {
+ const out:string[]=[];let scan=0;
+ for p in prompts {
+  scan=scan+1;
+  for s in p.split("\n") {
+   if s.includes(" | freq: ") && s.includes(" | width: ") {
+    const f=s.split(" | freq: ")[1].split(" MHz")[0];
+    const w=s.split(" | width: ")[1].split(" MHz")[0];
+    const power=s.split(" | power: ")[1].split(" dBm")[0];
+    out.push([String(scan),f,w,power].join("\t"));
+   }
+  }
+ }
+ out
+}
+export data Entry { center_freq:number, bandwidth:number, currently_active:boolean, estimated_power:number }
+export fn decode(lines:string[]):Entry[] {
+ const out:Entry[]=[];
+ for s in lines {
+  const f=s.split("\t");
+  if f.length!=4 || !(f[2]=="1" || f[2]=="0") || !(Math.abs(Number(f[0]))<100000 && Math.abs(Number(f[1]))<100000 && Math.abs(Number(f[3]))<100000) {throw Error("need tab separated center width 1/0 power");}
+  out.push(Entry{center_freq:Number(f[0]),bandwidth:Number(f[1]),currently_active:f[2]=="1",estimated_power:Number(f[3])});
+ }
+ out
+}

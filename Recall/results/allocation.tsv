@@ -1,0 +1,7 @@
+i	leaf	Mok	Tok	Mout	Tout	reward	next
+1	small local	true	true	122	661	0.6630862329803329	large broad
+2	large broad	true	true	131	635	0.658740157480315	small broad
+3	small broad	true	true	178	577	0.6383015597920277	large local
+4	large local	true	true	128	623	0.658908507223114	large local
+5	large local	true	true	129	622	0.6585209003215434	small local
+6	small local	true	true	158	594	0.6468013468013468	large broad

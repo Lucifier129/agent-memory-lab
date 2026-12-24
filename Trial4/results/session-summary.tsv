@@ -1,0 +1,4 @@
+mode	checks	reused	reuse_percent	missed	wrong	index_ms	updates_ms	total_ms
+F	3145728	0	0	0	0	0	426.73	426.73
+K	153392	2992336	95.12	0	0	0	15.508	15.508
+D	147696	2998032	95.3	0	0	3.034	29.545	31.722

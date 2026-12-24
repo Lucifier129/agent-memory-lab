@@ -1,0 +1,50 @@
+export data Roll {leaf:string,reward:number}
+export fn mark(answer:string):string[] {
+ answer.trim().split("\n").map((s)=>s.trim().split("\t").join(" ").split(" ").filter((x)=>x!="").join(" ")).filter((s)=>s!="" && !s.startsWith("```"))
+}
+export fn score(answer:string,key:string[]):number {
+ const rows=mark(answer);
+ if rows.length!=5 {return 0;}
+ let n=0;let i=0;
+ for gold in key {if gold==rows[i] {n=n+1;} i=i+1;}
+ n
+}
+export fn update(leaf:string,ok:number[],out:number[]):Roll {
+ const best=Math.min(out[1],out[2]);
+ const acc=ok[0]-Math.max(ok[1],ok[2]);
+ Roll{leaf,reward:0.5+0.30*acc/5+0.20*(best-out[0])/Math.max(best,out[0])}
+}
+fn mean(xs:Roll[]):number {
+ let s:number=0;
+ for x in xs {s=s+x.reward;}
+ s/Math.max(1,xs.length)
+}
+fn ucb(xs:Roll[],parent:number):number {
+ if xs.length==0 {return 100;}
+ mean(xs)+0.32*Math.sqrt(Math.log(parent)/xs.length)
+}
+export fn select(xs:Roll[],leaves:string[]):string {
+ if xs.length<4 {return leaves[xs.length];}
+ const f=xs.filter((x)=>x.leaf.startsWith("fork"));
+ const c=xs.filter((x)=>x.leaf.startsWith("chain"));
+ const family=if xs.length==6 {""} else if ucb(f,xs.length)>=ucb(c,xs.length) {"fork"} else {"chain"};
+ const active=xs.filter((x)=>x.leaf.startsWith(family));
+ let best:number=-1;let name="";
+ for l in leaves {
+  if l.startsWith(family) {
+   const matches=active.filter((x)=>x.leaf==l);
+   const v=if xs.length==6 {mean(matches)} else {ucb(matches,active.length)};
+   if v>best {best=v;name=l;}
+  }
+ }
+ name
+}
+export fn tree(xs:Roll[],leaves:string[]):string[] {
+ const rows:string[]=[];
+ for l in ["fork","chain"].concat(leaves) {
+  const subset=xs.filter((x)=>x.leaf.startsWith(l));
+  const parent=if l.includes(" ") {xs.filter((x)=>x.leaf.startsWith(l.split(" ")[0])).length} else {xs.length};
+  rows.push([String(xs.length),l,String(subset.length),String(mean(subset)),String(ucb(subset,parent)),select(xs,leaves)].join("\t"));
+ }
+ rows
+}

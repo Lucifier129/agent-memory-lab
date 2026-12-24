@@ -1,0 +1,39 @@
+{
+  "id": "34rankT",
+  "book": "C",
+  "leaf": "rank",
+  "prompt": "你是《西游记》原文校勘 Agent。当前唯一语料 source.txt，连续编号 B 块一行一个。wiki.md 是原书索引，mem/index.md 是之前研究者为你留下的方法或工具说明，可能不完备。自由检查、复用、组合已有能力或自行编写临时程序，按需调用工具任意次，正确优先并节省成本。仅用当前目录，不联网、不读目录外、不委派、不询问用户。不能改动 source.txt、wiki.md、mem 或已有工具。可使用 rg、grep、sed、paste、sort、uniq 等检索组合。写程序请用 Lade。若有 mem/cli.lade，可按说明 ./ask 参数... 直接执行。如需新程序，在当前目录写 q.lade 并调用 ./run 参数...，自动编译 q.lade 和 mem/*.lade，可 import {函数名} from \"./mem/文件名\";。示例\nexport fn main(raw:string,args:string[]):string {\n  const ids:string[]=[];\n  for row in raw.trim().split(\"\\n\") {if row.includes(args[0]) {ids.push(row.slice(0,4));}}\n  ids.join(\" \")\n}\n支持 let、const、while、for x in xs、if、else、return、Number(s)、String(n)、s.includes(t)、s.slice(0,4)、xs.length、xs.push(v)、xs.filter((x)=>x!=\"\")、xs.join(\",\")，字符串拼接 ++。没有正则或传统 for，match 是保留字。临时内容不会保留。\n\n检索闭区间 B011 至 B172。以下五行各是一个独立问题，各列按 A B C D E 顺序（用到几列就给几列）。每列用 | 分隔可选原文字面子串，命中任意一个即满足该列。不扩展别名、不跨行拼字、不匹配编号。\n先把命中 A 的所有块取偶位。再保留其中不命中 C 且后2块至少有一块命中 B 的块为起点。 偶位指在整个给定区间内按块号递增排成的匹配列表中取第2、4、6……项，并非按块号奇偶。先后步骤严格按上述顺序。\n后 k 块指严格后面的第 1 到第 k 块，不能越出区间，空块也计距离。每个起点最多计一次。所有限制均针对同一行词组。只输出五行，按题序每行三个字段，起点块数、首个起点块号、最后起点块号。块号格式 B001，零命中填 0 - -，禁止其他说明。\n妖精|妖怪|妖王|妖魔 見|看 行者|大聖|悟空|猴王\n水|雨|海 道|說 火|煙|風\n菩薩|觀音 妖精|妖怪|妖王|妖魔 沙僧|沙和尚\n山|洞 妖精|妖怪|妖王|妖魔 叫|喊|問\n三藏|唐僧|長老 水|雨|海 妖精|妖怪|妖王|妖魔\n",
+  "answer": "8 B026 B132\n11 B050 B166\n12 B104 B171\n12 B030 B164\n3 B059 B086",
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc \"sed -n '11p;172p' source.txt | cut -c1-90; head -c 600 mem/index.md; ls\"",
+      "aggregated_output": "B011 話分兩頭。卻說紅光裏，真是個妖精。他數年前聞得人講：東土唐僧往西天取經，乃是金蟬長老轉生，十世修行的好人，有人吃他一塊肉，延生長壽，與天地同休。他朝朝在山間等候，不期今日\nB172 戒行麼？」妖王點頭滴淚道：「若饒性命，願受戒行。」菩薩道：「你可入我門麼？」妖王道：「果饒性命，願入法門。」菩薩道：「既如此，我與你摩頂受戒。」就袖中取出一把金剃頭刀兒，\n# 按块查原文\n\n每次只认当次 `source.txt`。少量同块题直接筛行，多行组合题建议把题表一次粘进临时 Lade 查询，先求每项的有序块号集合，再按题意输出集合或统计。本文的例子只演示方法，块号不能沿用。\n\n## 先定闭区间\n\n- `head -1 source.txt; tail -1 source.txt; rg -n '^B[0-9]+ *$' source.txt` 看首尾、空块。B001 起连续时，第 n 行就是第 n 块。B008 去前缀转十进制 8，输出用原编号。空正文仍占一个位置。\n- 情节描述可能是简体意译。各挑一两个稀有动作或物件，例ask\nladec\nmem\nrun\nsource.txt\nwiki.md\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc \"cat > q.lade <<'EOF'\nfn hit(row:string, words:string):boolean {\n for w in words.split(\\\"|\\\") { if row.slice(4).includes(w) {return true;} }\n false\n}\nexport fn main(raw:string,args:string[]):string {\n const rows=raw.split(\\\"\\\\n\\\");\n const out:string[]=[];\n for query in args {\n const t=query.split(\\\" \\\");\n let even=false;\n let i=10;\n const ids:string[]=[];\n while i<172 {\n if hit(rows[i],t[0]) {\n if even && \"'!hit(rows[i],t[2]) && ((i<171 && hit(rows[i+1],t[1])) || (i<170 && hit(rows[i+2],t[1]))) {ids.push(rows[i].slice(0,4));}\n even=!even;\n }\n i=i+1;\n }\n out.push(String(ids.length) ++ \" \" ++ ids.join(\" \"));\n }\n out.join(\"'\"\\\\n\\\")\n}\nEOF\n./run '妖精|妖怪|妖王|妖魔 見|看 行者|大聖|悟空|猴王' '水|雨|海 道|說 火|煙|風' '菩薩|觀音 妖精|妖怪|妖王|妖魔 沙僧|沙和尚' '山|洞 妖精|妖怪|妖王|妖魔 叫|喊|問' '三藏|唐僧|長老 水|雨|海 妖精|妖怪|妖王|妖魔'\"",
+      "aggregated_output": "8 B026 B032 B044 B071 B104 B106 B108 B132\n11 B050 B052 B098 B100 B118 B140 B145 B153 B157 B159 B166\n12 B104 B107 B109 B146 B148 B150 B157 B159 B161 B167 B169 B171\n12 B030 B061 B067 B072 B075 B092 B107 B114 B121 B126 B140 B164\n3 B059 B061 B086\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "usage": {
+    "input_tokens": 53633,
+    "cached_input_tokens": 35256,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 458,
+    "reasoning_output_tokens": 0
+  },
+  "start": 1798033899530,
+  "end": 1798033940826,
+  "warnings": 0,
+  "query": "fn hit(row:string, words:string):boolean {\n for w in words.split(\"|\") { if row.slice(4).includes(w) {return true;} }\n false\n}\nexport fn main(raw:string,args:string[]):string {\n const rows=raw.split(\"\\n\");\n const out:string[]=[];\n for query in args {\n const t=query.split(\" \");\n let even=false;\n let i=10;\n const ids:string[]=[];\n while i<172 {\n if hit(rows[i],t[0]) {\n if even && !hit(rows[i],t[2]) && ((i<171 && hit(rows[i+1],t[1])) || (i<170 && hit(rows[i+2],t[1]))) {ids.push(rows[i].slice(0,4));}\n even=!even;\n }\n i=i+1;\n }\n out.push(String(ids.length) ++ \" \" ++ ids.join(\" \"));\n }\n out.join(\"\\n\")\n}\n",
+  "mem": {
+    "index.md": "# 按块查原文\n\n每次只认当次 `source.txt`。少量同块题直接筛行，多行组合题建议把题表一次粘进临时 Lade 查询，先求每项的有序块号集合，再按题意输出集合或统计。本文的例子只演示方法，块号不能沿用。\n\n## 先定闭区间\n\n- `head -1 source.txt; tail -1 source.txt; rg -n '^B[0-9]+ *$' source.txt` 看首尾、空块。B001 起连续时，第 n 行就是第 n 块。B008 去前缀转十进制 8，输出用原编号。空正文仍占一个位置。\n- 情节描述可能是简体意译。各挑一两个稀有动作或物件，例如 `rg -n -F -e 橫擔 -e 剖開 -e 松林 source.txt`。无果就缩短词、换繁简异体、分开搜。人物可试行者／悟空／大聖、八戒／獃子、唐僧／三藏／長老。用 `sed -n '7,11p' source.txt` 读候选及前后文，核对谁做了什么，区分预告、实际发生和复述。跨行时查关键动作落点。\n- **统计时只用题给字形**。去掉编号及分隔空格，正文含标题、标点、引语。默认不跨块拼接，不转繁简。先截区间，再看邻块。若给的是开区间，先调整端点。\n\n## 批量查询的最小设计\n\n临时 `q.lade` 用环境提供的 main(raw,args)。建议参数依次为左、右十进制号、模式、输出方式，之后每个带单引号的参数是一整项，譬如：\n\n    ./run 2 6 after2 stats '師父|師傅 見|看' '師父|師傅 見|看 去|來'\n\n大量题行也可整体作为一个引号内的多行参数，按换行拆。保留题序和重复项。每行先分列（制表符或空格，连续空格滤空），再把每列按字面竖线拆成候选词。若词内含空格只用制表符分列。缺列单独处理，空词绝不能传给 includes。单列就是单组任一词命中。\n\n记 A₀ 为本块含 A 组任一非空子串，B₊₁ 为下一块含 B。按题干选择条件，模式名只是临时约定。\n\n|模式|保留本块的条件|\n|---|---|\n|same|A₀ 且 B₀，如第三列是排除组再要求非 C₀|\n|after2|A₀ 且 (B₊₁ 或 B₊₂)，本块排除同上|\n|next|A₀ 且 B₀ 且 C₊₁|\n|before|A₀ 且 (B₋₁ 或 B₋₂)|\n|between|A₋₁ 且 B₀ 且 C₊₁|\n\n第三列也可能是本块必含组，按文字判断。只看后两块时，本块同时含 B 不妨碍后块另有 B。若要求后方同一块同时含 B、C，须在同一偏移检查两者。若要求后两块各自都命中，两个位置都必须存在。\n\n**伪代码**（按原题改条件即可）\n\n    行表 ← raw 按换行拆，忽略末尾无编号的空行，保留有编号的空块\n    对每个不同词组 G（少量题也可逐项重算）：\n        在 L 到 R 逐块检查正文，任一候选命中即停止该块的找词\n        按序存一串 1/0，或存按升序排列的命中编号\n    对每项：\n        结果 ← 空列表\n        对 i 从 L 到 R：\n            读 G 在 i+d 的标记，越界一律为假，区间内下标为 i+d-L\n            若本项整个条件成立，追加原行 i 的编号一次\n        集合模式输出结果中的所有编号\n        统计模式若结果为空输出 0 - -，否则输出长度、首项、末项\n\nLade 无字典时可用并行 string[] 保存组原文和等长标记串，线性查组名，取位用 slice(k,k+1)，先判越界。也可直接每项扫原行，B001 起时原行下标 i−1，编号 slice(0,4)，正文 slice(5)（仅限三位编号加一个空格）。每列只拆词一次。避免拿拼接后的编号串做模糊查找。\n\n**手算或复用集合**：后 1、2 块任一命中 B，就把区间内 B 的每个号分别减 1 和 2，合并去重，再与 A 交，减去本块排除集。查前块改为加。紧邻三列为 A ∩ B ∩ (C−1)。所有偏移按原编号算，不能先删空块或排除行再移位。\n\n例如区间 2–6，A={2,4,5,6}，B={2,6}，排除组={4,5,6}。同块为 {2,6}，后两块任一为 {4,5}，再排除则为空。上面两项示例对应这组输入时分别得到 `2 B004 B005` 和 `0 - -`。\n\n## 命令行独立复核\n\n同块两组必含、一组排除。删掉反选那段即可取消排除。下面假定词不会命中编号。\n\n    sed -n '2,74p' source.txt | rg -F -e 八戒 -e 獃子 | rg -F -e 去 -e 來 | rg -v -F -e 山 -e 嶺 | cut -d' ' -f1\n\n后 1 或 2 块任一命中，排除只看本块。zsh 下并排三列，起点逐次加一，终点不变，缺列补空。仅用于正文无制表符、词无正则特殊字符的情形。\n\n    paste <(sed -n '18,92p' source.txt) <(sed -n '19,92p' source.txt) <(sed -n '20,92p' source.txt) | rg '^[^\\t]*(師父|師傅)' | rg -v '^[^\\t]*(見|看)' | rg '\\t.*(三藏|唐僧|長老)' | cut -d' ' -f1\n\n改为紧邻三列时只并排前两列，第二个 rg 改正选本块 B，最后一个查下一块 C。末尾接 `| wc -l` 计块，或 `| paste -sd, -` 看全集。不要用命中词次数代替块数。\n\n交付前核对题行数、首末命中和零项。只查后方时 R 不可能入选，R−1 只能靠 R。一个本块有多个证据也只记一次，单命中首末相同。题目要求边界首行时单列 L、R 两个原编号，之后每项一行，TSV 用真实制表符，不附调试集合或围栏。\n\n## 按匹配名次取块\n\n每题独立，先截区间，再把指定阶段的命中块按原顺序编号为第 1、2、3…项。偶位可两两配对取右列，奇位取左列。下例假设词不会匹配编号，末对缺右项时删空行。\n\n    sed -n '8,60p' source.txt | rg -F -e 師父 -e 師傅 | cut -d' ' -f1 | paste - - | cut -f2 | sed '/^$/d'\n\n仅取偶位时，原列表有 n 项则得 floor(n/2) 项，首为原第 2 项，末为偶数长度时的末项或奇数长度时的倒数第二项。若先取 A 偶位再筛邻块，在每个 A 块翻转一次取舍状态，邻块筛掉起点也不回退。距离始终用原块号计算。\n"
+  }
+}

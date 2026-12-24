@@ -1,0 +1,7 @@
+// Flip only the reported boolean, leaving the claim's ground expression intact.
+export fn negateOutput(lean: string): string {
+  const parts = lean.split("#eval ");
+  const clause = parts[1].split("\n");
+  const literal = if clause[1].includes(" = true :=") { "false" } else { "true" };
+  parts[0] ++ "def exportedValue : Bool := " ++ literal ++ "\nexample : " ++ clause[0] ++ " = exportedValue := by decide +kernel\n"
+}

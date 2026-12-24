@@ -1,0 +1,90 @@
+export data Row {id:string,arm:string,i:number,book:string,worlds:number,left:number,known:number,reads:number,active:number,automatic:number,correct:number,calls:number,fail:number,input:number,uncached:number,output:number,ms:number}
+fn sum(xs:Row[],k:string):number {
+ let n:number=0;
+ for x in xs {
+  if k=="reads" {n=n+x.reads;}
+  if k=="active" {n=n+x.active;}
+  if k=="automatic" {n=n+x.automatic;}
+  if k=="correct" {n=n+x.correct;}
+  if k=="calls" {n=n+x.calls;}
+  if k=="fail" {n=n+x.fail;}
+  if k=="input" {n=n+x.input;}
+  if k=="uncached" {n=n+x.uncached;}
+  if k=="output" {n=n+x.output;}
+  if k=="ms" {n=n+x.ms;}
+ }
+ n
+}
+export fn totals(rows:Row[]):string[] {
+ const cols=["reads","active","automatic","correct","calls","fail","input","uncached","output","ms"];
+ const out=["group\tarm\tn\t" ++ cols.join("\t")];
+ for section in ["all","holdout","wave1","wave2","wave3","overlap","transfer","afterFirst","withSetup"] {
+  for a in ["train","reuse","T","1","3","6","W","all"] {
+   if (a=="train" || a=="reuse" || a=="all") && section!="all" {continue;}
+   const part=rows.filter((x)=>{
+     if section=="withSetup" && (a=="6" || a=="W") && (x.arm=="train" || (x.arm=="reuse" && a=="W")) {return true;}
+     if section!="all" && a=="W" && x.arm=="6" && x.i<=12 && (section=="wave1" || section=="holdout" || section=="withSetup") {return true;}
+     if a!="all" && x.arm!=a {return false;}
+     if section=="overlap" {return x.i>=13 && x.i<=16;}
+     if section=="transfer" {return x.i>=17;}
+     if section=="afterFirst" {return x.i>=13;}
+     if section=="wave1" {return x.i==11 || x.i==12;}
+     if section=="wave2" {return x.i==13 || x.i==14;}
+     if section=="wave3" {return x.i==15 || x.i==16;}
+     true
+   });
+   if part.length>0 {out.push([section,a,String(part.length),cols.map((k)=>String(sum(part,k))).join("\t")].join("\t"));}
+  }
+ }
+ out
+}
+export fn test(rows:Row[],first:number[]):string[] {
+ const out=["arm\tbaseline\tmeasure\tbase\tnew\twins\tsetup\tnetSaved\tpass"];
+ for comparison in ["6-first","6-1","6-T","W-6"] {
+  const a=comparison.split("-")[0];const b=comparison.split("-")[1];
+  const last=if a=="W" {16} else {18};
+  const lo=if a=="W" {13} else {11};
+  const x=rows.filter((r)=>r.arm==a && r.i>=lo && r.i<=last);
+  if x.length!=last-lo+1 {continue;}
+  const y=rows.filter((r)=>r.arm==b && r.i>=lo && r.i<=last);
+  if b!="first" && x.length!=y.length {continue;}
+  const actual=rows.filter((r)=>r.arm=="6" && r.i>=lo && r.i<=last);
+  const used=["B","C"].filter((book)=>sum(actual.filter((r)=>r.book==book),"automatic")>0).length==2;
+  for key in ["reads","output"] {
+   if b=="first" && key=="output" {continue;}
+   const prep=if key=="reads" || b=="first" {0} else {sum(rows.filter((r)=>if a=="W" {r.arm=="reuse"} else {r.arm=="train" && (b=="T" || r.i>=2)}),key)};
+   let total:number=0;let wins=0;let left:number=0;let right:number=0;
+   for r in x {
+    const old=if b=="first" {first[r.i-11]} else {sum(y.filter((z)=>z.i==r.i),key)};
+    const gain=old-sum([r],key);
+    total=total+old;
+    if gain>0 {wins=wins+1;}
+    if r.book=="B" {left=left+gain;} else {right=right+gain;}
+   }
+   const current=sum(x,key);const gap=total-current;
+   const mid=sum(rows.filter((r)=>r.arm=="3"),key);
+   const threshold=if a=="W" {25} else if b=="1" && key=="reads" {10} else {15};
+   const ok=sum(x,"correct")==x.length && gap*100>=threshold*total && gap-prep>0 && (if a=="W" {left>0 && right>0} else if b=="1" {wins>=6 && used && total>=mid && mid>=current} else {wins>=6 && left>0 && right>0});
+   out.push([a,b,key,String(total),String(current),String(wins),String(prep),String(gap-prep),String(ok)].join("\t"));
+  }
+ }
+ out
+}
+export fn breakdown(data:string[][]):string[] {
+ const out=["leaf\tstrategy\tcache\tfirst\tsecond\tthird\tchangedName\ttotal"];
+ for leaf in ["small light","large dense","small dense","large light"] {
+  for v in ["first","balanced","1","6"] {
+   for mode in ["none","raw","facts","both","last","firstCard"] {
+    const rs=data.filter((r)=>r[0]==leaf && r[4]==v && r[5]==mode);
+    let total:number=0;const cols=[leaf,v,mode];
+    for n in [11,13,15,17] {
+     let c:number=0;
+     for r in rs {if Number(r[1])==n || Number(r[1])==n+1 {c=c+Number(r[10]);}}
+     total=total+c;cols.push(String(c));
+    }
+    cols.push(String(total));out.push(cols.join("\t"));
+   }
+  }
+ }
+ out
+}

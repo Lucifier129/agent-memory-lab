@@ -1,0 +1,41 @@
+// Cross-check the prompt as rendered. Collect term postings and join from the
+// right endpoint backwards. The forward query generator scans from the left.
+fn postings(lines:string[],col:string):number[] {
+ const ids:number[]=[];
+ for token in col.split("|") {
+   let j=0;
+   for text in lines {
+     if text.slice(5).split(token).length>1 && !ids.includes(j) {ids.push(j);}
+     j=j+1;
+   }
+ }
+ ids
+}
+export fn check(raw:string,body:string,gold:string[]):boolean {
+ const nums=gold[0].split(" ");
+ const lines=raw.split("\n").slice(Number(nums[0].slice(1))-1,Number(nums[1].slice(1)));
+ const blocks=body.trim().split("\n");
+ const queries=blocks.slice(1,blocks.length-1);
+ const next=body.includes("第1或第2");const mix=body.includes("紧接着");const minus=body.includes("排除词组");
+ let i=1;
+ for row in queries {
+   const col=row.trim().split(" ");
+   const left=postings(lines,col[0]);const right=postings(lines,col[1]);
+   const third=if col.length==3 {postings(lines,col[2])} else {[]};
+   const eligible:number[]=[];
+   for j in right {
+     if next {eligible.push(j-1);eligible.push(j-2);} else {eligible.push(j);}
+   }
+   const chosen=left.filter((x)=>eligible.includes(x) && (!minus || !third.includes(x)) && (!mix || third.includes(x+1)));
+   const refs:string[]=[];
+   let k=0;
+   for block in lines {
+     if chosen.includes(k) {refs.push(block.slice(0,4));}
+     k=k+1;
+   }
+   const correct=if refs.length==0 {"0 - -"} else {[String(refs.length),refs[0],refs[refs.length-1]].join(" ")};
+   if gold[i]!=correct {return false;}
+   i=i+1;
+ }
+ i==gold.length
+}

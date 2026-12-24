@@ -1,0 +1,9 @@
+Checking Truncated (negative/Truncated.agda).
+negative/Truncated.agda:7.7-11: error: [UnequalTerms]
+The terms
+  []
+and
+  drop 1 ∷ rise 1 ∷ []
+are not equal at type List Act
+when checking that the expression root has type
+Cont (drop 1 ∷ rise 1 ∷ [])

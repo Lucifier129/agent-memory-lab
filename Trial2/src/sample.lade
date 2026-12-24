@@ -1,0 +1,49 @@
+import { origin, judge } from "./chain";
+data Seed { mut x: number }
+export fn sample(n: number): string[] {
+  const seed = Seed { x: n * 3947 + 104729 };
+  const rand = (m: number): number => {
+    seed.x = (seed.x * 48271) % 2147483647;
+    Math.floor(seed.x * m / 2147483647)
+  };
+  const rows: string[] = [];
+  const goals = ["X","X","X","X","A","A","A","B","B","Y","Y","Y"];
+  const stages = ["落地","查數","倒樹","復樹","會後"];
+  let tries = 0;
+  while rows.length < goals.length {
+    tries = tries + 1;
+    if tries > 50000 { throw Error("rejection"); }
+    const stage = stages[rand(5)];
+    const st = origin(stage);
+    let b = st.b;
+    let e = st.e;
+    const xs: string[] = [];
+    let bad = 0;
+    const length = 24;
+    while xs.length < length {
+      const rise = e > 0 && (b <= 0 || rand(100) < 50);
+      const max = if rise { e } else { b };
+      const pick = !rise && b + e > 13 && rand(6) == 0;
+      const k = 1 + rand(if pick { Math.min(3,max) } else { Math.min(11,max + 1) });
+      xs.push((if pick { "摘BS" } else { if rise { "復EB" } else { "落BE" } }) ++ String(k));
+      b = b + (if rise { k } else { 0 - k });
+      if !pick { e = e + (if rise { 0 - k } else { k }); }
+      if b < 0 || e < 0 { bad = bad + 1; }
+    }
+    if b >= 1 && e >= 1 && bad <= 1 {
+      const f = if rand(2) == 0 { "落BE" ++ String(1 + rand(12)) } else { "復EB" ++ String(1 + rand(12)) };
+      const g = ["落BE","復EB","摘BS"][rand(3)] ++ String(1 + rand(12));
+      const row = [stage,xs.join(" "),f,g].join("\t");
+      if judge("0\t" ++ row) == goals[rows.length] { rows.push(row); }
+    }
+  }
+  let i = rows.length;
+  while i > 1 {
+    const j = rand(i);
+    i = i - 1;
+    const tmp = rows[i]; rows[i] = rows[j]; rows[j] = tmp;
+  }
+  const out: string[] = [];
+  for row in rows { out.push("D" ++ String(101 + out.length) ++ "\t" ++ row); }
+  out
+}

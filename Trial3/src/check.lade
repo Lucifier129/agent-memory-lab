@@ -1,0 +1,86 @@
+import { Kernel, make, encode, fold, request, seeds, lengths, expected } from "./trial";
+import {origin} from "./chain";
+export fn checks(k: Kernel): string[] {
+  const log = ["length\tseed\tmode\tallowed\tblocked\tfalse_accept\tfalse_reject\twrong_state\twrong_next\tsurvived_bad_ingest\tstale_after_silent_edit\twrong_after_rebuild\twrong_after_valid_edit"];
+  for n in lengths() {
+    for seed in seeds() {
+      const c = make(k,seed,n);
+      const s = c.end;
+      // The two-step loop is inserted before a common suffix. Swapping its
+      // calls overdraws earth, preserves length, and would hide the error at the end.
+      const tail = c.ops.slice(0,n-2);
+      const clean = [encode(k,"落BE2"),encode(k,"復EB2")].concat(tail);
+      const corrupt = [encode(k,"復EB2"),encode(k,"落BE2")].concat(tail);
+      const validEdit = [encode(k,"落BE1"),encode(k,"復EB1")].concat(tail);
+      for mode in ["R","I","P"] {
+        const p = mode == "P";
+        const live = fold(k,p,c.ops,n);
+        if k.show(live) != expected(s) {throw Error("setup mismatch");}
+        let allowed = 0;
+        let blocked = 0;
+        let fa = 0;
+        let fr = 0;
+        let wrong = 0;
+        let nextBad = 0;
+        for action in ["復EB","落BE","摘BS"] {
+          let q = 0;
+          while q <= 24 {
+            const label = action ++ String(q);
+            const a = encode(k,label);
+            const x = request(k,mode,c.ops,n,live,a);
+            if s.can(label) {
+              allowed = allowed + 1;
+              const next = s.call(label);
+              if k.blocked(x) {fr = fr + 1;}
+              else {
+                if k.show(x) != expected(next) {wrong = wrong + 1;}
+                const f = if next.b > 0 {"摘BS1"} else {"復EB1"};
+                const g = encode(k,f);
+                const y = if mode == "R" {request(k,"R",c.ops.concat([a]),n+1,x,g)} else {request(k,mode,c.ops,n,x,g)};
+                const expectedNext = if next.can(f) {expected(next.call(f))} else {"X"};
+                if k.show(y) != expectedNext {nextBad = nextBad + 1;}
+              }
+            } else {
+              blocked = blocked + 1;
+              if !k.blocked(x) {fa = fa + 1;}
+            }
+            q = q + 1;
+          }
+        }
+        if k.show(live) != expected(s) {throw Error("branch changed parent");}
+        const old = fold(k,p,clean,n);
+        const bad = fold(k,p,corrupt,n);
+        const edited = fold(k,p,validEdit,n);
+        const f = if Number(k.show(old).split("/")[0]) > 0 {"落BE1"} else {"復EB1"};
+        const a = encode(k,f);
+        const stale = request(k,mode,corrupt,n,old,a);
+        const restored = fold(k,p,corrupt,n);
+        const wrongAfter = !k.blocked(restored);
+        if k.blocked(old) || k.blocked(edited) {throw Error("bad baseline");}
+        log.push([String(n),String(seed),mode,String(allowed),String(blocked),String(fa),String(fr),String(wrong),String(nextBad),String(!k.blocked(bad)),String(!k.blocked(stale)),String(wrongAfter),String(k.show(edited) != k.show(old))].join("\t"));
+      }
+    }
+  }
+  log
+}
+// Independent full observation at each successive call, not just the final balances.
+export fn allPrefixes(k: Kernel): string[] {
+  const out = ["seed\tmode\tsteps\terrors"];
+  for seed in seeds() {
+    const c = make(k,seed,65536);
+    for mode in ["I","P"] {
+      let x = if mode == "P" {k.root} else {k.initial};
+      let state = origin("查數");
+      let errors = 0;
+      let i = 0;
+      for a in c.ops {
+        x = request(k,mode,c.ops,i,x,a);
+        state = state.call(c.labels[i]);
+        if k.show(x) != expected(state) {errors = errors + 1;}
+        i = i + 1;
+      }
+      out.push([String(seed),mode,String(i),String(errors)].join("\t"));
+    }
+  }
+  out
+}

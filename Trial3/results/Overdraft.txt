@@ -1,0 +1,9 @@
+Checking Overdraft (negative/Overdraft.agda).
+negative/Overdraft.agda:7.26-30: error: [UnequalTerms]
+The terms
+  Agda.Builtin.Bool.Bool.false
+and
+  Agda.Builtin.Bool.Bool.true
+are not equal at type Agda.Builtin.Bool.Bool
+when checking that the expression refl has type
+ok (root .view) (rise 2) ≡ Agda.Builtin.Bool.Bool.true

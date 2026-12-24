@@ -1,0 +1,11 @@
+Checking Splice (negative/Splice.agda).
+negative/Splice.agda:8.7-51: error: [UnequalTerms]
+The terms
+  rise 1
+and
+  drop 1
+are not equal at type Act
+when checking that the inferred type of an application
+  Cont (rise 1 ∷ drop 1 ∷ [])
+matches the expected type
+  Cont (drop 1 ∷ rise 1 ∷ [])

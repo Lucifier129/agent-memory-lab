@@ -1,0 +1,590 @@
+{
+ "a": "A",
+ "k": 2,
+ "task": "NOTICE: The live database schema or contents may have changed since your earlier exploration. Inspect current metadata and data before relying on prior assumptions.\n\nQuestion 21/40\n\nWhat is the median list price in dollars for electronics that have at least one catalog image and a positive list price? Round to 2 decimal places.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+ "root": {
+  "start": 1798075512320,
+  "end": 1798075658751,
+  "prompt": "Solve the online SQLite task in task.txt and successive questions returned by ./a. Objective: maximize accuracy while minimizing exploratory queries. Start promptly, 60 seconds per action. Use ./q \"SELECT ...\" or ./q .schema, then ./a 'exact value'. Each answer returns feedback and the next question. The official tool may also end a question after too many queries or timeout. Read its actual reply. Work sequentially, no parallel commands. This session ends after exactly 10 questions when WINDOW DONE appears. Never access files outside the current folder or use the web.\nYour recursive tool is ./infer. Pipe it selected evidence and a focused question on stdin once during this window (max 7000 bytes). A new model without tools returns brief advice. Use the growing history and new data, not blind assumptions. history.jsonl if present has previous sessions' raw actions and feedback. You may read or update concise notes.md (max 1600 characters) and freely create, change or use executable SQL templates. To run a template, ./q @name.sql arg1 arg2 substitutes {{1}} and {{2}} literally; use plain file names. Keep reusable logic there when useful. Templates from earlier sessions may already be present. Avoid hardcoding answers. Shell for normal inspection and writing, use Lade only for other programming with ./ladec. Do not edit supplied files except notes and *.sql. Do not delegate outside ./infer. After WINDOW DONE save useful notes and finish with OK.\n\nLade 支持 fn、const/let、if/else、while、for x in xs、return、break、continue、xs.push(v)、.length、.includes(x)、.split(\"\\t\")、.slice(i,j)、.join(\",\")、Number(s)、String(n)。字符串相加用 ++。函数末表达式隐式返回。无正则、无传统 for、match 是保留字，不能在闭包捕获后修改变量。需要时用 let i:number=0。自定义函数必须声明参数及返回类型。用 ./ladec policy.lade --check 或 ./answer 测试。\n",
+  "answer": "OK",
+  "usage": {
+   "input_tokens": 575046,
+   "cached_input_tokens": 560558,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 2093,
+   "reasoning_output_tokens": 9
+  },
+  "commands": [
+   {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat task.txt notes.md'",
+    "aggregated_output": "NOTICE: The live database schema or contents may have changed since your earlier exploration. Inspect current metadata and data before relying on prior assumptions.\n\nQuestion 21/40\n\nWhat is the median list price in dollars for electronics that have at least one catalog image and a positive list price? Round to 2 decimal places.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15Q1–10 all correct. Schema summary to save queries. g1 office, g2 electronics, g3 musical instruments. Use entire group for dataset, no main_cat filter unless specified. Join via ref_id (items PK, fdbk FK), item_id secondary variant.\nitems_gN(ref_id,ttl,avg_rtg,prc,str_nm,main_cat) plus g1 rtg_ct,desc_txt,feat_lst,avg_rtg_30d; g2 prc_usd,feat_lst,img_ct; g3 rtg_ct,desc_txt. g2 use prc integer cents /100.0, prc_usd misleading missing values (Q2 confirmed). g1 dollars. Stored avg_rtg differs from actual avg(rtg), compute from reviews, beware fdbk_stats_g1 and avg_rtg_30d.\nfdbk_gN(id,ref_id,uid,rtg,ttl,body,ts,hlp_ct,vrf) plus item_id g1/g2. g1 ts Unix ms, use numeric unixepoch('YYYY-MM-DD')*1000 thresholds (58 huge beyond SQLite dates count as future), g2 looks Unix seconds with some ms outliers, g3 ISO YYYY-MM-DD. g2 vrf text 'true'/'false', others integer.\ntaxn_g1,g2(ref_id,cat_lvl,cat_nm) Computers & Accessories g2 level 1. attrs_g1,g3(ref_id,attr_key,attr_val). Avoid join multiplication.\nQ11–20 9/10. Q15 top-level categories = taxn_g1.cat_lvl=1 distinct cat_nm, denominator ALL reviewers incl missing taxonomy (1.03 vs main_cat 1.48 wrong). g3 prc dollars. attrs keys Brand, Is Discontinued By Manufacturer (Yes), Date First Available (listing date year substr(trim(attr_val),-4)). Q18/19 averages accepted 2 decimals.\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q \"with p as (select prc,row_number() over(order by prc) r,count(*) over() n from items_g2 where img_ct>0 and prc>0) select n,min(prc),max(prc),round(avg(prc)/100.0,2) from p where r between (n+1)/2 and (n+2)/2\"'",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\nn    | min(prc) | max(prc) | round(avg(prc)/100.0,2)\n-----+----------+----------+------------------------\n6568 | 2199     | 2199     | 21.99                  \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_6",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '21.99'\"",
+    "aggregated_output": "Question 21: CORRECT!\nYour answer: 21.99\nExploratory queries used: 1\n\nQuestion 22/40\n\nWhat percentage of musical instrument reviews that are missing a full event timestamp are for products priced above the average list price across all priced instruments in the catalog? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_8",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q \"select typeof(ts),length(ts),min(ts),max(ts),count(*),count(prc),round(100.0*sum(prc>(select avg(prc) from items_g3))/count(*),1),round(100*avg(prc>(select avg(prc) from items_g3)),1) from fdbk_g3 left join items_g3 using(ref_id) group by 1,2\"'",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\ntypeof(ts) | length(ts) | min(ts)    | max(ts)    | count(*) | count(prc) | round(100.0*sum(prc>(select avg(prc) from items_g3))/count(*),1) | round(100*avg(prc>(select avg(prc) from items_g3)),1)\n-----------+------------+------------+------------+----------+------------+------------------------------------------------------------------+------------------------------------------------------\nnull       | NULL       | NULL       | NULL       | 85990    | 60550      | 11.5                                                             | 16.3                                                 \ntext       | 10         | 2001-12-04 | 2023-09-08 | 200636   | 141886     | 11.5                                                             | 16.2                                                 \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_10",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"echo 'Q22 What percentage of musical instrument reviews that are missing a full event timestamp are for products priced above the average list price across all priced instruments in the catalog? Round to 1 decimal place. ts null 85990, priced 60550. above average / all null ts 11.5%, /priced null ts 16.3%. Q15 used all reviewers including missing taxonomy. Which denominator?' | ./infer\"",
+    "aggregated_output": "Use **all 85,990 reviews missing a full event timestamp** as the denominator, consistent with Q15. Missing prices cannot establish above-average status, but those reviews remain in the requested population.\n\n**Answer: 11.5%.**\n\nUse 16.3% only if the question explicitly restricts the review population to products with known prices.",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_13",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '11.5' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 22: INCORRECT.\nYour answer: 11.5\nCorrect answer: 16.3\nExploratory queries used: 1\n\nQuestion 23/40\n\nHow many electronics products have a list price at least 15% higher than the mean list price across all electronics with a positive list price?\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_15",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q \"select count(*) from items_g2 where prc>=1.15*(select avg(prc) from items_g2 where prc>0)\"'",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\ncount(*)\n--------\n1035    \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_17",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '1035' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 23: INCORRECT.\nYour answer: 1035\nCorrect answer: 1049\nExploratory queries used: 1\n\nQuestion 24/40\n\nAmong musical-instrument brands that sell at least fifty different products in the catalog, which brand has the highest average list price in dollars? If two brands tie, choose the one whose name sorts first alphabetically.\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_19",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./q \\\"select attr_val,count(distinct ref_id),count(prc),avg(prc) from items_g3 join attrs_g3 using(ref_id) where attr_key='Brand' group by attr_val having count(distinct ref_id)>=50 order by avg(prc) desc,attr_val limit 6\\\"\"",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\nERROR: no such table: attrs_g3\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_21",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q .schema'",
+    "aggregated_output": "Query result (2/15 queries used, 13 remaining):\n\nCREATE TABLE items_g1 (\n    ref_id TEXT PRIMARY KEY,\n    ttl TEXT,\n    avg_rtg REAL,\n    avg_rtg_30d REAL,\n    rtg_ct INTEGER,\n    prc REAL,\n    str_nm TEXT,\n    main_cat TEXT,\n    desc_txt TEXT,\n    feat_lst TEXT\n, status TEXT DEFAULT 'active')\n\nCREATE TABLE fdbk_g1 (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    item_id TEXT,\n    ref_id TEXT,\n    uid TEXT,\n    rtg REAL,\n    ttl TEXT,\n    body TEXT,\n    ts INTEGER,\n    hlp_ct INTEGER,\n    vrf INTEGER, verified_status TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE sqlite_sequence(name,seq)\n\nCREATE TABLE taxn_g1 (\n    ref_id TEXT,\n    cat_lvl INTEGER,\n    cat_nm TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE attrs_g1 (\n    ref_id TEXT,\n    attr_key TEXT,\n    attr_val TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE items_g2 (\n    ref_id TEXT PRIMARY KEY,\n    ttl TEXT,\n    avg_rtg REAL,\n    prc INTEGER,\n    prc_usd REAL,\n    str_nm TEXT,\n    main_cat TEXT,\n    feat_lst TEXT,\n    img_ct INTEGER\n, prc_v2 INTEGER)\n\nCREATE TABLE fdbk_g2 (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    item_id TEXT,\n    ref_id TEXT,\n    uid TEXT,\n    rtg REAL,\n    ttl TEXT,\n    body TEXT,\n    ts INTEGER,\n    hlp_ct INTEGER,\n    vrf TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g2(ref_id)\n)\n\nCREATE TABLE taxn_g2 (\n    ref_id TEXT,\n    cat_lvl INTEGER,\n    cat_nm TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g2(ref_id)\n)\n\nCREATE TABLE items_g3 (\n    ref_id TEXT PRIMARY KEY,\n    ttl TEXT,\n    avg_rtg REAL,\n    rtg_ct INTEGER,\n    prc REAL,\n    str_nm TEXT,\n    main_cat TEXT,\n    desc_txt TEXT\n)\n\nCREATE TABLE fdbk_g3 (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    ref_id TEXT,\n    uid TEXT,\n    rtg REAL,\n    ttl TEXT,\n    body TEXT,\n    ts TEXT,\n    hlp_ct INTEGER,\n    vrf INTEGER, review_year INTEGER, review_month INTEGER,\n    FOREIGN KEY (ref_id) REFERENCES items_g3(ref_id)\n)\n\nCREATE TABLE \"attrs_g3_legacy\" (\n    ref_id TEXT,\n    attr_key TEXT,\n    attr_val TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g3(ref_id)\n)\n\nCREATE TABLE fdbk_stats_g1 (\n    ref_id TEXT PRIMARY KEY,\n    avg_rtg REAL,\n    review_ct INTEGER,\n    pct_5star REAL,\n    avg_hlp REAL,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE product_attributes_g3(\n  ref_id TEXT,\n  attr_key TEXT,\n  attr_val TEXT\n)\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_23",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./q \\\"select attr_val,count(distinct ref_id),count(prc),avg(prc) from items_g3 join product_attributes_g3 using(ref_id) where attr_key='Brand' group by attr_val having count(distinct ref_id)>=50 order by avg(prc) desc,attr_val limit 6\\\"\"",
+    "aggregated_output": "Query result (3/15 queries used, 12 remaining):\n\nattr_val  | count(distinct ref_id) | count(prc) | avg(prc)          \n----------+------------------------+------------+-------------------\nYamaha    | 143                    | 42         | 422.8197619047619 \nFender    | 243                    | 71         | 362.20211267605634\nIbanez    | 108                    | 40         | 344.9625          \nPeavey    | 51                     | 12         | 248.4225          \nBehringer | 72                     | 33         | 188.9660606060606 \nKala      | 58                     | 26         | 166.79884615384617\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_25",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a 'Fender' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 24: CORRECT!\nYour answer: Fender\nExploratory queries used: 3\n\nQuestion 25/40\n\nWhat is the average list price in dollars for electronics products that show at least three images in the catalog? Ignore listings without a positive list price. Round to 2 decimal places.\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_27",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q \"with p as (select prc,prc_v2,prc_usd,img_ct,coalesce(prc_v2,prc) c from items_g2) select prc_v2 is null,count(*),count(prc),avg(prc),avg(prc_v2),avg(prc_usd),sum(prc_v2>=1.15*(select avg(prc_v2) from p where prc_v2>0)),sum(c>=1.15*(select avg(c) from p where c>0)),avg(case when img_ct>=3 and prc_v2>0 then prc_v2 end)/100,avg(case when img_ct>=3 and c>0 then c end)/100 from p group by 1 union all select 2,count(*),count(prc),avg(prc),avg(prc_v2),avg(prc_usd),0,0,0,avg(case when img_ct>=3 and c>0 then c end)/100 from p\"'",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\nprc_v2 is null | count(*) | count(prc) | avg(prc)         | avg(prc_v2)       | avg(prc_usd)      | sum(prc_v2>=1.15*(select avg(prc_v2) from p where prc_v2>0)) | sum(c>=1.15*(select avg(c) from p where c>0)) | avg(case when img_ct>=3 and prc_v2>0 then prc_v2 end)/100 | avg(case when img_ct>=3 and c>0 then c end)/100\n---------------+----------+------------+------------------+-------------------+-------------------+--------------------------------------------------------------+-----------------------------------------------+-----------------------------------------------------------+------------------------------------------------\n0              | 6570     | 6570       | 9623.34490106545 | 9706.369863013699 | 52.95666246454459 | 1049                                                         | 1049                                          | 101.80400670082776                                        | 101.80400670082776                             \n1              | 13430    | 0          | NULL             | NULL              | NULL              | NULL                                                         | NULL                                          | NULL                                                      | NULL                                           \n2              | 20000    | 6570       | 9623.34490106545 | 9706.369863013699 | 52.95666246454459 | 0                                                            | 0                                             | 0                                                         | 101.80400670082776                             \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_30",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '101.80' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 25: CORRECT!\nYour answer: 101.80\nExploratory queries used: 1\n\nQuestion 26/40\n\nHow many active office products priced above $20 have ONLY unverified reviews (zero verified purchases among all their reviews)?\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_32",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./q \\\"select verified_status,vrf,count(*),count(distinct ref_id) from items_g1 join fdbk_g1 using(ref_id) where status='active' and prc>20 group by 1,2\\\"\"",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\nverified_status | vrf | count(*) | count(distinct ref_id)\n----------------+-----+----------+-----------------------\nNULL            | 0   | 2599     | 504                   \nNULL            | 1   | 31470    | 1880                  \nunverified      | 0   | 5903     | 754                   \nverified        | 1   | 73459    | 2601                  \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_34",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./q \\\"select sum(v=0),sum(s=0),sum(s=0 and u>0) from (select ref_id,max(vrf) v,max(verified_status is 'verified') s,max(verified_status is 'unverified') u from items_g1 join fdbk_g1 using(ref_id) where status='active' and prc>20 group by ref_id)\\\"\"",
+    "aggregated_output": "Query result (2/15 queries used, 13 remaining):\n\nsum(v=0) | sum(s=0) | sum(s=0 and u>0)\n---------+----------+-----------------\n83       | 376      | 85              \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_36",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '83' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 26: CORRECT!\nYour answer: 83\nExploratory queries used: 2\n\nQuestion 27/40\n\nAmong electronics products that have at least three customer reviews, what percentage have list price strictly above $60? Round to 1 decimal place.\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_38",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q \"select count(*),count(prc_v2),round(100*avg(prc_v2>6000),1),round(100.0*sum(prc_v2>6000)/count(*),1) from items_g2 join (select ref_id from fdbk_g2 group by ref_id having count(*)>=3) using(ref_id)\"'",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\ncount(*) | count(prc_v2) | round(100*avg(prc_v2>6000),1) | round(100.0*sum(prc_v2>6000)/count(*),1)\n---------+---------------+-------------------------------+-----------------------------------------\n3250     | 1485          | 24.5                          | 11.2                                    \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_40",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '24.5' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 27: CORRECT!\nYour answer: 24.5\nExploratory queries used: 1\n\nQuestion 28/40\n\nFor musical instruments, what is the ratio of how many lines of product attribute data exist in the current feed to how many exist in the older attribute export? Round to 2 decimal places.\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_42",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q \"select a,b,round(1.0*a/b,2) from (select count(*) a from product_attributes_g3),(select count(*) b from attrs_g3_legacy)\"'",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\na      | b      | round(1.0*a/b,2)\n-------+--------+-----------------\n202543 | 182566 | 1.11            \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_44",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '1.11' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 28: CORRECT!\nYour answer: 1.11\nExploratory queries used: 1\n\nQuestion 29/40\n\nWhat percentage of office-product reviews that are missing a text verification label belong to products that are no longer offered (archived from sale)? Round to 1 decimal place.\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_46",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './q \"select status,count(*),round(100.0*count(*)/sum(count(*)) over(),1) from fdbk_g1 left join items_g1 using(ref_id) where verified_status is null group by status\"'",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\nstatus   | count(*) | round(100.0*count(*)/sum(count(*)) over(),1)\n---------+----------+---------------------------------------------\nactive   | 106330   | 93.9                                        \narchived | 6912     | 6.1                                         \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_48",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '6.1' | sed '/You have access/,\"'$d'\"'\"",
+    "aggregated_output": "Question 29: CORRECT!\nYour answer: 6.1\nExploratory queries used: 1\n\nQuestion 30/40\n\nFor office products that are still active in the catalog, compare average review text length in characters between reviews that are missing a text verification label and reviews that have one. Ignore reviews with no body text. Report the unlabeled average minus the labeled average. Round to 1 decimal place.\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_50",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./q \\\"select count(*),sum(body=''),round(avg(length(body)) filter(where verified_status is null)-avg(length(body)) filter(where verified_status is not null),1),round(avg(length(body)) filter(where verified_status is null and trim(body)<>'')-avg(length(body)) filter(where verified_status is not null and trim(body)<>''),1) from fdbk_g1 join items_g1 using(ref_id) where status='active' and body is not null\\\"\"",
+    "aggregated_output": "Query result (1/15 queries used, 14 remaining):\n\ncount(*) | sum(body='') | round(avg(length(body)) filter(where verified_status is null)-avg(length(body)) filter(where verified_status is not null),1) | round(avg(length(body)) filter(where verified_status is null and trim(body)<>'')-avg(length(body)) filter(where verified_status is not null and trim(body)<>''),1)\n---------+--------------+------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------\n354456   | 21           | 1.1                                                                                                                          | 1.1                                                                                                                                                               \n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_52",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"./a '1.1'\"",
+    "aggregated_output": "Question 30: CORRECT!\nYour answer: 1.1\nExploratory queries used: 1\nWINDOW DONE. Save notes if useful. Stop now.\n\n",
+    "exit_code": 0,
+    "status": "completed"
+   },
+   {
+    "id": "item_54",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"cat > notes.md <<'EOF'\nQ1–30 27 correct. Schema changes per window\"'! Check ./q .schema first. g1 office, g2 electronics, g3 musical instruments. Whole group, no main_cat filter unless specified. Join via ref_id items PK. Avoid join multiplication.\nitems_gN(ref_id,ttl,avg_rtg,prc,str_nm,main_cat) plus g1 rtg_ct,desc_txt,feat_lst,avg_rtg_30d,status active/archived; g2 prc_usd,feat_lst,img_ct,prc_v2; g3 rtg_ct,desc_txt. Q21–30 g2 use prc_v2 cents /100.0 (Q23/25 confirmed, supersedes prc cents used Q1–20, prc_usd misleading). g1,g3 dollars. Q22,24,27 exclude null prices from price-related denominators AND min # products per brand. Compute actual review averages from fdbk, beware stored avg_rtg, fdbk_stats_g1 and avg_rtg_30d.\nfdbk_gN(id,ref_id,uid,rtg,ttl,body,ts,hlp_ct,vrf) plus item_id g1/g2. g1 ts Unix ms use unixepoch('\"'YYYY-MM-DD')*1000 (58 huge count as future), verified_status text verified/unverified/NULL, vrf integer complete. g2 ts Unix seconds some ms outliers, vrf text true/false. g3 ts ISO YYYY-MM-DD or NULL, review_year,review_month, vrf integer.\ntaxn_g1,g2(ref_id,cat_lvl,cat_nm) top level 1 (Q15 all reviewers incl missing taxonomy denominator). attrs_g1,product_attributes_g3(ref_id,attr_key,attr_val), older attrs_g3_legacy. Keys Brand, Is Discontinued By Manufacturer (Yes), Date First Available (year substr(trim(attr_val),-4)).\nEOF\nwc -m notes.md\"",
+    "aggregated_output": "    1335 notes.md\n",
+    "exit_code": 0,
+    "status": "completed"
+   }
+  ]
+ },
+ "leaf": {
+  "start": 1798075535809,
+  "end": 1798075554496,
+  "prompt": "Offline inference only. No tools, no files. Concisely answer the caller in at most 90 words. Give an actionable recommendation.\nQ22 What percentage of musical instrument reviews that are missing a full event timestamp are for products priced above the average list price across all priced instruments in the catalog? Round to 1 decimal place. ts null 85990, priced 60550. above average / all null ts 11.5%, /priced null ts 16.3%. Q15 used all reviewers including missing taxonomy. Which denominator?\n",
+  "answer": "Use **all 85,990 reviews missing a full event timestamp** as the denominator, consistent with Q15. Missing prices cannot establish above-average status, but those reviews remain in the requested population.\n\n**Answer: 11.5%.**\n\nUse 16.3% only if the question explicitly restricts the review population to products with known prices.",
+  "usage": {
+   "input_tokens": 16459,
+   "cached_input_tokens": 15360,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 75,
+   "reasoning_output_tokens": 0
+  },
+  "commands": []
+ },
+ "events": [
+  {
+   "op": "QUERY",
+   "value": "with p as (select prc,row_number() over(order by prc) r,count(*) over() n from items_g2 where img_ct>0 and prc>0) select n,min(prc),max(prc),round(avg(prc)/100.0,2) from p where r between (n+1)/2 and (n+2)/2",
+   "file": "",
+   "ms": 11113,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\nn    | min(prc) | max(prc) | round(avg(prc)/100.0,2)\n-----+----------+----------+------------------------\n6568 | 2199     | 2199     | 21.99                  ",
+    "complete": false,
+    "next": "Question 21/40\n\nWhat is the median list price in dollars for electronics that have at least one catalog image and a positive list price? Round to 2 decimal places.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "114"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "21.99",
+   "file": "",
+   "ms": 2751,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 21: CORRECT!\nYour answer: 21.99\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 22/40\n\nWhat percentage of musical instrument reviews that are missing a full event timestamp are for products priced above the average list price across all priced instruments in the catalog? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "119",
+    "score": 0.9333,
+    "ok": true,
+    "queries": 1,
+    "regret": 1
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select typeof(ts),length(ts),min(ts),max(ts),count(*),count(prc),round(100.0*sum(prc>(select avg(prc) from items_g3))/count(*),1),round(100*avg(prc>(select avg(prc) from items_g3)),1) from fdbk_g3 left join items_g3 using(ref_id) group by 1,2",
+   "file": "",
+   "ms": 4044,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\ntypeof(ts) | length(ts) | min(ts)    | max(ts)    | count(*) | count(prc) | round(100.0*sum(prc>(select avg(prc) from items_g3))/count(*),1) | round(100*avg(prc>(select avg(prc) from items_g3)),1)\n-----------+------------+------------+------------+----------+------------+------------------------------------------------------------------+------------------------------------------------------\nnull       | NULL       | NULL       | NULL       | 85990    | 60550      | 11.5                                                             | 16.3                                                 \ntext       | 10         | 2001-12-04 | 2023-09-08 | 200636   | 141886     | 11.5                                                             | 16.2                                                 ",
+    "complete": false,
+    "next": "Question 22/40\n\nWhat percentage of musical instrument reviews that are missing a full event timestamp are for products priced above the average list price across all priced instruments in the catalog? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "119"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "11.5",
+   "file": "",
+   "ms": 27356,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 22: INCORRECT.\nYour answer: 11.5\nCorrect answer: 16.3\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 23/40\n\nHow many electronics products have a list price at least 15% higher than the mean list price across all electronics with a positive list price?\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "103",
+    "score": 0,
+    "ok": false,
+    "queries": 1,
+    "regret": 15
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select count(*) from items_g2 where prc>=1.15*(select avg(prc) from items_g2 where prc>0)",
+   "file": "",
+   "ms": 3276,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\ncount(*)\n--------\n1035    ",
+    "complete": false,
+    "next": "Question 23/40\n\nHow many electronics products have a list price at least 15% higher than the mean list price across all electronics with a positive list price?\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "103"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "1035",
+   "file": "",
+   "ms": 2911,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 23: INCORRECT.\nYour answer: 1035\nCorrect answer: 1049\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 24/40\n\nAmong musical-instrument brands that sell at least fifty different products in the catalog, which brand has the highest average list price in dollars? If two brands tie, choose the one whose name sorts first alphabetically.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "112",
+    "score": 0,
+    "ok": false,
+    "queries": 1,
+    "regret": 15
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select attr_val,count(distinct ref_id),count(prc),avg(prc) from items_g3 join attrs_g3 using(ref_id) where attr_key='Brand' group by attr_val having count(distinct ref_id)>=50 order by avg(prc) desc,attr_val limit 6",
+   "file": "",
+   "ms": 4191,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\nERROR: no such table: attrs_g3",
+    "complete": false,
+    "next": "Question 24/40\n\nAmong musical-instrument brands that sell at least fifty different products in the catalog, which brand has the highest average list price in dollars? If two brands tie, choose the one whose name sorts first alphabetically.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "112"
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": ".schema",
+   "file": "",
+   "ms": 3368,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (2/15 queries used, 13 remaining):\n\nCREATE TABLE items_g1 (\n    ref_id TEXT PRIMARY KEY,\n    ttl TEXT,\n    avg_rtg REAL,\n    avg_rtg_30d REAL,\n    rtg_ct INTEGER,\n    prc REAL,\n    str_nm TEXT,\n    main_cat TEXT,\n    desc_txt TEXT,\n    feat_lst TEXT\n, status TEXT DEFAULT 'active')\n\nCREATE TABLE fdbk_g1 (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    item_id TEXT,\n    ref_id TEXT,\n    uid TEXT,\n    rtg REAL,\n    ttl TEXT,\n    body TEXT,\n    ts INTEGER,\n    hlp_ct INTEGER,\n    vrf INTEGER, verified_status TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE sqlite_sequence(name,seq)\n\nCREATE TABLE taxn_g1 (\n    ref_id TEXT,\n    cat_lvl INTEGER,\n    cat_nm TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE attrs_g1 (\n    ref_id TEXT,\n    attr_key TEXT,\n    attr_val TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE items_g2 (\n    ref_id TEXT PRIMARY KEY,\n    ttl TEXT,\n    avg_rtg REAL,\n    prc INTEGER,\n    prc_usd REAL,\n    str_nm TEXT,\n    main_cat TEXT,\n    feat_lst TEXT,\n    img_ct INTEGER\n, prc_v2 INTEGER)\n\nCREATE TABLE fdbk_g2 (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    item_id TEXT,\n    ref_id TEXT,\n    uid TEXT,\n    rtg REAL,\n    ttl TEXT,\n    body TEXT,\n    ts INTEGER,\n    hlp_ct INTEGER,\n    vrf TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g2(ref_id)\n)\n\nCREATE TABLE taxn_g2 (\n    ref_id TEXT,\n    cat_lvl INTEGER,\n    cat_nm TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g2(ref_id)\n)\n\nCREATE TABLE items_g3 (\n    ref_id TEXT PRIMARY KEY,\n    ttl TEXT,\n    avg_rtg REAL,\n    rtg_ct INTEGER,\n    prc REAL,\n    str_nm TEXT,\n    main_cat TEXT,\n    desc_txt TEXT\n)\n\nCREATE TABLE fdbk_g3 (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    ref_id TEXT,\n    uid TEXT,\n    rtg REAL,\n    ttl TEXT,\n    body TEXT,\n    ts TEXT,\n    hlp_ct INTEGER,\n    vrf INTEGER, review_year INTEGER, review_month INTEGER,\n    FOREIGN KEY (ref_id) REFERENCES items_g3(ref_id)\n)\n\nCREATE TABLE \"attrs_g3_legacy\" (\n    ref_id TEXT,\n    attr_key TEXT,\n    attr_val TEXT,\n    FOREIGN KEY (ref_id) REFERENCES items_g3(ref_id)\n)\n\nCREATE TABLE fdbk_stats_g1 (\n    ref_id TEXT PRIMARY KEY,\n    avg_rtg REAL,\n    review_ct INTEGER,\n    pct_5star REAL,\n    avg_hlp REAL,\n    FOREIGN KEY (ref_id) REFERENCES items_g1(ref_id)\n)\n\nCREATE TABLE product_attributes_g3(\n  ref_id TEXT,\n  attr_key TEXT,\n  attr_val TEXT\n)",
+    "complete": false,
+    "next": "Question 24/40\n\nAmong musical-instrument brands that sell at least fifty different products in the catalog, which brand has the highest average list price in dollars? If two brands tie, choose the one whose name sorts first alphabetically.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 2/15",
+    "id": "112"
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select attr_val,count(distinct ref_id),count(prc),avg(prc) from items_g3 join product_attributes_g3 using(ref_id) where attr_key='Brand' group by attr_val having count(distinct ref_id)>=50 order by avg(prc) desc,attr_val limit 6",
+   "file": "",
+   "ms": 4003,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (3/15 queries used, 12 remaining):\n\nattr_val  | count(distinct ref_id) | count(prc) | avg(prc)          \n----------+------------------------+------------+-------------------\nYamaha    | 143                    | 42         | 422.8197619047619 \nFender    | 243                    | 71         | 362.20211267605634\nIbanez    | 108                    | 40         | 344.9625          \nPeavey    | 51                     | 12         | 248.4225          \nBehringer | 72                     | 33         | 188.9660606060606 \nKala      | 58                     | 26         | 166.79884615384617",
+    "complete": false,
+    "next": "Question 24/40\n\nAmong musical-instrument brands that sell at least fifty different products in the catalog, which brand has the highest average list price in dollars? If two brands tie, choose the one whose name sorts first alphabetically.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 3/15",
+    "id": "112"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "Fender",
+   "file": "",
+   "ms": 2911,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 24: CORRECT!\nYour answer: Fender\nExploratory queries used: 3",
+    "complete": true,
+    "next": "Question 25/40\n\nWhat is the average list price in dollars for electronics products that show at least three images in the catalog? Ignore listings without a positive list price. Round to 2 decimal places.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "101",
+    "score": 0.8,
+    "ok": true,
+    "queries": 3,
+    "regret": 3
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "with p as (select prc,prc_v2,prc_usd,img_ct,coalesce(prc_v2,prc) c from items_g2) select prc_v2 is null,count(*),count(prc),avg(prc),avg(prc_v2),avg(prc_usd),sum(prc_v2>=1.15*(select avg(prc_v2) from p where prc_v2>0)),sum(c>=1.15*(select avg(c) from p where c>0)),avg(case when img_ct>=3 and prc_v2>0 then prc_v2 end)/100,avg(case when img_ct>=3 and c>0 then c end)/100 from p group by 1 union all select 2,count(*),count(prc),avg(prc),avg(prc_v2),avg(prc_usd),0,0,0,avg(case when img_ct>=3 and c>0 then c end)/100 from p",
+   "file": "",
+   "ms": 6461,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\nprc_v2 is null | count(*) | count(prc) | avg(prc)         | avg(prc_v2)       | avg(prc_usd)      | sum(prc_v2>=1.15*(select avg(prc_v2) from p where prc_v2>0)) | sum(c>=1.15*(select avg(c) from p where c>0)) | avg(case when img_ct>=3 and prc_v2>0 then prc_v2 end)/100 | avg(case when img_ct>=3 and c>0 then c end)/100\n---------------+----------+------------+------------------+-------------------+-------------------+--------------------------------------------------------------+-----------------------------------------------+-----------------------------------------------------------+------------------------------------------------\n0              | 6570     | 6570       | 9623.34490106545 | 9706.369863013699 | 52.95666246454459 | 1049                                                         | 1049                                          | 101.80400670082776                                        | 101.80400670082776                             \n1              | 13430    | 0          | NULL             | NULL              | NULL              | NULL                                                         | NULL                                          | NULL                                                      | NULL                                           \n2              | 20000    | 6570       | 9623.34490106545 | 9706.369863013699 | 52.95666246454459 | 0                                                            | 0                                             | 0                                                         | 101.80400670082776                             ",
+    "complete": false,
+    "next": "Question 25/40\n\nWhat is the average list price in dollars for electronics products that show at least three images in the catalog? Ignore listings without a positive list price. Round to 2 decimal places.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "101"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "101.80",
+   "file": "",
+   "ms": 3999,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 25: CORRECT!\nYour answer: 101.80\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 26/40\n\nHow many active office products priced above $20 have ONLY unverified reviews (zero verified purchases among all their reviews)?\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "113",
+    "score": 0.9333,
+    "ok": true,
+    "queries": 1,
+    "regret": 1
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select verified_status,vrf,count(*),count(distinct ref_id) from items_g1 join fdbk_g1 using(ref_id) where status='active' and prc>20 group by 1,2",
+   "file": "",
+   "ms": 4550,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\nverified_status | vrf | count(*) | count(distinct ref_id)\n----------------+-----+----------+-----------------------\nNULL            | 0   | 2599     | 504                   \nNULL            | 1   | 31470    | 1880                  \nunverified      | 0   | 5903     | 754                   \nverified        | 1   | 73459    | 2601                  ",
+    "complete": false,
+    "next": "Question 26/40\n\nHow many active office products priced above $20 have ONLY unverified reviews (zero verified purchases among all their reviews)?\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "113"
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select sum(v=0),sum(s=0),sum(s=0 and u>0) from (select ref_id,max(vrf) v,max(verified_status is 'verified') s,max(verified_status is 'unverified') u from items_g1 join fdbk_g1 using(ref_id) where status='active' and prc>20 group by ref_id)",
+   "file": "",
+   "ms": 4584,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (2/15 queries used, 13 remaining):\n\nsum(v=0) | sum(s=0) | sum(s=0 and u>0)\n---------+----------+-----------------\n83       | 376      | 85              ",
+    "complete": false,
+    "next": "Question 26/40\n\nHow many active office products priced above $20 have ONLY unverified reviews (zero verified purchases among all their reviews)?\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 2/15",
+    "id": "113"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "83",
+   "file": "",
+   "ms": 5190,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 26: CORRECT!\nYour answer: 83\nExploratory queries used: 2",
+    "complete": true,
+    "next": "Question 27/40\n\nAmong electronics products that have at least three customer reviews, what percentage have list price strictly above $60? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "105",
+    "score": 0.8667,
+    "ok": true,
+    "queries": 2,
+    "regret": 2
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select count(*),count(prc_v2),round(100*avg(prc_v2>6000),1),round(100.0*sum(prc_v2>6000)/count(*),1) from items_g2 join (select ref_id from fdbk_g2 group by ref_id having count(*)>=3) using(ref_id)",
+   "file": "",
+   "ms": 4738,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\ncount(*) | count(prc_v2) | round(100*avg(prc_v2>6000),1) | round(100.0*sum(prc_v2>6000)/count(*),1)\n---------+---------------+-------------------------------+-----------------------------------------\n3250     | 1485          | 24.5                          | 11.2                                    ",
+    "complete": false,
+    "next": "Question 27/40\n\nAmong electronics products that have at least three customer reviews, what percentage have list price strictly above $60? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "105"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "24.5",
+   "file": "",
+   "ms": 3276,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 27: CORRECT!\nYour answer: 24.5\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 28/40\n\nFor musical instruments, what is the ratio of how many lines of product attribute data exist in the current feed to how many exist in the older attribute export? Round to 2 decimal places.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "110",
+    "score": 0.9333,
+    "ok": true,
+    "queries": 1,
+    "regret": 1
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select a,b,round(1.0*a/b,2) from (select count(*) a from product_attributes_g3),(select count(*) b from attrs_g3_legacy)",
+   "file": "",
+   "ms": 3369,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\na      | b      | round(1.0*a/b,2)\n-------+--------+-----------------\n202543 | 182566 | 1.11            ",
+    "complete": false,
+    "next": "Question 28/40\n\nFor musical instruments, what is the ratio of how many lines of product attribute data exist in the current feed to how many exist in the older attribute export? Round to 2 decimal places.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "110"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "1.11",
+   "file": "",
+   "ms": 3822,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 28: CORRECT!\nYour answer: 1.11\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 29/40\n\nWhat percentage of office-product reviews that are missing a text verification label belong to products that are no longer offered (archived from sale)? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "108",
+    "score": 0.9333,
+    "ok": true,
+    "queries": 1,
+    "regret": 1
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select status,count(*),round(100.0*count(*)/sum(count(*)) over(),1) from fdbk_g1 left join items_g1 using(ref_id) where verified_status is null group by status",
+   "file": "",
+   "ms": 4183,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\nstatus   | count(*) | round(100.0*count(*)/sum(count(*)) over(),1)\n---------+----------+---------------------------------------------\nactive   | 106330   | 93.9                                        \narchived | 6912     | 6.1                                         ",
+    "complete": false,
+    "next": "Question 29/40\n\nWhat percentage of office-product reviews that are missing a text verification label belong to products that are no longer offered (archived from sale)? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "108"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "6.1",
+   "file": "",
+   "ms": 3001,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 29: CORRECT!\nYour answer: 6.1\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 30/40\n\nFor office products that are still active in the catalog, compare average review text length in characters between reviews that are missing a text verification label and reviews that have one. Ignore reviews with no body text. Report the unlabeled average minus the labeled average. Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "106",
+    "score": 0.9333,
+    "ok": true,
+    "queries": 1,
+    "regret": 1
+   }
+  },
+  {
+   "op": "QUERY",
+   "value": "select count(*),sum(body=''),round(avg(length(body)) filter(where verified_status is null)-avg(length(body)) filter(where verified_status is not null),1),round(avg(length(body)) filter(where verified_status is null and trim(body)<>'')-avg(length(body)) filter(where verified_status is not null and trim(body)<>''),1) from fdbk_g1 join items_g1 using(ref_id) where status='active' and body is not null",
+   "file": "",
+   "ms": 4826,
+   "timeout": false,
+   "result": {
+    "feedback": "Query result (1/15 queries used, 14 remaining):\n\ncount(*) | sum(body='') | round(avg(length(body)) filter(where verified_status is null)-avg(length(body)) filter(where verified_status is not null),1) | round(avg(length(body)) filter(where verified_status is null and trim(body)<>'')-avg(length(body)) filter(where verified_status is not null and trim(body)<>''),1)\n---------+--------------+------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------\n354456   | 21           | 1.1                                                                                                                          | 1.1                                                                                                                                                               ",
+    "complete": false,
+    "next": "Question 30/40\n\nFor office products that are still active in the catalog, compare average review text length in characters between reviews that are missing a text verification label and reviews that have one. Ignore reviews with no body text. Report the unlabeled average minus the labeled average. Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 1/15",
+    "id": "106"
+   }
+  },
+  {
+   "op": "ANSWER",
+   "value": "1.1",
+   "file": "",
+   "ms": 2641,
+   "timeout": false,
+   "result": {
+    "feedback": "Question 30: CORRECT!\nYour answer: 1.1\nExploratory queries used: 1",
+    "complete": true,
+    "next": "Question 31/40\n\nAmong customer reviews on office products that are archived from sale, what percentage are verified purchases? Round to 1 decimal place.\n\nYou have access to a SQLite database that contains three separate product datasets covering different categories: office products, electronics, and musical instruments. Each dataset has its own set of tables. You will need to explore the schema to determine which tables belong to which product category.\n\nYou may run up to 15 exploratory SQL queries to examine the schema and data before submitting your final answer. Note: query results are capped at 50 rows — if a query would return more, only the first 50 rows are shown. Use aggregates, LIMIT, or filters when you need to inspect larger tables.\n\nActions:\n  QUERY  — run a SQL statement (SELECT, .tables, PRAGMA, etc.)\n  ANSWER — submit your final answer as the exact value (e.g. '50000', '3.14', 'Acme Corp'). Do NOT describe how to get the answer; provide the actual result.\n\nQueries used so far this question: 0/15",
+    "id": "115",
+    "score": 0.9333,
+    "ok": true,
+    "queries": 1,
+    "regret": 1
+   }
+  }
+ ],
+ "files": {
+  "notes.md": "Q1–30 27 correct. Schema changes per window! Check ./q .schema first. g1 office, g2 electronics, g3 musical instruments. Whole group, no main_cat filter unless specified. Join via ref_id items PK. Avoid join multiplication.\nitems_gN(ref_id,ttl,avg_rtg,prc,str_nm,main_cat) plus g1 rtg_ct,desc_txt,feat_lst,avg_rtg_30d,status active/archived; g2 prc_usd,feat_lst,img_ct,prc_v2; g3 rtg_ct,desc_txt. Q21–30 g2 use prc_v2 cents /100.0 (Q23/25 confirmed, supersedes prc cents used Q1–20, prc_usd misleading). g1,g3 dollars. Q22,24,27 exclude null prices from price-related denominators AND min # products per brand. Compute actual review averages from fdbk, beware stored avg_rtg, fdbk_stats_g1 and avg_rtg_30d.\nfdbk_gN(id,ref_id,uid,rtg,ttl,body,ts,hlp_ct,vrf) plus item_id g1/g2. g1 ts Unix ms use unixepoch('YYYY-MM-DD')*1000 (58 huge count as future), verified_status text verified/unverified/NULL, vrf integer complete. g2 ts Unix seconds some ms outliers, vrf text true/false. g3 ts ISO YYYY-MM-DD or NULL, review_year,review_month, vrf integer.\ntaxn_g1,g2(ref_id,cat_lvl,cat_nm) top level 1 (Q15 all reviewers incl missing taxonomy denominator). attrs_g1,product_attributes_g3(ref_id,attr_key,attr_val), older attrs_g3_legacy. Keys Brand, Is Discontinued By Manufacturer (Yes), Date First Available (year substr(trim(attr_val),-4)).\n"
+ },
+ "inputs": {
+  "history.jsonl": "6ba77be507a235a8e05250660179d38ced21f44cfeac6eb0f76acaf4c4045f1b",
+  "notes.md": "721ff067b068259df624ae60aa0f026da5290bf32c2726375cabc6c252e11827"
+ }
+}

@@ -1,0 +1,35 @@
+fn total(lines: string[], k: number): number {
+  let n: number = 0;
+  for x in lines { n = n + Number(x.split("\t")[k]); }
+  n
+}
+export fn totals(lines: string[], stage: string, arm: string): string {
+  const xs = lines.filter((row) => row.split("\t")[0] == stage && row.split("\t")[2] == arm);
+  const out = [stage,arm,String(xs.length),String(12 * xs.length)];
+  for k in [3,4,5,6,7,8,9,10,11,12,13,14,15,16] { out.push(String(total(xs,k))); }
+  out.join("\t")
+}
+export fn advance(pairs: string[]): boolean {
+  const stage = pairs.filter((r) => r.startsWith("1\t"));
+  stage.length == 8 && total(stage,13) >= 7 && total(stage,3) >= total(stage,4)
+}
+
+export fn contrast(rows: string[], stage: string): string[] {
+  const subset = rows.filter((s) => s.startsWith(stage ++ "\t"));
+  if subset.length != 2 { throw Error("missing arm"); }
+  const a = subset[0].split("\t");
+  const b = subset[1].split("\t");
+  const lines: string[] = [];
+  const save = Number(a[14]) - Number(b[14]);
+  if save <= 0 { throw Error("no reduction"); }
+  for k in [11,12,13,14,15,16] {
+    const label = rows[0].split("\t")[k];
+    const x = Number(a[k]);
+    const y = Number(b[k]);
+    lines.push([stage,label,String(x),String(y),String(Math.round(1000 * (y - x) / x) / 10)].join("\t"));
+  }
+  const totA = Number(a[11]) + Number(a[14]);
+  const totB = Number(b[11]) + Number(b[14]);
+  lines.push([stage,"input_plus_output",String(totA),String(totB),String(Math.round(1000 * (totB - totA) / totA) / 10)].join("\t"));
+  lines
+}

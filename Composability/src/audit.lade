@@ -1,0 +1,36 @@
+// Independent set semantics. Compile to the agent's operators AFTER prompt generation.
+// No expresssions or answer keys are copied to a participant workspace.
+import {Test} from "./cases";
+export fn expression(q:Test):string {
+ const g=q.shape;
+ if g==7 {return "A @1:3:2";}
+ if g==8 {return "A B C & @1:3:2 &";}
+ if g==9 {return "A B C @1:3:2 & @1:2 &";}
+ if g==10 {return "A D - B C @1:2 & @1:3:2 &";}
+ if g==11 {return "A #2:2";}
+ if g==12 {return "A B & #2:2 C -";}
+ if g==13 {return "A #2:2 C - B @1:2 &";}
+ if g==14 {return "A B C @1:2 & #2:2 @1:2 &";}
+ const alpha=["A","A","A","A E &","A","A","A E &"][g] ++ (if q.leaf.includes("negative") {" D -"} else {""});
+ const beta=["B","B E &","B","B F -","B E &","B F -","B"][g];
+ const gamma=["C","C","C E &","C","C F -","C E &","C F &"][g];
+ if q.leaf.startsWith("chain") {return alpha ++ " " ++ beta ++ " " ++ gamma ++ " @1:3 & @1:2 &";}
+ alpha ++ " " ++ beta ++ " @1:2 & " ++ gamma ++ " @1:3 &"
+}
+export fn verifyRun(q:Test,ids:string):boolean {
+ const groups=ids.trim().split("\n");
+ if groups.length!=5 {return false;}
+ let i=0;
+ for row in groups {
+  const actual=if row=="-" {""} else {row.trim()};
+  if actual!=q.witnesses[i] {return false;}
+  const seq=actual.split(" ");
+  const check=if actual=="" {"0 - -"} else {String(seq.length) ++ " " ++ seq[0] ++ " " ++ seq[seq.length-1]};
+  if check!=q.key[i] {return false;}
+  i=i+1;
+ }
+ true
+}
+export fn interchanged(q:Test):string {
+ ["A #2:2 B & C -","A C - #2:2 B @1:2 &","A B #2:2 C @1:2 & @1:2 &"][q.shape-12]
+}

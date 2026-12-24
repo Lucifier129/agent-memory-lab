@@ -1,0 +1,70 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024' font-family='Helvetica Neue, PingFang SC, sans-serif'>
+<rect x='0' y='0' width='1024' height='1024' rx='4' fill='#f3f6f8'/>
+<text x='45' y='52' font-size='19' fill='#007566' font-weight='700'>西游记   /   AGENT MEMORY      02</text>
+<text x='44' y='107' font-size='39' fill='#163042' font-weight='700'>只有操作顺序丢失时，Agent 才主动搜索</text>
+<text x='46' y='151' font-size='20' fill='#546b7e' font-weight='400'>相同的 6 批任务，每批核对 5 个完整结果集。条形表示作答输出 token，短者更省。</text>
+<rect x='32' y='184' width='960' height='261' rx='4' fill='white'/>
+<text x='58' y='228' font-size='24' fill='#163042' font-weight='700'>01    给出全部步骤</text>
+<text x='60' y='268' font-size='17' fill='#546b7e' font-weight='500'>策略</text>
+<text x='266' y='268' font-size='17' fill='#546b7e' font-weight='500'>输出 token</text>
+<text x='767' y='268' font-size='17' fill='#546b7e' font-weight='500'>调用搜索</text>
+<text x='881' y='268' font-size='17' fill='#546b7e' font-weight='500'>答对行</text>
+<text x='60' y='312' font-size='20' fill='#163042' font-weight='600'>文字说明</text>
+<rect x='266' y='292' width='93.27272727272727' height='24' rx='4' fill='#64788b'/>
+<text x='658' y='312' font-size='21' fill='#64788b' font-weight='700'>570</text>
+<text x='779' y='312' font-size='19' fill='#163042' font-weight='500'>—</text>
+<text x='881' y='312' font-size='19' fill='#163042' font-weight='500'>30 / 30</text>
+<text x='60' y='360' font-size='20' fill='#163042' font-weight='600'>普通签名</text>
+<rect x='266' y='340' width='93.6' height='24' rx='4' fill='#64788b'/>
+<text x='658' y='360' font-size='21' fill='#64788b' font-weight='700'>572</text>
+<text x='779' y='360' font-size='19' fill='#163042' font-weight='500'>—</text>
+<text x='881' y='360' font-size='19' fill='#163042' font-weight='500'>30 / 30</text>
+<text x='60' y='408' font-size='20' fill='#163042' font-weight='600'>依赖类型搜索</text>
+<rect x='266' y='388' width='94.58181818181818' height='24' rx='4' fill='#43659c'/>
+<text x='658' y='408' font-size='21' fill='#43659c' font-weight='700'>578</text>
+<text x='779' y='408' font-size='19' fill='#163042' font-weight='500'>0 / 6</text>
+<text x='881' y='408' font-size='19' fill='#163042' font-weight='500'>30 / 30</text>
+<rect x='32' y='463' width='960' height='261' rx='4' fill='white'/>
+<text x='58' y='507' font-size='24' fill='#163042' font-weight='700'>02    只给操作清单和 3 组示例</text>
+<text x='60' y='547' font-size='17' fill='#546b7e' font-weight='500'>策略</text>
+<text x='266' y='547' font-size='17' fill='#546b7e' font-weight='500'>输出 token</text>
+<text x='767' y='547' font-size='17' fill='#546b7e' font-weight='500'>调用搜索</text>
+<text x='881' y='547' font-size='17' fill='#546b7e' font-weight='500'>答对行</text>
+<text x='60' y='591' font-size='20' fill='#163042' font-weight='600'>普通签名</text>
+<rect x='266' y='571' width='351' height='24' rx='4' fill='#64788b'/>
+<text x='658' y='591' font-size='21' fill='#64788b' font-weight='700'>2145</text>
+<text x='779' y='591' font-size='19' fill='#163042' font-weight='500'>—</text>
+<text x='881' y='591' font-size='19' fill='#163042' font-weight='500'>30 / 30</text>
+<text x='60' y='639' font-size='20' fill='#163042' font-weight='600'>依赖类型搜索</text>
+<rect x='266' y='619' width='134.01818181818183' height='24' rx='4' fill='#43659c'/>
+<text x='658' y='639' font-size='21' fill='#43659c' font-weight='700'>819</text>
+<text x='779' y='639' font-size='19' fill='#163042' font-weight='500'>6 / 6</text>
+<text x='881' y='639' font-size='19' fill='#163042' font-weight='500'>30 / 30</text>
+<text x='60' y='687' font-size='20' fill='#163042' font-weight='600'>Agent 写的搜索</text>
+<rect x='266' y='667' width='135.16363636363636' height='24' rx='4' fill='#007566'/>
+<text x='658' y='687' font-size='21' fill='#007566' font-weight='700'>826</text>
+<text x='779' y='687' font-size='19' fill='#163042' font-weight='500'>6 / 6</text>
+<text x='881' y='687' font-size='19' fill='#163042' font-weight='500'>30 / 30</text>
+<rect x='32' y='742' width='960' height='229' rx='4' fill='white'/>
+<text x='59' y='785' font-size='24' fill='#163042' font-weight='700'>03    Agent 写一次搜索函数后，累计省下的输出 token</text>
+<text x='59' y='819' font-size='18' fill='#546b7e' font-weight='400'>相对普通签名组，已扣除编写函数的 264 个输出 token，按题号累计。</text>
+<rect x='63' y='912.0777251184834' width='101' height='1.9222748815165878' rx='4' fill='#007566'/>
+<text x='85' y='902.0777251184834' font-size='19' fill='#163042' font-weight='600'>+39</text>
+<text x='78' y='947' font-size='18' fill='#546b7e' font-weight='500'>第 1 批</text>
+<rect x='213' y='908.6767772511848' width='101' height='5.323222748815166' rx='4' fill='#007566'/>
+<text x='235' y='898.6767772511848' font-size='19' fill='#163042' font-weight='600'>+108</text>
+<text x='228' y='947' font-size='18' fill='#546b7e' font-weight='500'>第 2 批</text>
+<rect x='363' y='895.5658767772512' width='101' height='18.434123222748816' rx='4' fill='#007566'/>
+<text x='385' y='885.5658767772512' font-size='19' fill='#163042' font-weight='600'>+374</text>
+<text x='378' y='947' font-size='18' fill='#546b7e' font-weight='500'>第 3 批</text>
+<rect x='513' y='885.8559241706162' width='101' height='28.144075829383887' rx='4' fill='#007566'/>
+<text x='535' y='875.8559241706162' font-size='19' fill='#163042' font-weight='600'>+571</text>
+<text x='528' y='947' font-size='18' fill='#546b7e' font-weight='500'>第 4 批</text>
+<rect x='663' y='872.7450236966824' width='101' height='41.254976303317534' rx='4' fill='#007566'/>
+<text x='685' y='862.7450236966824' font-size='19' fill='#163042' font-weight='600'>+837</text>
+<text x='678' y='947' font-size='18' fill='#546b7e' font-weight='500'>第 5 批</text>
+<rect x='813' y='862' width='101' height='52' rx='4' fill='#007566'/>
+<text x='835' y='852' font-size='19' fill='#163042' font-weight='600'>+1055</text>
+<text x='828' y='947' font-size='18' fill='#546b7e' font-weight='500'>第 6 批</text>
+<text x='45' y='1004' font-size='17' fill='#546b7e' font-weight='400'>两种搜索使用相同命令入口。未折算输入、缓存、运行时间或公共工具的研发成本。</text>
+</svg>

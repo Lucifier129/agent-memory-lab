@@ -1,0 +1,33 @@
+export data Obs {b:string,i:number,arm:string,k:string,out:number,ok:number,inputs:number,uncached:number,ms:number,called:number}
+export fn summary(points:Obs[]):string[] {
+ const rows=["book\tarm\tdepth\tn\toutput\trows\tfull\tinput\tuncached\tms\tCLIcalls"];
+ for b in ["both","B","C"] {
+  for arm in ["P","T"] {
+   for k in ["0","3","6","full","edit","package"] {
+    const found=points.filter((x)=>(b=="both" || x.b==b) && x.k==k && x.arm==arm);
+    if found.length==0 {continue;}
+    let out:number=0;let ok:number=0;let count:number=0;let inputs:number=0;let uncached:number=0;let ms:number=0;let calls:number=0;
+    for r in found {
+     out=out+r.out;ok=ok+r.ok;inputs=inputs+r.inputs;uncached=uncached+r.uncached;ms=ms+r.ms;calls=calls+r.called;
+     if r.ok==8 {count=count+1;}
+    }
+    rows.push([b,arm,k,String(found.length),String(out),String(ok),String(count),String(inputs),String(uncached),String(ms),String(calls)].join("\t"));
+   }
+  }
+ }
+ rows
+}
+export fn trajectories(points:Obs[]):string[] {
+ const rows=["book\tquery\tarm\tinitial\tafter3\tafter6\tfull\tconsolidated6\tfullMinusInitial\tstrictlyDeclining"];
+ for b in ["B","C"] {
+  for i in [9,10] {
+   for arm in ["P","T"] {
+    const matched=points.filter((x)=>x.b==b && x.arm==arm && x.i==i);
+    if matched.length!=5 {continue;}
+    const p=["0","3","6","full","package"].map((k)=>matched.filter((x)=>x.k==k)[0].out);
+    rows.push([b,String(i),arm,p.map((x)=>String(x)).join("\t"),String(p[3]-p[0]),String(p[0]>p[1] && p[1]>p[2] && p[2]>p[3])].join("\t"));
+   }
+  }
+ }
+ rows
+}

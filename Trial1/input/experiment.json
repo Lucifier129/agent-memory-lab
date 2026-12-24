@@ -1,0 +1,82 @@
+{
+  "corpus": {
+    "title": "西遊記",
+    "edition": "Project Gutenberg 23962",
+    "url": "https://www.gutenberg.org/cache/epub/23962/pg23962.txt",
+    "raw_sha256": "bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb",
+    "chapters_inclusive": [
+      24,
+      26
+    ],
+    "lines_one_based_inclusive": [
+      6176,
+      6984
+    ],
+    "transform": "Group each five consecutive lines starting at 6176. Strip trailing CR, ASCII and ideographic spaces. Concatenate inside each group. Prefix B%03d and a space starting at B001. Retain empty groups.",
+    "file": "input/source.txt",
+    "sha256": "df4d5095c6389e27c108d87878e68e69668fd499792dfa782e361b7c4cd62371"
+  },
+  "environment": {
+    "codex_cli": "0.180.0-alpha.5",
+    "configured_model": "gpt-6.3-astra",
+    "model_id_source": "local Codex default, no server model attestation",
+    "lade_checkout_head": "8f235a366ae72a586d0b50f88c8aa3cfc49aed1a",
+    "lean": "4.36.0",
+    "node": "24.22.1",
+    "platform": "macOS arm64",
+    "ladec_native_sha256": "59cb80e1f7e29bb00130ad235f7c9b44482971ed96d2f2156672c4b8b80bbd04"
+  },
+  "sessions": {
+    "builder": {
+      "count": 4,
+      "effort": "medium",
+      "sandbox": "workspace-write",
+      "prompts": "build/prompts/",
+      "outputs": [
+        "rank.lade",
+        "wiki.md",
+        "book.lade",
+        "Form.lean"
+      ]
+    },
+    "reader": {
+      "count": 32,
+      "effort": "low",
+      "sandbox": "read-only",
+      "prompt_pattern": "results/raw/<arm><order>[L].prompt"
+    },
+    "runs_per_builder": 1,
+    "order": {
+      "1": "forward",
+      "2": "reverse within task block"
+    },
+    "random_seed_for_model": null,
+    "isolation": "fresh ephemeral Codex sessions, separate working directories, input restrictions by instructions, no web, no memory, no subagents. One batch per session. No information-flow sandbox claim.",
+    "model_tools": "Only memory.txt for readers, and a mandatory batch call of run-checks.mjs for C T V P. Captured commands and exit codes in results/raw. Same packets reused for stress."
+  },
+  "arms": {
+    "N": "Closed book. Rules included in evaluation prompt as for every group.",
+    "R": "Agent authored character/unigram and bigram BM25. Top 3 per question including options and per short write assertion. Deduplicated batch union of 70 original blocks, in original order.",
+    "W": "Entire agent authored linked Markdown wiki.",
+    "F": "Text rendering of agent authored Lade facts and event deltas, no execution at answer time.",
+    "C": "F plus execution of Lade states and prefix balance checks on write candidates.",
+    "T": "C plus Lean elaboration of the verb and source/destination constraint for each write.",
+    "V": "T plus Lean #eval of valid on well-typed writes.",
+    "P": "V plus a decidable equality proof checked by the Lean kernel for each evaluated boolean, checked for axiom dependencies."
+  },
+  "evaluation": {
+    "Q": "24 original-text, inference and counterfactual questions. Key by experimenter. Grounded requires correct answer and all designated ID groups, at most three unique or repeated references combined, all visible in packet. Slash means alternative. Ampersand means conjunction. No semantic judgment of other citations.",
+    "M": "16 synthetic independent write admission requests with a separate textual assertion, defined by experimenter. No persistent edit.",
+    "L": "24 synthetic requests, 32 moves each. Secondary stress test designed after the short test. No text assertions. Generation seed 49341. Prefix violations repaid immediately.",
+    "decisions_in_priority_order": {
+      "T": "invalid verb/endpoints",
+      "P": "amount or prefix error",
+      "S": "false or unsupported source assertion",
+      "Y": "accept"
+    },
+    "checks": "results/machine.tsv counts each write once, using the matching tool outputs of both orderings. results/negative.tsv is a separate mechanical Boolean-flip control. No additional model calls.",
+    "scope": "The experimenter specified the ledger interface and admissible routes. The formal agent built the Lean definitions and proof. The runtime uses starting stocks from the Lade agent. No formalization of textual entailment. The answers were scored against fixed keys, with no independent human adjudication.",
+    "matched_rules": "Post-hoc control by the experimenter, no new model calls. The same allowed verb/endpoint triples were implemented as ordinary runtime comparisons on raw candidate strings in tools/machine.lade and combined with captured C results. Compared with T on the same 40 requests."
+  },
+  "offline_replay_from_lade_root": "bash /path/to/Trial1/replay.sh --lean"
+}

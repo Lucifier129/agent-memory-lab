@@ -1,0 +1,17 @@
+import {Question,show,oracle} from "./engine";
+import {faulty} from "./fault";
+export fn focal(i:number,qs:Question[]):number {
+  const unknown=i%4==3 || i%4==0;
+  let j=0;
+  for q in qs {
+    if (oracle(q,false)<0)==unknown {return j;}
+    j=j+1;
+  }
+  throw Error("no target");
+}
+export fn sparse(i:number,book:string,qs:Question[]):string {
+  const lines=show("C",book,qs).split("\n");
+  const k=lines.length-qs.length+focal(i,qs);
+  lines[k]=faulty(book,qs).split("\n")[k];
+  lines.join("\n")
+}

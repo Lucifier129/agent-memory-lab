@@ -1,0 +1,42 @@
+import {Kernel, make, encode, fold, expected} from "./trial";
+export data Saved {file: string, body: string}
+export fn files(k: Kernel,n: number,seed: number): Saved[] {
+  const base = make(k,seed,n-2);
+  const tail = base.labels.join(" ");
+  const good = "落BE2 復EB2 " ++ tail;
+  const bad = "復EB2 落BE2 " ++ tail;
+  const state = expected(base.end);
+  const alt = if state == "21/2/7" {"22/1/7"} else {"21/2/7"};
+  const result: Saved[] = [];
+  for mode in ["R","I","P"] {
+    const labels = good.split(" ");
+    const live = fold(k,mode == "P",labels.map((t) => encode(k,t)),n);
+    if k.show(live) != state {throw Error("export mismatch");}
+    const id = mode ++ "-" ++ String(n) ++ "-" ++ String(seed) ++ "-";
+    result.push(Saved {file:id ++ "clean",body:state ++ "\n" ++ good});
+    result.push(Saved {file:id ++ "altered",body:state ++ "\n" ++ bad});
+    result.push(Saved {file:id ++ "stale",body:alt ++ "\n" ++ good});
+  }
+  return result;
+}
+// Full untrusted import. Serialized stocks are claims, never a continuation constructor.
+export fn openFile(k: Kernel, mode: string, body: string): string {
+  const parts = body.split("\n");
+  const ops: unknown[] = [];
+  for label in parts[1].split(" ") {
+    const verb = label.slice(0,3);
+    const q = Number(label.slice(3));
+    if !["落BE","摘BS","復EB"].includes(verb) || q < 1 || q > 30 || String(q) != label.slice(3) || q % 1 != 0 {return "bad-encoding";}
+    ops.push(encode(k,label));
+  }
+  const x = fold(k,mode == "P",ops,ops.length);
+  if k.blocked(x) {return "bad-history";}
+  if k.show(x) != parts[0] {return "bad-stock";}
+  "ok"
+}
+export fn fileExpected(kind: string): string {
+  if kind == "clean" {return "ok";}
+  if kind == "altered" {return "bad-history";}
+  if kind == "stale" {return "bad-stock";}
+  throw Error(kind);
+}

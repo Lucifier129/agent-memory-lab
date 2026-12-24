@@ -1,0 +1,1 @@
+{"seeds":[151,152,153,154,155,156,157,158],"compare":["W","C"],"aim":"Repeat the saturated main evaluation with 360 rather than 120 edits, hold the exact baseline, tool budget, metrics and promotion gate fixed. Report separately. This cannot retroactively promote the original arm."}

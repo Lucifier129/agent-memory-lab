@@ -1,0 +1,10 @@
+phase	book	Dout	Sout	Tout	Dgain	Sgain	Tgain	Dextra	wins	quality	used	pass
+confirm	B	1438	2410	2205	0	0	0	0	4	true	true	-
+confirm	C	1390	2185	2259	0	0	0	0	4	true	true	-
+confirm	both	2828	4595	4464	0	0	0	0	8	true	true	true
+count	B	1069	1652	1479	57	4041	-1	-3984	2	true	true	-
+count	C	882	1542	1545	608	-13	-89	621	2	true	true	-
+count	both	1951	3194	3024	665	4028	-90	-3363	4	true	true	false
+rank	B	1430	1976	1341	430	-527	-16	446	2	false	true	-
+rank	C	909	1610	1324	542	-262	141	401	3	true	true	-
+rank	both	2339	3586	2665	972	-789	125	847	5	false	true	false

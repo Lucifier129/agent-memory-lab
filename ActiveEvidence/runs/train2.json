@@ -1,0 +1,109 @@
+{
+  "id": "train2",
+  "i": 2,
+  "arm": "train",
+  "leaf": "large dense",
+  "prompt": "你是《西游记》原文校勘 Agent。修复残缺的引语出处索引。card.json 依原文顺序列出一组提到同一称谓的块，判断每块是否有目标字串“称谓道：「”（精确字面，笑道不计，限单块）。已有 counts 是这张表零基区间 [lo,hi) 里真值为 1 的块数。兼容的整张索引叫 worlds，字符串的各位对应 ids。要求用尽量少的原文块排除所有错误索引，正确优先。可以自由设计区分问题，选查哪一块；读完一块返回真值、排除情况和原文节选，完整块在 evidence.jsonl。由原文决定真值。不要猜测。遇到已确定的块不需再问。\n./lab state 列现有歧义和每块为真的候选数；./lab ask B012 B034 ... 按你给的顺序查证若干块，跳过确定项，随时根据剩余歧义再问；./lab auto 用当前 policy.lade 的 choose 自动逐次决定问哪个块，直至只剩一项。可以混用，证据累计。最终只提交工具显示的 answer 后的 01 串。不要附加说明。只能通过 ./lab 访问原文，不得越出目录、直接读底本、篡改证据、改工具、联网、委派或询问用户。编程只能用 Lade。\n\n你负责在实际处理本题时沉淀一个可迁移的提问程序。先看已有歧义、policy.lade 和已有经验 method.txt。你可以自主创建、改进或沿用程序，避免固定题号或答案。export fn choose(ids:string[],worlds:string[]):number 只返回下一次要核查的有争议列的零基下标，工具据原文自动更新 worlds 再调用。仔细思考什么问题最能排除候选。至少一次使用 ./lab auto 取得新证据，确保程序可用。将可复用的取证经验写入 method.txt，供未来仅有文字的研究者使用，最多 250 个汉字。不写本次答案，不写报告。没有其他需要修改的文件。Lade 支持 fn、let、const、while、for x in xs、if、else、return、Math.abs、Math.max、s.slice(i,i+1)、xs.length、xs.filter((s)=>条件)、xs.push(x)，字符串拼接用 ++，小数用 let v:number=0，不能使用传统 for。需要时可 ./ladec policy.lade --check 。\n",
+  "initial": {
+    "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+    "method": "把每个兼容索引视作一个候选。逐列数出含目标字串的候选数，跳过全有或全无的列。优先查有、无两组人数最接近的列，这样无论原文结果如何，本轮至少能排除尽可能多的候选。只在单块内逐字核对称谓、动词和标点，出现一次即记真。剔除与查证结果不符的候选，重新分组，直到只剩一个索引。\n"
+  },
+  "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+  "method": "逐列统计候选中为真的个数。全真或全假的列无需查。若候选共N个，其中k个为真，查这一列至少排除min(k,N−k)个，优先选此数最大的列。若几列在所有候选中取值相同或恰好相反，查一列即可推知其余。每次只在单块内逐字核对称谓紧接的道字、冒号和左引号，笑道不计，多次命中仍只记一。保留与原文相符的候选，重新统计，直到只剩一个。\n",
+  "answer": "1100110000101101",
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'cat policy.lade method.txt; ./lab state'",
+      "aggregated_output": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n把每个兼容索引视作一个候选。逐列数出含目标字串的候选数，跳过全有或全无的列。优先查有、无两组人数最接近的列，这样无论原文结果如何，本轮至少能排除尽可能多的候选。只在单块内逐字核对称谓、动词和标点，出现一次即记真。剔除与查证结果不符的候选，重新分组，直到只剩一个索引。\ntarget 八戒道：「   alternatives 90\nB016..B056=8\nB046..B054=2\nB020..B031=3\nB031..B044=0\nB031..B043=0\nB031..B056=4\npositive counts B016:90 B020:54 B022:54 B028:54 B029:54 B030:54 B031:0 B042:0 B043:0 B044:0 B045:60 B046:60 B051:60 B054:60 B055:60 B056:60\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc \"cat > method.txt <<'EOF'\n逐列统计候选中为真的个数。全真或全假的列无需查。若候选共N个，其中k个为真，查这一列至少排除min(k,N−k)个，优先选此数最大的列。若几列在所有候选中取值相同或恰好相反，查一列即可推知其余。每次只在单块内逐字核对称谓紧接的道字、冒号和左引号，笑道不计，多次命中仍只记一。保留与原文相符的候选，重新统计，直到只剩一个。\nEOF\n./lab auto\"",
+      "aggregated_output": "B020 1 90>54 笑得打跌。八戒道：「哥呵，你笑怎的？」行\nB022 0 54>27 守行李，教八戒解包袱，取些米糧，借他鍋灶\nB028 0 27>9 即便聽見。八戒正在廚房裏做飯，先前聽見說\nB045 1 9>6 來問誰？」八戒道：「哥哥，吃的忙了些，不\nB055 0 6>3 干我事。是八戒隔壁聽見那兩個道童吃甚麼人\nB046 0 3>1 獻，只聽得八戒還嚷甚麼「人參果吃得不快活\ntarget 八戒道：「   alternatives 1\nanswer 1100110000101101\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "usage": {
+    "input_tokens": 53068,
+    "cached_input_tokens": 43907,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 277,
+    "reasoning_output_tokens": 14
+  },
+  "start": 1798036065557,
+  "end": 1798036090522,
+  "evidence": [
+    {
+      "__typename": "Step",
+      "j": 1,
+      "id": "B020",
+      "pre": 90,
+      "yes": 54,
+      "post": 54,
+      "b": "1",
+      "quote": "B020 子笑道：「不瞞老師說，這兩個字，上頭的，禮上還當﹔下邊的，還受不得我們的香火，是家師父諂佞出來的。」三藏道：「何為諂佞？」童子道：「三清是家師的朋友，四帝是家師的故人﹔九曜是家師的晚輩，元辰是家師的下賓。」那行者聞言，就笑得打跌。八戒道：「哥呵，你笑怎的？」行者道：「只講老孫會搗鬼，原來這道童會綑風。」三藏道：「令師何在？」童子道：「家師元始天尊降",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 2,
+      "id": "B022",
+      "pre": 54,
+      "yes": 27,
+      "post": 27,
+      "b": "0",
+      "quote": "B022 進來就出去，顯得沒了方情。常言道：『鷺鷥不吃鷺鷥肉。』他師既是不在，攪亂他做甚？你去山門前放馬，沙僧看守行李，教八戒解包袱，取些米糧，借他鍋灶，做頓飯吃，待臨行，送他幾文柴錢，便罷了。各依執事，讓我在此歇息歇息，飯畢就行。」他三人果各依執事而去。",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 3,
+      "id": "B028",
+      "pre": 27,
+      "yes": 18,
+      "post": 9,
+      "b": "0",
+      "quote": "B028 噫！原來有這般事哩。他那道房，與那廚房緊緊的間壁，這邊悄悄的言語，那邊即便聽見。八戒正在廚房裏做飯，先前聽見說取金擊子，拿丹盤，他已在心﹔又聽見他說唐僧不認得是人參果，即拿在房裏自吃。口裏忍不住流涎道：「怎得一個兒嘗新？」自家身子又狼犺，不能勾得動，只等行者來，與他計較。他在那鍋門前更無心燒火，不時的伸頭探腦，出來觀看。不多時，見行者牽將馬來，拴在",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 10,
+      "id": "B045",
+      "pre": 9,
+      "yes": 6,
+      "post": 6,
+      "b": "1",
+      "quote": "B045 「甚麼味道？」行者道：「悟淨，不要睬他。──你倒先吃了，又來問誰？」八戒道：「哥哥，吃的忙了些，不像你們細嚼細嚥，嘗出些滋味。我也不知有核無核，就吞下去了。哥呵，為人為徹。已經調動我這饞蟲，再去弄個兒來，老豬細細的吃吃。」行者道：「兄弟，你好不知止足。這個東西，比不得那米食麵食，撞著儘飽。像這一萬年只結得三十個，我們吃他這一個，也是大有緣法，不等小",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 14,
+      "id": "B055",
+      "pre": 6,
+      "yes": 3,
+      "post": 3,
+      "b": "0",
+      "quote": "B055 他，笑的就是他。」行者喝道：「我老孫生的是這個笑容兒，莫成為你不見了甚麼果子，就不容我笑？」三藏道：「徒弟息怒。我們是出家人，休打誑語，莫吃昧心食。果然吃了他的，陪他個禮罷，何苦這般抵賴？」行者見師父說得有理，他就實說道：「師父，不干我事。是八戒隔壁聽見那兩個道童吃甚麼人參果，他想一個兒嘗新，著老孫去打了三個，我兄弟各人吃了一個。如今吃也吃了，待要",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 11,
+      "id": "B046",
+      "pre": 3,
+      "yes": 2,
+      "post": 1,
+      "b": "0",
+      "quote": "B046 可。罷罷罷，勾了。」他欠起身來，把一個金擊子，瞞窗眼兒，丟進他道房裏，竟不睬他。那獃子只管絮絮叨叨的唧噥。不期那兩個道童復進房來取茶去獻，只聽得八戒還嚷甚麼「人參果吃得不快活，再得一個兒吃吃才好。」清風聽見，心疑道：「明",
+      "how": "auto"
+    }
+  ]
+}

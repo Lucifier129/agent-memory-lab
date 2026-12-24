@@ -1,0 +1,88 @@
+export data Sample {id:string,phase:string,i:number,book:string,arm:string,correct:number,ran:number,full:number,find:number,macro:number,calls:number,failed:number,input:number,uncached:number,output:number,thinking:number,ms:number}
+fn total(xs:Sample[],key:string):number {
+ let n:number=0;
+ for x in xs {
+  if key=="output" {n=n+x.output;}
+  if key=="input" {n=n+x.input;}
+  if key=="uncached" {n=n+x.uncached;}
+  if key=="thinking" {n=n+x.thinking;}
+  if key=="ms" {n=n+x.ms;}
+  if key=="correct" {n=n+x.correct;}
+  if key=="full" {n=n+x.full;}
+  if key=="find" {n=n+x.find;}
+  if key=="macro" {n=n+x.macro;}
+  if key=="calls" {n=n+x.calls;}
+  if key=="failed" {n=n+x.failed;}
+  if key=="ran" {n=n+x.ran;}
+ }
+ n
+}
+export fn totals(rows:Sample[]):string[] {
+ const cols=["correct","ran","full","find","macro","calls","failed","input","uncached","output","thinking","ms"];
+ const out=["phase\tarm\tsessions\t" ++ cols.join("\t")];
+ for phase in ["pilot","learn","given","hidden","all"] {
+  for a in ["M","T","S","D","H","P","all"] {
+   const part=rows.filter((r)=>(phase=="all" || r.phase==phase) && (a=="all" || r.arm==a));
+   if part.length>0 {out.push([phase,a,String(part.length),cols.map((key)=>String(total(part,key))).join("\t")].join("\t"));}
+  }
+ }
+ out
+}
+export fn compare(rows:Sample[],path:boolean):string[] {
+ const out:string[]=[if path {"phase\tvs\tstep\tbook\tsaving\tincrementalSetup\tcumulativeNet\tbaseCorrect\tnewCorrect"} else {"phase\tvs\tsaved\tbaseline\twins\tB\tC\tquality\tusedBoth\tsetup\tnet\tpass"}];
+ for phase in ["given","hidden"] {
+  const pairs=if phase=="given" {["TM","ST","DS","DM","HD"]} else {["DT","PT","DP"]};
+  for pair in pairs {
+   const a=pair.slice(0,1);const b=pair.slice(1);
+   const x=rows.filter((r)=>r.phase==phase && r.arm==a);
+   const y=rows.filter((r)=>r.phase==phase && r.arm==b);
+   if x.length!=6 || y.length!=6 {continue;}
+   const prep=total(rows.filter((r)=>r.phase=="learn" && r.arm==a),"output");
+   const savings=total(y,"output")-total(x,"output");
+   const quality=total(x,"correct")>=total(y,"correct") && total(x,"full")>=total(y,"full");
+   let wins=0;let net:number=0-prep;let bookB:number=0;let bookC:number=0;
+   for r in x {
+    const old=y.filter((u)=>u.i==r.i)[0];
+    const gain=old.output-r.output;
+    if gain>0 {wins=wins+1;}
+    net=net+gain;
+    if r.book=="B" {bookB=bookB+gain;} else {bookC=bookC+gain;}
+    if path {out.push([phase,pair,String(r.i),r.book,String(gain),String(prep),String(net),String(old.correct),String(r.correct)].join("\t"));}
+   }
+   const key=if a=="H" {"macro"} else {"find"};
+   const both=["B","C"].filter((v)=>total(x.filter((r)=>r.book==v && r.full==1),key)>0).length==2;
+   const passed=quality && wins>=5 && 100*savings>=15*total(y,"output") && bookB>0 && bookC>0 && (a=="T" || both) && net>0;
+   if !path {out.push([phase,pair,String(savings),String(total(y,"output")),String(wins),String(bookB),String(bookC),String(quality),String(both),String(prep),String(net),String(passed)].join("\t"));}
+  }
+ }
+ out
+}
+// Complete subset enumeration over the six observed pairs. No independence assumption.
+export fn repayment(rows:Sample[]):string[] {
+ const out=["batches\tsubsets\trepaid\tminNet\tmaxNet"];
+ const ds=rows.filter((r)=>r.phase=="hidden" && r.arm=="P");
+ const setup=total(rows.filter((r)=>r.phase=="learn" && r.arm=="P"),"output");
+ if ds.length!=6 {return out;}
+ for size in [1,2,3,4,5,6] {
+  let n=0;let paid=0;let lo:number=100000000;let hi:number=-100000000;
+  let bits=1;
+  while bits<64 {
+   let b:number=bits;let count=0;let gain:number=0-setup;
+   for d in ds {
+    if b%2==1 {
+     count=count+1;
+     gain=gain+total(rows.filter((r)=>r.phase=="hidden" && r.arm=="T" && r.i==d.i),"output")-d.output;
+    }
+    b=Math.floor(b/2);
+   }
+   if count==size {
+    n=n+1;
+    if gain>0 {paid=paid+1;}
+    lo=Math.min(lo,gain);hi=Math.max(hi,gain);
+   }
+   bits=bits+1;
+  }
+  out.push([String(size),String(n),String(paid),String(lo),String(hi)].join("\t"));
+ }
+ out
+}

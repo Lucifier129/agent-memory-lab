@@ -1,0 +1,9 @@
+group	QA_correct	QA_n	QA_grounded	short_correct	short_n	short_false_accept	long_correct	long_n	long_false_accept	long_type_hit	long_prefix_hit	long_valid_hit
+N	40	48	0	31	32	1	47	48	0	16	16	15
+R	48	48	40	31	32	1	48	48	0	16	16	16
+W	48	48	44	32	32	0	48	48	0	16	16	16
+F	48	48	42	32	32	0	48	48	0	16	16	16
+C	48	48	42	32	32	0	48	48	0	16	16	16
+T	48	48	41	32	32	0	48	48	0	16	16	16
+V	48	48	41	32	32	0	48	48	0	16	16	16
+P	48	48	38	32	32	0	48	48	0	16	16	16

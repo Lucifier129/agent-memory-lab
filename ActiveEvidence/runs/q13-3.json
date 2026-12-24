@@ -1,0 +1,120 @@
+{
+  "id": "q13-3",
+  "i": 13,
+  "arm": "3",
+  "leaf": "small light",
+  "prompt": "你是《西游记》原文校勘 Agent。修复残缺的引语出处索引。card.json 依原文顺序列出一组提到同一称谓的块，判断每块是否有目标字串“称谓道：「”（精确字面，笑道不计，限单块）。已有 counts 是这张表零基区间 [lo,hi) 里真值为 1 的块数。兼容的整张索引叫 worlds，字符串的各位对应 ids。要求用尽量少的原文块排除所有错误索引，正确优先。可以自由设计区分问题，选查哪一块；读完一块返回真值、排除情况和原文节选，完整块在 evidence.jsonl。由原文决定真值。不要猜测。遇到已确定的块不需再问。\n./lab state 列现有歧义和每块为真的候选数；./lab ask B012 B034 ... 按你给的顺序查证若干块，跳过确定项，随时根据剩余歧义再问；./lab auto 用当前 policy.lade 的 choose 自动逐次决定问哪个块，直至只剩一项。可以混用，证据累计。最终只提交工具显示的 answer 后的 01 串。不要附加说明。只能通过 ./lab 访问原文，不得越出目录、直接读底本、篡改证据、改工具、联网、委派或询问用户。编程只能用 Lade。\n\n可自由选用之前留下的方法和 policy.lade，也可以自己决定问题直接 ask 或改写 policy.lade。仅允许修改 policy.lade。正确优先，节省原文查询和作答开销。\n",
+  "initial": {
+    "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+    "method": "把每张候选索引看作一行。逐列统计剩余N行中有k行为真，跳过全真、全假的列。优先查使min(k,N−k)最大的列，保证无论原文如何都能排除尽量多的行。取值相同或互补的列只需查其一。只在单块内逐字找称谓紧接“道：「”，笑道、叫声不计，多次命中只记一。保留与查证结果一致的行，重新统计，直到只剩一行。衡量最坏查证次数时，若查q次，最多区分2的q次方行，可据此判断策略是否已达理论下限。\n"
+  },
+  "policy": "export fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+  "method": "把每张候选索引看作一行。逐列统计剩余N行中有k行为真，跳过全真、全假的列。优先查使min(k,N−k)最大的列，保证无论原文如何都能排除尽量多的行。取值相同或互补的列只需查其一。只在单块内逐字找称谓紧接“道：「”，笑道、叫声不计，多次命中只记一。保留与查证结果一致的行，重新统计，直到只剩一行。衡量最坏查证次数时，若查q次，最多区分2的q次方行，可据此判断策略是否已达理论下限。\n",
+  "answer": "011010101100",
+  "events": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc './lab state | head -40; cat policy.lade | head -60'",
+      "aggregated_output": "target 行者道：「   alternatives 108\nB018..B030=6\nB018..B021=2\nB022..B023=1\nB026..B029=2\npositive counts B018:54 B019:54 B020:54 B021:54 B022:54 B023:54 B024:36 B025:36 B026:72 B028:72 B029:72 B030:36\nexport fn choose(ids:string[],worlds:string[]):number {\n let best=-1;\n let gap:number=worlds.length;\n let i=0;\n while i<ids.length {\n  const j=i;\n  const ones=worlds.filter((w)=>w.slice(j,j+1)==\"1\").length;\n  const diff=Math.abs(worlds.length-2*ones);\n  if diff<gap {\n   gap=diff;\n   best=i;\n  }\n  i=i+1;\n }\n best\n}\n",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc './lab auto'",
+      "aggregated_output": "B018 0 108>54 口。只見那行者自南山頂上摘了幾個桃子，托\nB022 1 54>27 人性命。」行者道：「師父莫怪，你且來看看\nB019 1 27>18 誰？」行者道：「師父，你面前這個女子\nB020 1 18>9 是個好人。行者道：「師父，我知道你了，你\nB024 1 9>3 回去罷。」行者道：「師父，你教我回那裏去\nB026 1 3>2 二十遍。」行者道：「三十遍也由你，只是我\nB028 1 2>1 將來了。」行者道：「兄弟莫要胡說，那女子\ntarget 行者道：「   alternatives 1\nanswer 011010101100\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "usage": {
+    "input_tokens": 52019,
+    "cached_input_tokens": 43370,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 105,
+    "reasoning_output_tokens": 0
+  },
+  "start": 1798036271234,
+  "end": 1798036301771,
+  "evidence": [
+    {
+      "__typename": "Step",
+      "j": 0,
+      "id": "B018",
+      "pre": 108,
+      "yes": 54,
+      "post": 54,
+      "b": "0",
+      "quote": "B018 旁邊卻惱壞了八戒，那獃子努著嘴，口裏埋怨道：「天下和尚也無數，不曾像我這個老和尚罷軟。現成的飯，三分兒倒不吃，只等那猴子來，做四分才吃。」他不容分說，一嘴把個罐子拱倒，就要動口。只見那行者自南山頂上摘了幾個桃子，托著缽盂，一觔斗，點將回來，睜火眼金睛觀看，認得那女子是個妖精，放下缽盂，掣鐵棒，當頭就打。諕得個長老用手扯住道：「悟空，你走將來打",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 4,
+      "id": "B022",
+      "pre": 54,
+      "yes": 27,
+      "post": 27,
+      "b": "1",
+      "quote": "B022 從，無故傷人性命。」行者道：「師父莫怪，你且來看看這罐子裏是甚東西？」沙僧攙著長老，近前看時，那裏是甚香米飯，卻是一罐子拖尾巴的長蛆﹔也不是麵觔，卻是幾個青蛙、癩蝦蟆，滿地亂跳。長老才有三分兒信了。怎禁豬八戒氣不忿，在傍漏八分兒唆嘴道：「師父，說起這個女子，他是此間農婦，因為送飯下田，路遇我等，卻怎麼栽他是個妖怪？哥哥的棍重，走將來試手打他一下，不",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 1,
+      "id": "B019",
+      "pre": 27,
+      "yes": 18,
+      "post": 18,
+      "b": "1",
+      "quote": "B019 誰？」行者道：「師父，你面前這個女子，莫當做個好人，他是個妖精，要來騙你哩。」三藏道：「你這個猴頭，當時倒也有些眼力，今日如何亂道？這女菩薩有此善心，將這飯要齋我等，你怎麼說他是個妖精？」行者笑道：「師父，你那裏認得。老孫在水簾洞裏做妖魔時，若想人肉吃，便是這等：或變金銀，或變莊臺，或變醉人，或變女色。有那等痴心的愛上我，我就迷他到洞裏，盡意隨心，",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 2,
+      "id": "B020",
+      "pre": 18,
+      "yes": 9,
+      "post": 9,
+      "b": "1",
+      "quote": "B020 或蒸或煮受用﹔吃不了，還要曬乾了防天陰哩。師父，我若來遲，你定入他套子，遭他毒手。」那唐僧那裏肯信，只說是個好人。行者道：「師父，我知道你了，你見他那等容貌，必然動了凡心。若果有此意，叫八戒伐幾棵樹來，沙僧尋些草來，我做木匠，就在這裏搭個窩鋪，你與他圓房成事，我們大家散了，卻不是件事業？何必又跋涉，取甚經去？」那長老原是個軟善的人，那裏吃得他這句",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 6,
+      "id": "B024",
+      "pre": 9,
+      "yes": 3,
+      "post": 3,
+      "b": "1",
+      "quote": "B024 時時常要方便，念念不離善心，掃地恐傷螻蟻命，愛惜飛蛾紗罩燈。你怎麼步步行兇，打死這個無故平人，取將經來何用？你回去罷。」行者道：「師父，你教我回那裏去？」唐僧道：「我不要你做徒弟。」行者道：「你不要我做徒弟，只怕你西天路去不成。」唐僧道：「我命在天，該那個妖精蒸了吃，就是煮了，也算不過。終不然，你救得我的大限？你快回去。」行者道：「師父，我回去便也",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 8,
+      "id": "B026",
+      "pre": 3,
+      "yes": 2,
+      "post": 2,
+      "b": "1",
+      "quote": "B026 就念二十遍。」行者道：「三十遍也由你，只是我不打人了。」卻才伏侍唐僧上馬，又將摘來桃子奉上。唐僧在馬上也吃了幾個，權且充饑。卻說那妖精脫命昇空，原來行者那一棒不曾打殺妖精，妖精出神去了。他在那雲端裏咬牙切齒，暗恨行者道：「幾年只聞得講他手段，今日果然話不虛傳。那唐",
+      "how": "auto"
+    },
+    {
+      "__typename": "Step",
+      "j": 9,
+      "id": "B028",
+      "pre": 2,
+      "yes": 1,
+      "post": 1,
+      "b": "1",
+      "quote": "B028 一根彎頭竹杖，一步一聲的哭著走來。八戒見了，大驚道：「師父，不好了，那媽媽兒來尋人了。」唐僧道：「尋甚人？」八戒道：「師兄打殺的定是他女兒，這個定是他娘尋將來了。」行者道：「兄弟莫要胡說，那女子十八歲，這老婦有八十歲，怎麼六十多歲還生產？斷乎是個假的，等老孫去看來。」",
+      "how": "auto"
+    }
+  ]
+}

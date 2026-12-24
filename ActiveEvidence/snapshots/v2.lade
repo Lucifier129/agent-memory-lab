@@ -1,0 +1,16 @@
+export fn choose(ids:string[],worlds:string[]):number {
+ let best=-1;
+ let gap:number=worlds.length;
+ let i=0;
+ while i<ids.length {
+  const j=i;
+  const ones=worlds.filter((w)=>w.slice(j,j+1)=="1").length;
+  const diff=Math.abs(worlds.length-2*ones);
+  if diff<gap {
+   gap=diff;
+   best=i;
+  }
+  i=i+1;
+ }
+ best
+}

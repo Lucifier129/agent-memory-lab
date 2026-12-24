@@ -1,0 +1,50 @@
+export data Entry {
+  key: string, cluster: string, answer: string, expected: string,
+  refs: string, hit: boolean, grounded: boolean, passedBad: boolean, tool: string
+}
+fn covered(requirements: string, refs: string[], paper: string): boolean {
+  if requirements == "-" || refs.length == 0 || refs.length > 3 { return false; }
+  for ref in refs {
+    if ref.length != 4 || !ref.startsWith("B") || !paper.includes(ref) { return false; }
+  }
+  for group in requirements.split("&") {
+    let matched = false;
+    for one in group.split("/") {
+      if refs.includes("B" ++ one) { matched = true; }
+    }
+    if !matched { return false; }
+  }
+  true
+}
+export fn grade(gold: string[], answers: string[], paper: string, job: string): Entry[] {
+  const results: Entry[] = [];
+  if gold.length != answers.length { throw Error("unexpected line count " ++ job); }
+  for row in gold {
+    const columns = row.split("\t");
+    const key = columns[0];
+    const expected = columns[2];
+    const matches = answers.filter((a) => a.startsWith(key ++ " "));
+    if matches.length != 1 { throw Error("missing or duplicate " ++ job ++ " " ++ key); }
+    const bits = matches[0].trim().split(" ").filter((x) => x != "");
+    const answer = bits[1];
+    const refs = if bits.length > 2 { bits[2] } else { "-" };
+    const hit = answer == expected;
+    const grounded = key.startsWith("Q") && hit && covered(columns[3],refs.split(","),paper);
+    const passedBad = !key.startsWith("Q") && answer == "Y" && expected != "Y";
+    results.push(Entry { key, cluster: columns[1], answer, expected, refs, hit, grounded, passedBad, tool: job });
+  }
+  results
+}
+export fn summary(rows: Entry[]): number[] {
+  const q = rows.filter((x) => x.key.startsWith("Q"));
+  const m = rows.filter((x) => x.key.startsWith("M"));
+  const l = rows.filter((x) => x.key.startsWith("L"));
+  [
+    q.filter((x) => x.hit).length, q.length, q.filter((x) => x.grounded).length,
+    m.filter((x) => x.hit).length, m.length, m.filter((x) => x.passedBad).length,
+    l.filter((x) => x.hit).length, l.length, l.filter((x) => x.passedBad).length,
+    l.filter((x) => x.expected == "T" && x.hit).length,
+    l.filter((x) => x.expected == "P" && x.hit).length,
+    l.filter((x) => x.expected == "Y" && x.hit).length
+  ]
+}

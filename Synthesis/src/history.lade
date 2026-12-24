@@ -1,0 +1,21 @@
+import {ops,pieces} from "./core";
+import {words} from "./lib";
+export fn encode(expr:string):string {
+ const ws=words(expr);let out="";let i=0;
+ while i<ws.length {
+  const size=if ws[i]=="A" || ws[i]=="C" {2} else {1};
+  const op=ws.slice(i,i+size).join(" ");let k=0;
+  for x in ops() {if x==op {break;}k=k+1;}
+  if k>=10 {return "";}
+  out=out ++ String(k);i=i+size;
+ }
+ out
+}
+export fn accept(past:string[],answer:string):string[] {
+ const out:string[]=[];
+ for row in answer.trim().split("\n") {
+  const h=words(row.trim()).join(" ");const e=encode(h);
+  if e.length>=2 && past.filter((x)=>(" " ++ x ++ " ").includes(" " ++ h ++ " ")).length>0 && out.length<4 && !out.includes(h) {out.push(h);}
+ }
+ out
+}

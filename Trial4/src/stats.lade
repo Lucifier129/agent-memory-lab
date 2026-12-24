@@ -1,0 +1,74 @@
+import {sizes} from "./model";
+fn quantile(series: number[], pct:number): number {
+  const at = pct*(series.length-1);
+  const lo = Math.floor(at);
+  const hi = Math.ceil(at);
+  (series[lo]+(at-lo)*(series[hi]-series[lo]))/1000
+}
+fn us(series: number[]): string[] {
+  if series.length != 18 {throw Error("expected 18 observations");}
+  series.sort((a,b)=>a-b);
+  const cols:string[] = [];
+  for p in [0.25,0.5,0.75] {cols.push(String(Math.round(quantile(series,p)*100)/100));}
+  cols
+}
+export fn timing(lines:string[]):string[] {
+  const names:string[] = [];
+  const rows=lines.map((line)=>line.split("\t"));
+  for cols in rows { if !names.includes(cols[2]) {names.push(cols[2]);} }
+  const out=["n\tcase\tmode\tchecked\tedges\tp25_us\tmedian_us\tp75_us\trollback_median_us"];
+  for n in sizes() {
+    for name in names {
+      for mode in ["F","K","D"] {
+        const entries=rows.filter((r)=>r[0]==String(n) && r[2]==name && r[3]==mode);
+        const forward = entries.filter((r)=>r[5]=="0").map((r)=>Number(r[8]));
+        const rollback = entries.filter((r)=>r[5]=="1").map((r)=>Number(r[8]));
+        const top = entries[0];
+        for r in entries {
+          if r[6]!=top[6] || r[7]!=top[7] {throw Error("inconsistent work count");}
+        }
+        out.push([String(n),name,mode,top[6],top[7]].concat(us(forward)).concat([us(rollback)[1]]).join("\t"));
+      }
+    }
+  }
+  out
+}
+export fn indexStats(lines:string[]):string[] {
+  const rows=lines.map((line)=>line.split("\t"));
+  const out=["n\tp25_us\tmedian_us\tp75_us"];
+  for n in sizes() {
+    const ns=rows.filter((r)=>r[0]==String(n)).map((r)=>Number(r[3]));
+    out.push([String(n)].concat(us(ns)).join("\t"));
+  }
+  out
+}
+fn medianMS(values:number[]):number {
+  if values.length!=9 {throw Error("expected 9 runs");}
+  values.sort((a,b)=>a-b);
+  Math.round(values[4]/1000)/1000
+}
+export fn sessionStats(seq:string[],timed:string[]):string[] {
+  const detail=seq.map((line)=>line.split("\t"));
+  const perf=timed.map((line)=>line.split("\t"));
+  const out=["mode\tchecks\treused\treuse_percent\tmissed\twrong\tindex_ms\tupdates_ms\ttotal_ms"];
+  for m in ["F","K","D"] {
+    const edits=detail.filter((r)=>r[0]==m);
+    const samples=perf.filter((r)=>r[1]==m);
+    let checked:number=0;
+    let reused:number=0;
+    let missed:number=0;
+    let wrong:number=0;
+    for e in edits {
+      checked=checked+Number(e[5]);
+      reused=reused+Number(e[7]);
+      missed=missed+Number(e[8]);
+      wrong=wrong+Number(e[9]);
+    }
+    for r in samples {if Number(r[2]) != checked {throw Error("work mismatch");}}
+    if checked+reused!=48*65536 {throw Error("invalid coverage");}
+    const pct=Math.round(10000*reused/(reused+checked))/100;
+    const times=[3,4,5].map((i)=>String(medianMS(samples.map((r)=>Number(r[i])))));
+    out.push([m,String(checked),String(reused),String(pct),String(missed),String(wrong)].concat(times).join("\t"));
+  }
+  out
+}

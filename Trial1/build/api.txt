@@ -1,0 +1,29 @@
+在当前目录执行
+./ladec book.lade --target ts --out-dir out
+node --input-type=module -e 'import * as k from "./out/book.ts"; console.log(k.byRef("B001"))'
+
+Fact { ref: string, who: string, event: string, kind: string, note: string }
+ref 是空格分隔的证据块编号，who 是空格分隔的相关实体，发言者及动作主体看 note。event 是简体短标签。kind 区分实、言、令、规则、推测、误认、谋划、假话、推算。言仅表有人如此说，推算为据原文推导。按叙述次序排列，追述可能指更早事件。
+facts(): Fact[]  全部记录
+canonical(name: string): string  常用人名别名转索引名，未收录则原样返回
+byPerson(name: string): Fact[]  实体全名或别名，二童可合查，三星成员含集体记录
+byRef(block: string): Fact[]  用完整 B 加三位数字查依据，也可按前缀查
+byEvent(term: string): Fact[]  事件标签子串
+byKind(kind: string): Fact[]  分类精确匹配
+search(term: string): Fact[]  跨字段子串及别名检索，关键词宜用简体
+rules(term: string): Fact[]  规则类的标签或内容子串，空串列全部
+element(name: string): Fact[]  单字五行名精确查询
+
+Move { id: string, branch: number, earth: number, spent: number, ref: string }
+moves(): Move[]  时间顺序的整数增量，首笔初始化。branch 树上，earth 入土，spent 已摘走，后续食用不再记账。id 是短标识，ref 是原始依据。
+states(xs: Move[]): Move[]  输入增量表，每行返回该笔后累计值，保留 id 和 ref
+replace(xs: Move[], id: string, branch: number, earth: number, spent: number): Move[]  返回新表，按 id 替换三项增量，未匹配则内容不变。后续增量不自动调整，ref 仍指原记录，假设值不代表原文。
+valid(xs: Move[]): boolean  检查非空、原始初始化、各步非负整数库存及总量守恒，不判断情节是否吻合
+
+Node ES 模块调用示例
+import * as k from "./out/book.ts";
+console.log(k.byPerson("行者").filter(f => f.kind === "言"));
+console.log(k.byEvent("山门"), k.search("茶"), k.element("木"));
+const xs = k.moves();
+const ys = k.replace(xs, xs.at(-1).id, -1, 0, 1);
+console.log(k.states(xs), k.valid(ys), k.states(ys));

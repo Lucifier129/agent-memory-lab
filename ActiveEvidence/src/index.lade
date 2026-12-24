@@ -1,0 +1,56 @@
+export data Count {lo:number,hi:number,n:number}
+export data Card {name:string,ids:string[],counts:Count[]}
+export data Task {card:Card,book:string,truth:string,leaf:string,id:number}
+export fn bit(v:string,j:number):string {v.slice(j,j+1)}
+export fn ones(v:string):number {v.split("1").length-1}
+fn walk(v:string,t:Card,out:string[]):void {
+ const k=v.length;
+ for r in t.counts {
+  const seen=ones(v.slice(r.lo,r.hi));
+  if seen>r.n || seen+Math.max(0,r.hi-Math.max(k,r.lo))<r.n {return;}
+ }
+ if k==t.ids.length {out.push(v);return;}
+ walk(v ++ "0",t,out);walk(v ++ "1",t,out);
+}
+export fn enumerate(t:Card):string[] {
+ const out:string[]=[];walk("",t,out);out
+}
+export fn original(raw:string,id:string):string {
+ for line in raw.split("\n") {if line.startsWith(id ++ " ") {return line;}}
+ throw Error("missing " ++ id)
+}
+export fn observe(line:string,name:string):string {
+ if line.slice(5).includes(name ++ "道：「") {"1"} else {"0"}
+}
+export fn make(raw:string,id:number,leaf:string):Task {
+ const book=if id<10 {"A"} else if id%2==1 {"B"} else {"C"};
+ const term=if id<10 {["行者","八戒","三藏","行者","八戒","行者"][id-1]} else if id==17 || id==18 {"八戒"} else if id==19 || id==20 {"沙僧"} else {"行者"};
+ const size=if leaf.startsWith("small") {12} else {16};
+ const n=if leaf.includes("light") {3} else {5};
+ const all=raw.trim().split("\n").filter((x)=>x.slice(5).includes(term));
+ const fraction=if id<10 {[0,0.1,0.25,0.55,0.6,0.84][id-1]} else if id<=16 {(if book=="B" {0.15} else {0.33})} else {0.22};
+ const start=Math.floor(fraction*(all.length-size))+(if id>=11 && id<=16 {Math.floor((id-11)/2)*3} else {0});
+ const part=all.slice(start,start+size);
+ if part.length!=size {throw Error("short");}
+ const ids=part.map((x)=>x.slice(0,4));
+ const truth=part.map((x)=>observe(x,term)).join("");
+ let seed:number=2123+id*109;
+ const counts=[Count{lo:0,hi:size,n:ones(truth)}];
+ let it=0;
+ while counts.length<n+1 {
+  it=it+1;if it>100 {throw Error("counts");}
+  seed=seed*48271%2147483647;
+  const lo=seed%(size-2);
+  seed=seed*48271%2147483647;
+  const hi=lo+2+(seed%(size-lo-1));
+  if counts.filter((r)=>r.lo==lo && r.hi==hi).length==0 {counts.push(Count{lo,hi,n:ones(truth.slice(lo,hi))});}
+ }
+ Task{book,id,leaf,truth,card:Card{name:term,ids,counts}}
+}
+export fn keep(vs:string[],j:number,b:string):string[] {vs.filter((v)=>bit(v,j)==b)}
+export fn possibilities(vs:string[],j:number):number {
+ let n=0;for v in vs {if bit(v,j)=="1" {n=n+1;}}n
+}
+export fn open(vs:string[],j:number):boolean {
+ const n=possibilities(vs,j);n>0 && n<vs.length
+}

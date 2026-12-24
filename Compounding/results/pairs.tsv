@@ -1,0 +1,23 @@
+book	step	T	P	F	D	TminusP	FminusP	cumTwithBuild	cumPwithBuild	PcheaperBoth	reused
+B	1	604	576			28		3236	3208		
+B	2	1006	989	904		17	-85	4242	4197	false	
+B	3	501	678			-177		4743	4875		followingIds
+B	4	812	885	855		-73	-30	5555	5760	false	
+B	5	455	521			-66		6010	6281		
+B	6	902	488			414		6912	6769		followingIds
+B	7	1245	778	1372	1266	467	594	8157	7547	true	followingIds
+B	8	751	707	791		44	84	8908	8254	true	followingIds
+B	9	1021	613	893		408	280	9929	8867	true	followingIds
+B	10	731	420	929	1055	311	509	10660	9287	true	followingIds
+B	11	514	885	797		-371	-88	11174	10172	false	
+C	1	1012	1008			4		3729	3725		
+C	2	918	833	955		85	122	4647	4558	true	
+C	3	894	649			245		5541	5207		sameBlock
+C	4	755	740	1117		15	377	6296	5947	true	
+C	5	434	647			-213		6730	6594		sameBlock
+C	6	688	662			26		7418	7256		followingExcept
+C	7	836	616	1121	887	220	505	8254	7872	true	followingExcept
+C	8	542	442	1200		100	758	8796	8314	true	followingExcept
+C	9	895	510	1098		385	588	9691	8824	true	followingExcept
+C	10	685	692	1176	1000	-7	484	10376	9516	false	followingExcept
+C	11	863	729	793		134	64	11239	10245	true	

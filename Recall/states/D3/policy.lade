@@ -1,0 +1,44 @@
+fn belongs(name:string, group:string):boolean {
+  const monkey = name == "行者" || name == "大聖";
+  const master = name == "三藏" || name == "唐僧";
+  const team = monkey || master || name == "八戒" || name == "沙僧";
+  if group == "悟空" { return monkey }
+  if group == "师父" { return master }
+  if group == "师徒" { return team }
+  if group == "外客" { return !team }
+  return name == group;
+}
+
+export fn solve(turns:string[],jobs:string[]):string[] {
+  let results:string[] = [];
+  for job in jobs {
+    const fields = job.split("\t");
+    const lower = Number(fields[0]) - 1;
+    const k = Number(fields[4]);
+    let i:number = Number(fields[1]) - 1;
+    let next:number = -1;
+    let reply:string = "";
+    let reversed:string[] = [];
+    while i >= lower {
+      const row = turns[i].split("\t");
+      if next > i && next - i <= k && belongs(row[3],fields[2]) && (row[4] == "道" || row[4] == "笑道") {
+        reversed.push(row[0] ++ "-" ++ reply);
+        next = -1;
+      }
+      if belongs(row[3],fields[3]) && !row[5].includes("師父") {
+        next = i;
+        reply = row[0];
+      }
+      i = i - 1;
+    }
+    let pairs:string[] = [];
+    let p:number = reversed.length;
+    while p > 0 {
+      p = p - 1;
+      pairs.push(reversed[p]);
+    }
+    if pairs.length == 0 { results.push("-") }
+    else { results.push(pairs.join(",")) }
+  }
+  return results;
+}

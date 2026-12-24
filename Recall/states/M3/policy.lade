@@ -1,0 +1,44 @@
+fn groupOf(name:string):string {
+  if name == "行者" || name == "大聖" { return "悟空" }
+  if name == "三藏" || name == "唐僧" { return "师父" }
+  if name == "八戒" || name == "沙僧" { return name }
+  return "外客";
+}
+
+fn accepts(group:string, requested:string):boolean {
+  return group == requested || (requested == "师徒" && group != "外客");
+}
+
+export fn solve(turns:string[],jobs:string[]):string[] {
+  let results:string[] = [];
+  for job in jobs {
+    const args = job.split("\t");
+    let i:number = Number(args[0]) - 1;
+    if i < 0 { i = 0; }
+    const end = Number(args[1]);
+    const gap = Number(args[4]);
+    let pairs:string[] = [];
+    let latest:number = -1;
+    let startId:string = "";
+    while i < end && i < turns.length {
+      const fields = turns[i].split("\t");
+      const group = groupOf(fields[3]);
+      // 未配起话共享下一个合格应话，最晚一条若超距，更早的也超距。
+      if latest >= 0 && accepts(group, args[3]) && !fields[5].includes("師父") {
+        if i - latest <= gap {
+          pairs.push(startId ++ "-" ++ fields[0]);
+        }
+        latest = -1;
+      }
+      // 先应后起，允许同一行承接上文并发起下一对。
+      if accepts(group, args[2]) && (fields[4] == "道" || fields[4] == "笑道") {
+        latest = i;
+        startId = fields[0];
+      }
+      i = i + 1;
+    }
+    if pairs.length == 0 { results.push("-"); }
+    else { results.push(pairs.join(",")); }
+  }
+  return results;
+}

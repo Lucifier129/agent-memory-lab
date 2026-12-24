@@ -1,0 +1,32 @@
+import { make, encode, request, fold, Kernel } from "./trial";
+export fn queries(k: Kernel, mode: string, kind: string): string[] {
+  const rows: string[] = [];
+  for n in [16,256,4096,65536] {
+    const c = make(k, 8501, n);
+    const state = c.end;
+    const live = if mode == "R" {k.initial} else {fold(k,mode == "P",c.ops,n)};
+    const up = state.e > state.b;
+    const dir = if up {"復EB"} else {"落BE"};
+    const rev = if up {"落BE"} else {"復EB"};
+    const source = if up {state.e} else {state.b};
+    const left = if up {state.b} else {state.e};
+    const fs = [dir ++ String(source+1),dir ++ String(source),dir ++ String(source-1)];
+    const gs = ["摘BS1",rev ++ String(left+source),dir ++ "2"];
+    let j = 0;
+    while j < 3 {
+      const ix = (j + (n % 7)) % 3;
+      const f = fs[ix];
+      const g = gs[ix];
+      const id = "Q" ++ String(101 + rows.length);
+      if kind == "key" {
+        const answer = if !state.can(f) {"A"} else {if state.call(f).can(g) {"Y"} else {"B"}};
+        rows.push(id ++ " " ++ answer);
+      } else {
+        const ans = request(k,mode,c.ops,n,live,encode(k,f));
+        rows.push([id,String(n),f,k.show(ans),g].join(" "));
+      }
+      j = j + 1;
+    }
+  }
+  rows
+}

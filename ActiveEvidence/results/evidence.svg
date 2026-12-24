@@ -1,0 +1,49 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1060' height='1060' viewBox='0 0 1060 1060' font-family='Helvetica Neue, PingFang SC, sans-serif'>
+<rect x='0' y='0' width='1060' height='1060' rx='4' fill='#f3f6f8'/>
+<text x='50' y='52' font-size='19' fill='#007566' font-weight='700'>西游记   /   AGENT MEMORY     03</text>
+<text x='48' y='107' font-size='38' fill='#182f43' font-weight='700'>一次原文查证，如何支持两轮新推断</text>
+<text x='50' y='147' font-size='19' fill='#50657a' font-weight='400'>第 27–28 回    ·    1 表示原文块含有“行者道：「”这一字串，0 表示没有。</text>
+<rect x='36' y='178' width='988' height='315' rx='4' fill='#ffffff'/>
+<text x='65' y='224' font-size='25' fill='#182f43' font-weight='700'>跨题复用的最小依据</text>
+<rect x='66' y='246' width='258' height='118' rx='4' fill='#e7edf5'/>
+<text x='85' y='283' font-size='18' fill='#50657a' font-weight='500'>第一轮   翻开原文</text>
+<text x='85' y='337' font-size='35' fill='#546e92' font-weight='700'>B024  =  1</text>
+<text x='340' y='319' font-size='35' fill='#182f43' font-weight='500'>→</text>
+<rect x='396' y='246' width='258' height='118' rx='4' fill='#e2f3ee'/>
+<text x='415' y='283' font-size='18' fill='#50657a' font-weight='500'>第二轮   结合区间计数</text>
+<text x='415' y='337' font-size='35' fill='#007566' font-weight='700'>B030  =  0</text>
+<text x='670' y='319' font-size='35' fill='#182f43' font-weight='500'>→</text>
+<rect x='726' y='246' width='258' height='118' rx='4' fill='#e2f3ee'/>
+<text x='745' y='283' font-size='18' fill='#50657a' font-weight='500'>第三轮   结合区间计数</text>
+<text x='745' y='337' font-size='35' fill='#007566' font-weight='700'>B034  =  1</text>
+<text x='66' y='406' font-size='21' fill='#182f43' font-weight='600'>第二轮有 B024 + B025 + B030 = 1，第三轮有 B030 + B034 = 1。</text>
+<text x='66' y='451' font-size='19' fill='#50657a' font-weight='400'>撤回 B024 并重新推断，B030 和 B034 都回到未知。两个推断均可用底本独立核实。</text>
+<rect x='36' y='511' width='988' height='392' rx='4' fill='#ffffff'/>
+<text x='65' y='559' font-size='25' fill='#182f43' font-weight='700'>新读原文块数    /    两组章节合计</text>
+<rect x='616' y='542' width='20' height='17' rx='4' fill='#546e92'/>
+<text x='645' y='558' font-size='18' fill='#50657a' font-weight='500'>不带历史</text>
+<rect x='778' y='542' width='20' height='17' rx='4' fill='#007566'/>
+<text x='807' y='558' font-size='18' fill='#50657a' font-weight='500'>携带查证结果</text>
+<text x='67' y='625' font-size='20' fill='#182f43' font-weight='600'>第一轮   行者</text>
+<rect x='255' y='597' width='585' height='17' rx='4' fill='#546e92'/>
+<text x='854' y='613' font-size='18' fill='#182f43' font-weight='600'>13</text>
+<rect x='255' y='621' width='585' height='17' rx='4' fill='#007566'/>
+<text x='854' y='637' font-size='18' fill='#007566' font-weight='600'>13</text>
+<text x='67' y='698' font-size='20' fill='#182f43' font-weight='600'>第二轮   行者</text>
+<rect x='255' y='670' width='630' height='17' rx='4' fill='#546e92'/>
+<text x='899' y='686' font-size='18' fill='#182f43' font-weight='600'>14</text>
+<rect x='255' y='694' width='45' height='17' rx='4' fill='#007566'/>
+<text x='314' y='710' font-size='18' fill='#007566' font-weight='600'>1</text>
+<text x='67' y='771' font-size='20' fill='#182f43' font-weight='600'>第三轮   行者</text>
+<rect x='255' y='743' width='450' height='17' rx='4' fill='#546e92'/>
+<text x='719' y='759' font-size='18' fill='#182f43' font-weight='600'>10</text>
+<rect x='255' y='767' width='0' height='17' rx='4' fill='#007566'/>
+<text x='269' y='783' font-size='18' fill='#007566' font-weight='600'>0</text>
+<text x='67' y='844' font-size='20' fill='#182f43' font-weight='600'>改查八戒</text>
+<rect x='255' y='816' width='540' height='17' rx='4' fill='#546e92'/>
+<text x='809' y='832' font-size='18' fill='#182f43' font-weight='600'>12</text>
+<rect x='255' y='840' width='315' height='17' rx='4' fill='#007566'/>
+<text x='584' y='856' font-size='18' fill='#007566' font-weight='600'>7</text>
+<text x='48' y='945' font-size='18' fill='#50657a' font-weight='400'>第一轮共用同一批会话。后三轮用独立 Agent 比较。计数是新增查证次数，不含构建历史的 Token。</text>
+<text x='48' y='995' font-size='23' fill='#182f43' font-weight='600'>复用组全程新读 21 块，对照组 49 块。两组均完整恢复 8 张表。</text>
+</svg>

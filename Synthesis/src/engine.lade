@@ -1,0 +1,72 @@
+import {ops,example,pieces,check,fits,Example} from "./core";
+import {blocks,evaluate,words} from "./lib";
+export data Pool {codes:string[],visits:number}
+fn extend(prefix:string,a:number,c:number,r:number,w:number,early:boolean,out:string[]):number {
+ if a+c+r+w==0 {
+  if a==0 && c==0 && r==0 && w==0 {out.push(prefix);}
+  return 1;
+ }
+ let nodes:number=1;let d=0;
+ while d<10 {
+  const na=if d<2 {a-1} else {a};const nc=if d>=2 && d<4 {c-1} else {c};
+  const nr=if d>=4 && d<6 {r-1} else {r};const nw=if d>=6 {w-1} else {w};
+  if !early || (na>=0 && nc>=0 && nr>=0 && nw>=0) {nodes=nodes+extend(prefix ++ String(d),na,nc,nr,nw,early,out);}
+  d=d+1;
+ }
+ nodes
+}
+export fn pool(w:number,early:boolean):Pool {
+ const codes:string[]=[];
+ const visits=extend("",1,1,1,w,early,codes);
+ Pool{codes,visits}
+}
+export fn indexed(w:number,plans:string):string[] {plans.trim().split("\n").filter((c)=>c.length==w+3)}
+export fn expand(expr:string,history:string[]):string {
+ let s=expr;
+ let k=0;
+ for h in history {
+  k=k+1;
+  s=s.split("~" ++ String(k)).join(h);
+ }
+ words(s).join(" ")
+}
+export fn shorten(expr:string,history:string[]):string {
+ let s=" " ++ expr ++ " ";let k=0;
+ for h in history {
+  k=k+1;
+  s=s.split(" " ++ h ++ " ").join(" ~" ++ String(k) ++ " ");
+ }
+ s.trim()
+}
+export fn candidates(es:Example[],codes:string[],history:string[]):string[] {
+ const a:string[]=[];const b:string[]=[];
+ for code in codes {
+  if fits(code,es) {
+    const s=pieces(code);const t=shorten(s,history);
+    if s!=t {a.push(t);} else {b.push(s);}
+  }
+ }
+ a.concat(b)
+}
+export fn cli(src:string,table:string,plans:string,history:string[],args:string[],backend:string):string {
+ const t=table.trim().split("\n--\n");const lo=Number(t[0]);const hi=Number(t[1]);const w=Number(t[2]);
+ const rows=t[3].split("\n");const demo=t[4].split("\n");const ys=t[5].split("\n");const lines=blocks(src,lo,hi);
+ let j=0;const es:Example[]=[];
+ for row in demo {es.push(example(lines,row,ys[j]));j=j+1;}
+ if args[0]=="find" && backend!="manual" {
+   const codes=if backend=="simple" {pool(w,false).codes} else {indexed(w,plans)};
+   const found=candidates(es,codes,history);
+   const skip=if args.length>1 {Number(args[1])} else {0};
+   return String(found.length) ++ " candidates. Page from " ++ String(skip) ++ "\n" ++ found.slice(skip,skip+10).join("\n");
+ }
+ if args[0]=="run" && args.length==2 {
+  const expr=expand(args[1],history);
+  let matches=0;let k=0;
+  for row in demo {
+   if evaluate(lines,expr,words(row))==ys[k] {matches=matches+1;}
+   k=k+1;
+  }
+  return "examples " ++ String(matches) ++ "/" ++ String(demo.length) ++ "\n" ++ check(src,expr,rows,lo,hi).join("\n");
+ }
+ "usage: ./kb run 'expression'"
+}

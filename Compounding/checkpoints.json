@@ -1,0 +1,8 @@
+{
+  "purpose":"Separate the age of memory from changes in task difficulty, and isolate the P-prompt effect at zero history. Added during training, before selecting the held-out leaf. Descriptive diagnostic, not used to change the promotion gate.",
+  "queries":[9,10],
+  "books":["B","C"],
+  "depths":["0","3","6","full"],
+  "design":"For each exact question, give a fresh reader a frozen memory after zero, three, six and i-1 tasks. Same prompt within each arm, same question across both. P0 uses P prompt on initial Wiki. T0 is the existing F run. Full is the original longitudinal run. New snapshots are read-only forks with writes discarded after each call. T3,T6,P0,P3,P6 are 20 extra calls. No data from them influence the ordinary trajectories.",
+  "order":"By book. Reverse checkpoint order on alternate tasks. No cross-session subject memory. Same local platform, no independent model. Compare output cost and correctness at each depth. No inference of compounding from endpoint differences alone. Compare progressive declines to step changes and reversals."
+}

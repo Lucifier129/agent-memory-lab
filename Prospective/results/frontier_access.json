@@ -1,0 +1,12 @@
+{
+  "repo": "letta-ai/frontier-memory-corpus",
+  "revision": "v1.2",
+  "verified_manifest": "5ae336b7354a4cf32be050ac2ccb30c5df7d7e10279a77a65b7d2d9a9794cc60",
+  "listed": 800,
+  "full_corpus_verified": false,
+  "packaged_test_input": "smoke",
+  "docker_cli": false,
+  "modal_cli": true,
+  "scored_trials": 0,
+  "score": null
+}

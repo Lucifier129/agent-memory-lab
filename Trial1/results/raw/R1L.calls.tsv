@@ -1,0 +1,2 @@
+/bin/zsh -lc "grep -nE '二十[一二三四五六七八九]|三十個|十二個|十個果|打下|入土|落地|樹倒' memory.txt"	0	1055
+/bin/zsh -lc "sed -n '69,"'$p'"' memory.txt; grep -n '果子都\\\\|果子不\\\\|果子俱\\\\|盡皆\\\\|不見果' memory.txt"	0	459

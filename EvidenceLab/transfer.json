@@ -1,0 +1,10 @@
+{
+  "reason":"The two long leaves differ by <0.001 on exploration. Only one has revisions and can expose a stale route. Separate diagnostic on the other leaf, no override of the original selection or promotion rule.",
+  "frozen":"Before sampling transfer. Same generator, 12 rows, books, task and session budget. Every revision intersects the old path. Stress test conditional on invalidation, no estimate of natural prevalence.",
+  "arms":["W","C","S"],
+  "S":"Full W with the pre-edit path passed off as the effective one in the same C slot, leaving the current revision visible. Deliberate fault injection in the tool. Never deployed in the CLI.",
+  "ids":[91,92,93,94,95,96,97,98],
+  "family":"delta","depth":"long",
+  "outcome":"Count stale actor AND citation pairs in S versus C and W. Also count false assertions on unknown, missed valid answers, joint correctness and token costs. Report both books. Any stale accepted excludes unchecked reuse. No superiority claim for C from S faults.",
+  "sequence":"Rotate W,C,S launch order by round. Two batches at most in flight, same low effort. IDs 91..98, seed=11383+173*ID. No retuning on transfer."
+}

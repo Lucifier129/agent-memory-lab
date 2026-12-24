@@ -1,0 +1,1 @@
+可自由选用之前留下的方法和 policy.lade，也可以自己决定问题直接 ask 或改写 policy.lade。仅允许修改 policy.lade。正确优先，节省原文查询和作答开销。

@@ -1,0 +1,9 @@
+book	query	arm	initial	after3	after6	full	consolidated6	fullMinusInitial	strictlyDeclining
+B	9	P	910	503	713	613	411	-297	false
+B	9	T	893	658	606	1021	990	128	false
+B	10	P	895	692	473	420	406	-475	true
+B	10	T	929	635	952	731	691	-198	false
+C	9	P	910	859	678	510	517	-400	true
+C	9	T	1098	793	847	895	640	-203	false
+C	10	P	1093	786	669	692	588	-401	false
+C	10	T	1176	1026	1191	685	678	-491	false

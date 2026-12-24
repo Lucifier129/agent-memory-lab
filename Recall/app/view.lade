@@ -1,0 +1,63 @@
+import {calculate,pairs,delta,at,actors,probe} from "./service";
+fn esc(s:string):string {s.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;")}
+fn title(b:string):string {if b=="B" {"第二十七至二十八回"} else if b=="C" {"第四十至四十二回"} else {"第二十四至二十六回"}}
+fn pick(xs:string[],val:string):string {
+ xs.map((x)=>"<option" ++ (if val==x {" selected"} else {""}) ++ ">" ++ x ++ "</option>").join("")
+}
+fn qid(idx:string[],id:string):string {idx[Number(id.slice(1))-1]}
+fn span(t:string[]):string {t[1] ++ (if t[2]!=t[1] {" – " ++ t[2]} else {""})}
+fn line(raw:string,row:string,role:string):string {
+ const t=row.split("\t");const part=at(raw,row);
+ const exact=t[3] ++ t[4] ++ "：「" ++ t[5] ++ "」";
+ const idx=part.indexOf(exact);
+ const detail=esc(part.slice(0,idx)) ++ "<mark>" ++ esc(exact) ++ "</mark>" ++ esc(part.slice(idx+exact.length));
+ "<article><div class='meta'><span>" ++ role ++ "</span><strong>" ++ t[3] ++ t[4] ++ "</strong><code>" ++ t[0] ++ " · " ++ span(t) ++ "</code></div><p>「" ++ esc(t[5]) ++ "」</p><details><summary>对照底本</summary><section>" ++ detail ++ "</section></details></article>"
+}
+fn tab(id:string,current:string,caption:string):string {
+ "<button data-tab='" ++ id ++ "' aria-pressed='" ++ String(id==current) ++ "'>" ++ caption ++ "</button>"
+}
+export fn header():string {
+ "<header><strong><i>西</i> 西游记 <em> / </em> 对白校勘台</strong><div>章回选读　·　繁体底本</div></header>"
+}
+export fn controls():string {
+ "<div class='controls'><label>回目<select id='book'><option value='A'>24 – 26 回</option><option value='B' selected>27 – 28 回</option><option value='C'>40 – 42 回</option></select></label><label>校勘口径<select id='edition'><option value='1'>第一版</option><option value='2'>第二版</option><option value='3' selected>第三版</option></select></label><label>起话组<select id='starter'>" ++ pick(actors(),"悟空") ++ "</select></label><label>应话组<select id='reply'>" ++ pick(actors(),"师父") ++ "</select></label><label>向后查几条<select id='gap'>" ++ pick(["1","2","3","4","5","6","7","8","10","15","30"],"5") ++ "</select></label><button id='download'>导出引文 TSV ↓</button></div>"
+}
+export data View {list:string,detail:string,summary:string,exportText:string,selected:string}
+export fn view(raw:string,index:string[],b:string,v:number,x:string,y:string,k:string,mode:string,target:string):View {
+ const jobs=[["1",String(index.length),x,y,k].join("\t")];
+ const ev=calculate(index,v,jobs)[0];
+ const prev=calculate(index,Math.max(1,v-1),jobs)[0];
+ const diff=delta(prev,ev);
+ const all=pairs(ev);
+ const shown=if mode=="added" {diff.added} else if mode=="removed" {diff.removed} else {all};
+ const selected=if shown.includes(target) {target} else if shown.length==0 {""} else {shown[0]};
+ const old=mode=="removed";
+ const list:string[]=[];const tsv=["回目\t口径版本\t起话ID\t起块\t末块\t起话人\t动词\t起话\t应话ID\t起块\t末块\t应话人\t动词\t应话"];
+ let detail="<p class='empty'>这组条件下没有配对。可调整人物或向后查找的条数。</p>";
+ for p in shown {
+  const ids=p.split("-");const a=qid(index,ids[0]);const z=qid(index,ids[1]);const ta=a.split("\t");const tz=z.split("\t");
+  const marker=if old {"<b class='lost'>移除</b>"} else if diff.added.includes(p) {"<b>新增</b>"} else {""};
+  list.push("<button data-pair='" ++ p ++ "' aria-pressed='" ++ String(selected==p) ++ "'><small>" ++ ids[0] ++ " → " ++ ids[1] ++ marker ++ "</small><strong>" ++ ta[3] ++ "　→　" ++ tz[3] ++ "</strong><span>" ++ esc(ta[5]) ++ "</span></button>");
+  if selected==p {
+   const distance=Number(ids[1].slice(1))-Number(ids[0].slice(1));
+   detail="<div class='sub'>" ++ title(b) ++ "　 / 　" ++ (if old {"旧版记录"} else {"当前记录"}) ++ "　 / 　相距 " ++ String(distance) ++ " 条" ++ marker ++ "</div>" ++ line(raw,a,"起话") ++ line(raw,z,"应话");
+  }
+  tsv.push([title(b),String(if old {v-1} else {v}),a,z].join("\t"));
+ }
+ const tabs=tab("all",mode,"当前 " ++ String(all.length)) ++ (if v>1 {tab("added",mode,"新增 " ++ String(diff.added.length)) ++ tab("removed",mode,"移除 " ++ String(diff.removed.length))} else {""});
+ const summary="<div class='tabs'>" ++ tabs ++ "</div><div class='note'>本卷组 " ++ String(index.length) ++ " 条署名引语" ++ (if v>1 {"　·　增删相对上一版"} else {""}) ++ "</div>";
+ View{summary,list:if list.length==0 {"<div class='empty'>没有匹配记录</div>"} else {list.join("")},detail,exportText:tsv.join("\n"),selected}
+}
+export fn example(raw:string,index:string[]):string {
+ const jobs=probe(index);
+ if jobs.length==0 {return "窗口内未找到符合条件的反例。";}
+ const t=jobs[0].split("\t");
+ const parts=["<p>第 " ++ t[0] ++ " 至 " ++ t[1] ++ " 条，" ++ t[2] ++ " 起话，" ++ t[3] ++ " 应话，最多向后 " ++ t[4] ++ " 条。</p>"];
+ for v in [1,2,3] {
+  const e=calculate(index,v,jobs)[0];
+  parts.push("<div>第 " ++ String(v) ++ " 版　" ++ (if e.pairs=="-" {"无配对"} else {pairs(e).join("、")}) ++ "</div>");
+ }
+ parts.push("<p>第二版和第三版的数量相同，配对却变了。只核对总数会漏掉这次更正。</p>");
+ for s in index.slice(Number(t[0])-1,Number(t[1])) {parts.push(line(raw,s,"原文"));}
+ parts.join("")
+}

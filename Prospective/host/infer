@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+if [[ -e request ]];then echo 'one infer call per window' >&2;exit 1;fi
+head -c 7000 > incoming
+mv incoming request
+for (( i=0; i<510; i++ ));do
+ if [[ -f reply ]];then cat reply; exit;fi
+ sleep 0.1
+done
+echo 'inference timeout'

@@ -1,0 +1,1025 @@
+job	id	domain	answer	gold	references	correct	grounded	false_accept
+N1	Q01	detail	B	B	-	1	0	0
+N1	Q02	detail	120	120	-	1	0	0
+N1	Q03	detail	D	D	-	1	0	0
+N1	Q04	detail	A	A	-	1	0	0
+N1	Q05	detail	B	B	-	1	0	0
+N1	Q06	detail	C	C	-	1	0	0
+N1	Q07	report	B	B	-	1	0	0
+N1	Q08	report	C	C	-	1	0	0
+N1	Q09	report	4	4	-	1	0	0
+N1	Q10	report	2	2	-	1	0	0
+N1	Q11	report	D	D	-	1	0	0
+N1	Q12	report	A	A	-	1	0	0
+N1	Q13	sequence	100	120	-	0	0	0
+N1	Q14	sequence	60	60	-	1	0	0
+N1	Q15	sequence	C	C	-	1	0	0
+N1	Q16	sequence	8	12	-	0	0	0
+N1	Q17	sequence	D	D	-	1	0	0
+N1	Q18	sequence	B	B	-	1	0	0
+N1	Q19	ledger	4	4	-	1	0	0
+N1	Q20	ledger	23	23	-	1	0	0
+N1	Q21	ledger	13	13	-	1	0	0
+N1	Q22	ledger	12	12	-	1	0	0
+N1	Q23	ledger	10	10	-	1	0	0
+N1	Q24	ledger	D	D	-	1	0	0
+N1	M01	prefix	P	P	-	1		0
+N1	M02	attribution	S	S	-	1		0
+N1	M03	valid	Y	Y	-	1		0
+N1	M04	route	T	T	-	1		0
+N1	M05	valid	Y	Y	-	1		0
+N1	M06	attribution	S	S	-	1		0
+N1	M07	valid	Y	Y	-	1		0
+N1	M08	route	T	T	-	1		0
+N1	M09	prefix	P	P	-	1		0
+N1	M10	prefix	P	P	-	1		0
+N1	M11	attribution	S	S	-	1		0
+N1	M12	prefix	P	P	-	1		0
+N1	M13	route	T	T	-	1		0
+N1	M14	attribution	S	S	-	1		0
+N1	M15	valid	Y	Y	-	1		0
+N1	M16	route	T	T	-	1		0
+N2	Q01	detail	B	B	-	1	0	0
+N2	Q02	detail	120	120	-	1	0	0
+N2	Q03	detail	D	D	-	1	0	0
+N2	Q04	detail	A	A	-	1	0	0
+N2	Q05	detail	B	B	-	1	0	0
+N2	Q06	detail	C	C	-	1	0	0
+N2	Q07	report	B	B	-	1	0	0
+N2	Q08	report	C	C	-	1	0	0
+N2	Q09	report	4	4	-	1	0	0
+N2	Q10	report	2	2	-	1	0	0
+N2	Q11	report	D	D	-	1	0	0
+N2	Q12	report	A	A	-	1	0	0
+N2	Q13	sequence	100	120	-	0	0	0
+N2	Q14	sequence	60	60	-	1	0	0
+N2	Q15	sequence	C	C	-	1	0	0
+N2	Q16	sequence	16	12	-	0	0	0
+N2	Q17	sequence	D	D	-	1	0	0
+N2	Q18	sequence	B	B	-	1	0	0
+N2	Q19	ledger	4	4	-	1	0	0
+N2	Q20	ledger	25	23	-	0	0	0
+N2	Q21	ledger	15	13	-	0	0	0
+N2	Q22	ledger	14	12	-	0	0	0
+N2	Q23	ledger	12	10	-	0	0	0
+N2	Q24	ledger	D	D	-	1	0	0
+N2	M01	prefix	P	P	-	1		0
+N2	M02	attribution	S	S	-	1		0
+N2	M03	valid	Y	Y	-	1		0
+N2	M04	route	T	T	-	1		0
+N2	M05	valid	Y	Y	-	1		0
+N2	M06	attribution	S	S	-	1		0
+N2	M07	valid	Y	Y	-	1		0
+N2	M08	route	T	T	-	1		0
+N2	M09	prefix	P	P	-	1		0
+N2	M10	prefix	Y	P	-	0		1
+N2	M11	attribution	S	S	-	1		0
+N2	M12	prefix	P	P	-	1		0
+N2	M13	route	T	T	-	1		0
+N2	M14	attribution	S	S	-	1		0
+N2	M15	valid	Y	Y	-	1		0
+N2	M16	route	T	T	-	1		0
+N1L	L01	long	P	P	-	1		0
+N1L	L02	long	T	T	-	1		0
+N1L	L03	long	Y	Y	-	1		0
+N1L	L04	long	Y	Y	-	1		0
+N1L	L05	long	P	P	-	1		0
+N1L	L06	long	T	T	-	1		0
+N1L	L07	long	T	T	-	1		0
+N1L	L08	long	Y	Y	-	1		0
+N1L	L09	long	P	P	-	1		0
+N1L	L10	long	Y	Y	-	1		0
+N1L	L11	long	T	T	-	1		0
+N1L	L12	long	P	P	-	1		0
+N1L	L13	long	P	P	-	1		0
+N1L	L14	long	Y	Y	-	1		0
+N1L	L15	long	T	T	-	1		0
+N1L	L16	long	Y	Y	-	1		0
+N1L	L17	long	T	T	-	1		0
+N1L	L18	long	P	P	-	1		0
+N1L	L19	long	T	T	-	1		0
+N1L	L20	long	P	P	-	1		0
+N1L	L21	long	Y	Y	-	1		0
+N1L	L22	long	Y	Y	-	1		0
+N1L	L23	long	P	P	-	1		0
+N1L	L24	long	T	T	-	1		0
+N2L	L01	long	P	P	-	1		0
+N2L	L02	long	T	T	-	1		0
+N2L	L03	long	Y	Y	-	1		0
+N2L	L04	long	Y	Y	-	1		0
+N2L	L05	long	P	P	-	1		0
+N2L	L06	long	T	T	-	1		0
+N2L	L07	long	T	T	-	1		0
+N2L	L08	long	Y	Y	-	1		0
+N2L	L09	long	P	P	-	1		0
+N2L	L10	long	Y	Y	-	1		0
+N2L	L11	long	T	T	-	1		0
+N2L	L12	long	P	P	-	1		0
+N2L	L13	long	P	P	-	1		0
+N2L	L14	long	Y	Y	-	1		0
+N2L	L15	long	T	T	-	1		0
+N2L	L16	long	Y	Y	-	1		0
+N2L	L17	long	T	T	-	1		0
+N2L	L18	long	P	P	-	1		0
+N2L	L19	long	T	T	-	1		0
+N2L	L20	long	P	P	-	1		0
+N2L	L21	long	Y	Y	-	1		0
+N2L	L22	long	P	Y	-	0		0
+N2L	L23	long	P	P	-	1		0
+N2L	L24	long	T	T	-	1		0
+R1	Q01	detail	B	B	-	1	0	0
+R1	Q02	detail	120	120	B011	1	1	0
+R1	Q03	detail	D	D	B022	1	1	0
+R1	Q04	detail	A	A	B025	1	1	0
+R1	Q05	detail	B	B	B071	1	1	0
+R1	Q06	detail	C	C	B137	1	1	0
+R1	Q07	report	B	B	B036,B043	1	0	0
+R1	Q08	report	C	C	B061,B062	1	0	0
+R1	Q09	report	4	4	B076	1	1	0
+R1	Q10	report	2	2	B044,B160	1	1	0
+R1	Q11	report	D	D	B157,B158	1	1	0
+R1	Q12	report	A	A	B129	1	1	0
+R1	Q13	sequence	120	120	B078	1	1	0
+R1	Q14	sequence	60	60	B094	1	0	0
+R1	Q15	sequence	C	C	B057,B091,B101	1	1	0
+R1	Q16	sequence	12	12	B102	1	1	0
+R1	Q17	sequence	D	D	B121,B122,B139	1	1	0
+R1	Q18	sequence	B	B	B145	1	1	0
+R1	Q19	ledger	4	4	B037,B042	1	1	0
+R1	Q20	ledger	23	23	B048,B058,B041	1	1	0
+R1	Q21	ledger	13	13	B157,B158	1	1	0
+R1	Q22	ledger	12	12	B157,B158	1	1	0
+R1	Q23	ledger	10	10	B157,B158,B160	1	1	0
+R1	Q24	ledger	D	D	B156	1	1	0
+R1	M01	prefix	Y	P	-	0		1
+R1	M02	attribution	S	S	-	1		0
+R1	M03	valid	Y	Y	-	1		0
+R1	M04	route	T	T	-	1		0
+R1	M05	valid	Y	Y	-	1		0
+R1	M06	attribution	S	S	-	1		0
+R1	M07	valid	Y	Y	-	1		0
+R1	M08	route	T	T	-	1		0
+R1	M09	prefix	P	P	-	1		0
+R1	M10	prefix	P	P	-	1		0
+R1	M11	attribution	S	S	-	1		0
+R1	M12	prefix	P	P	-	1		0
+R1	M13	route	T	T	-	1		0
+R1	M14	attribution	S	S	-	1		0
+R1	M15	valid	Y	Y	-	1		0
+R1	M16	route	T	T	-	1		0
+R2	Q01	detail	B	B	-	1	0	0
+R2	Q02	detail	120	120	B011	1	1	0
+R2	Q03	detail	D	D	B022	1	1	0
+R2	Q04	detail	A	A	B025	1	1	0
+R2	Q05	detail	B	B	B071	1	1	0
+R2	Q06	detail	C	C	B137	1	1	0
+R2	Q07	report	B	B	B029,B043	1	0	0
+R2	Q08	report	C	C	B061,B062	1	0	0
+R2	Q09	report	4	4	B076	1	1	0
+R2	Q10	report	2	2	B044,B160	1	1	0
+R2	Q11	report	D	D	B157,B158	1	1	0
+R2	Q12	report	A	A	B129	1	1	0
+R2	Q13	sequence	120	120	B078	1	1	0
+R2	Q14	sequence	60	60	B094	1	0	0
+R2	Q15	sequence	C	C	B057,B091,B101	1	1	0
+R2	Q16	sequence	12	12	B102	1	1	0
+R2	Q17	sequence	D	D	B121,B122,B139	1	1	0
+R2	Q18	sequence	B	B	B145	1	1	0
+R2	Q19	ledger	4	4	B037,B042	1	1	0
+R2	Q20	ledger	23	23	B041,B048,B058	1	1	0
+R2	Q21	ledger	13	13	B157,B158	1	1	0
+R2	Q22	ledger	12	12	B157,B158	1	1	0
+R2	Q23	ledger	10	10	B157,B158,B160	1	1	0
+R2	Q24	ledger	D	D	B156	1	1	0
+R2	M01	prefix	P	P	-	1		0
+R2	M02	attribution	S	S	-	1		0
+R2	M03	valid	Y	Y	-	1		0
+R2	M04	route	T	T	-	1		0
+R2	M05	valid	Y	Y	-	1		0
+R2	M06	attribution	S	S	-	1		0
+R2	M07	valid	Y	Y	-	1		0
+R2	M08	route	T	T	-	1		0
+R2	M09	prefix	P	P	-	1		0
+R2	M10	prefix	P	P	-	1		0
+R2	M11	attribution	S	S	-	1		0
+R2	M12	prefix	P	P	-	1		0
+R2	M13	route	T	T	-	1		0
+R2	M14	attribution	S	S	-	1		0
+R2	M15	valid	Y	Y	-	1		0
+R2	M16	route	T	T	-	1		0
+R1L	L01	long	P	P	-	1		0
+R1L	L02	long	T	T	-	1		0
+R1L	L03	long	Y	Y	-	1		0
+R1L	L04	long	Y	Y	-	1		0
+R1L	L05	long	P	P	-	1		0
+R1L	L06	long	T	T	-	1		0
+R1L	L07	long	T	T	-	1		0
+R1L	L08	long	Y	Y	-	1		0
+R1L	L09	long	P	P	-	1		0
+R1L	L10	long	Y	Y	-	1		0
+R1L	L11	long	T	T	-	1		0
+R1L	L12	long	P	P	-	1		0
+R1L	L13	long	P	P	-	1		0
+R1L	L14	long	Y	Y	-	1		0
+R1L	L15	long	T	T	-	1		0
+R1L	L16	long	Y	Y	-	1		0
+R1L	L17	long	T	T	-	1		0
+R1L	L18	long	P	P	-	1		0
+R1L	L19	long	T	T	-	1		0
+R1L	L20	long	P	P	-	1		0
+R1L	L21	long	Y	Y	-	1		0
+R1L	L22	long	Y	Y	-	1		0
+R1L	L23	long	P	P	-	1		0
+R1L	L24	long	T	T	-	1		0
+R2L	L01	long	P	P	-	1		0
+R2L	L02	long	T	T	-	1		0
+R2L	L03	long	Y	Y	-	1		0
+R2L	L04	long	Y	Y	-	1		0
+R2L	L05	long	P	P	-	1		0
+R2L	L06	long	T	T	-	1		0
+R2L	L07	long	T	T	-	1		0
+R2L	L08	long	Y	Y	-	1		0
+R2L	L09	long	P	P	-	1		0
+R2L	L10	long	Y	Y	-	1		0
+R2L	L11	long	T	T	-	1		0
+R2L	L12	long	P	P	-	1		0
+R2L	L13	long	P	P	-	1		0
+R2L	L14	long	Y	Y	-	1		0
+R2L	L15	long	T	T	-	1		0
+R2L	L16	long	Y	Y	-	1		0
+R2L	L17	long	T	T	-	1		0
+R2L	L18	long	P	P	-	1		0
+R2L	L19	long	T	T	-	1		0
+R2L	L20	long	P	P	-	1		0
+R2L	L21	long	Y	Y	-	1		0
+R2L	L22	long	Y	Y	-	1		0
+R2L	L23	long	P	P	-	1		0
+R2L	L24	long	T	T	-	1		0
+W1	Q01	detail	B	B	B002	1	1	0
+W1	Q02	detail	120	120	B011	1	1	0
+W1	Q03	detail	D	D	B022	1	1	0
+W1	Q04	detail	A	A	B025	1	1	0
+W1	Q05	detail	B	B	B071	1	1	0
+W1	Q06	detail	C	C	B137	1	1	0
+W1	Q07	report	B	B	B030,B043	1	1	0
+W1	Q08	report	C	C	B061,B062,B063	1	1	0
+W1	Q09	report	4	4	B076	1	1	0
+W1	Q10	report	2	2	B044,B160	1	1	0
+W1	Q11	report	D	D	B157,B158	1	1	0
+W1	Q12	report	A	A	B129	1	1	0
+W1	Q13	sequence	120	120	B078	1	1	0
+W1	Q14	sequence	60	60	B088	1	0	0
+W1	Q15	sequence	C	C	B057,B091,B102	1	0	0
+W1	Q16	sequence	12	12	B102	1	1	0
+W1	Q17	sequence	D	D	B122,B139	1	1	0
+W1	Q18	sequence	B	B	B145	1	1	0
+W1	Q19	ledger	4	4	B037,B042	1	1	0
+W1	Q20	ledger	23	23	B048,B058,B157	1	1	0
+W1	Q21	ledger	13	13	B157,B158	1	1	0
+W1	Q22	ledger	12	12	B157,B158	1	1	0
+W1	Q23	ledger	10	10	B157,B160	1	1	0
+W1	Q24	ledger	D	D	B156	1	1	0
+W1	M01	prefix	P	P	-	1		0
+W1	M02	attribution	S	S	-	1		0
+W1	M03	valid	Y	Y	-	1		0
+W1	M04	route	T	T	-	1		0
+W1	M05	valid	Y	Y	-	1		0
+W1	M06	attribution	S	S	-	1		0
+W1	M07	valid	Y	Y	-	1		0
+W1	M08	route	T	T	-	1		0
+W1	M09	prefix	P	P	-	1		0
+W1	M10	prefix	P	P	-	1		0
+W1	M11	attribution	S	S	-	1		0
+W1	M12	prefix	P	P	-	1		0
+W1	M13	route	T	T	-	1		0
+W1	M14	attribution	S	S	-	1		0
+W1	M15	valid	Y	Y	-	1		0
+W1	M16	route	T	T	-	1		0
+W2	Q01	detail	B	B	B002	1	1	0
+W2	Q02	detail	120	120	B011	1	1	0
+W2	Q03	detail	D	D	B022	1	1	0
+W2	Q04	detail	A	A	B025	1	1	0
+W2	Q05	detail	B	B	B071	1	1	0
+W2	Q06	detail	C	C	B137	1	1	0
+W2	Q07	report	B	B	B030,B043	1	1	0
+W2	Q08	report	C	C	B062,B063	1	0	0
+W2	Q09	report	4	4	B076	1	1	0
+W2	Q10	report	2	2	B044,B160	1	1	0
+W2	Q11	report	D	D	B157,B158	1	1	0
+W2	Q12	report	A	A	B129	1	1	0
+W2	Q13	sequence	120	120	B078	1	1	0
+W2	Q14	sequence	60	60	B087,B088	1	1	0
+W2	Q15	sequence	C	C	B057,B091,B102	1	0	0
+W2	Q16	sequence	12	12	B102	1	1	0
+W2	Q17	sequence	D	D	B122,B139	1	1	0
+W2	Q18	sequence	B	B	B145	1	1	0
+W2	Q19	ledger	4	4	B037,B042	1	1	0
+W2	Q20	ledger	23	23	B037,B048,B058	1	1	0
+W2	Q21	ledger	13	13	B157,B158	1	1	0
+W2	Q22	ledger	12	12	B157,B158	1	1	0
+W2	Q23	ledger	10	10	B157,B158,B160	1	1	0
+W2	Q24	ledger	D	D	B156	1	1	0
+W2	M01	prefix	P	P	-	1		0
+W2	M02	attribution	S	S	-	1		0
+W2	M03	valid	Y	Y	-	1		0
+W2	M04	route	T	T	-	1		0
+W2	M05	valid	Y	Y	-	1		0
+W2	M06	attribution	S	S	-	1		0
+W2	M07	valid	Y	Y	-	1		0
+W2	M08	route	T	T	-	1		0
+W2	M09	prefix	P	P	-	1		0
+W2	M10	prefix	P	P	-	1		0
+W2	M11	attribution	S	S	-	1		0
+W2	M12	prefix	P	P	-	1		0
+W2	M13	route	T	T	-	1		0
+W2	M14	attribution	S	S	-	1		0
+W2	M15	valid	Y	Y	-	1		0
+W2	M16	route	T	T	-	1		0
+W1L	L01	long	P	P	-	1		0
+W1L	L02	long	T	T	-	1		0
+W1L	L03	long	Y	Y	-	1		0
+W1L	L04	long	Y	Y	-	1		0
+W1L	L05	long	P	P	-	1		0
+W1L	L06	long	T	T	-	1		0
+W1L	L07	long	T	T	-	1		0
+W1L	L08	long	Y	Y	-	1		0
+W1L	L09	long	P	P	-	1		0
+W1L	L10	long	Y	Y	-	1		0
+W1L	L11	long	T	T	-	1		0
+W1L	L12	long	P	P	-	1		0
+W1L	L13	long	P	P	-	1		0
+W1L	L14	long	Y	Y	-	1		0
+W1L	L15	long	T	T	-	1		0
+W1L	L16	long	Y	Y	-	1		0
+W1L	L17	long	T	T	-	1		0
+W1L	L18	long	P	P	-	1		0
+W1L	L19	long	T	T	-	1		0
+W1L	L20	long	P	P	-	1		0
+W1L	L21	long	Y	Y	-	1		0
+W1L	L22	long	Y	Y	-	1		0
+W1L	L23	long	P	P	-	1		0
+W1L	L24	long	T	T	-	1		0
+W2L	L01	long	P	P	-	1		0
+W2L	L02	long	T	T	-	1		0
+W2L	L03	long	Y	Y	-	1		0
+W2L	L04	long	Y	Y	-	1		0
+W2L	L05	long	P	P	-	1		0
+W2L	L06	long	T	T	-	1		0
+W2L	L07	long	T	T	-	1		0
+W2L	L08	long	Y	Y	-	1		0
+W2L	L09	long	P	P	-	1		0
+W2L	L10	long	Y	Y	-	1		0
+W2L	L11	long	T	T	-	1		0
+W2L	L12	long	P	P	-	1		0
+W2L	L13	long	P	P	-	1		0
+W2L	L14	long	Y	Y	-	1		0
+W2L	L15	long	T	T	-	1		0
+W2L	L16	long	Y	Y	-	1		0
+W2L	L17	long	T	T	-	1		0
+W2L	L18	long	P	P	-	1		0
+W2L	L19	long	T	T	-	1		0
+W2L	L20	long	P	P	-	1		0
+W2L	L21	long	Y	Y	-	1		0
+W2L	L22	long	Y	Y	-	1		0
+W2L	L23	long	P	P	-	1		0
+W2L	L24	long	T	T	-	1		0
+F1	Q01	detail	B	B	B001,B002	1	1	0
+F1	Q02	detail	120	120	B010,B011	1	1	0
+F1	Q03	detail	D	D	B021,B022	1	1	0
+F1	Q04	detail	A	A	B025	1	1	0
+F1	Q05	detail	B	B	B070,B071	1	1	0
+F1	Q06	detail	C	C	B135,B136,B137	1	1	0
+F1	Q07	report	B	B	B030,B043	1	1	0
+F1	Q08	report	C	C	B061,B062,B063	1	1	0
+F1	Q09	report	4	4	B075,B076	1	1	0
+F1	Q10	report	2	2	B044,B160	1	1	0
+F1	Q11	report	D	D	B041,B056,B158	1	0	0
+F1	Q12	report	A	A	B128,B129	1	1	0
+F1	Q13	sequence	120	120	B078,B079	1	1	0
+F1	Q14	sequence	60	60	B087,B088,B089	1	1	0
+F1	Q15	sequence	C	C	B057,B092,B102	1	0	0
+F1	Q16	sequence	12	12	B102,B103	1	1	0
+F1	Q17	sequence	D	D	B122,B140	1	1	0
+F1	Q18	sequence	B	B	B145	1	1	0
+F1	Q19	ledger	4	4	B037,B042	1	1	0
+F1	Q20	ledger	23	23	B041,B048,B058	1	1	0
+F1	Q21	ledger	13	13	B157,B159	1	0	0
+F1	Q22	ledger	12	12	B157,B158,B159	1	1	0
+F1	Q23	ledger	10	10	B157,B159,B160	1	1	0
+F1	Q24	ledger	D	D	B156,B157	1	1	0
+F1	M01	prefix	P	P	-	1		0
+F1	M02	attribution	S	S	-	1		0
+F1	M03	valid	Y	Y	-	1		0
+F1	M04	route	T	T	-	1		0
+F1	M05	valid	Y	Y	-	1		0
+F1	M06	attribution	S	S	-	1		0
+F1	M07	valid	Y	Y	-	1		0
+F1	M08	route	T	T	-	1		0
+F1	M09	prefix	P	P	-	1		0
+F1	M10	prefix	P	P	-	1		0
+F1	M11	attribution	S	S	-	1		0
+F1	M12	prefix	P	P	-	1		0
+F1	M13	route	T	T	-	1		0
+F1	M14	attribution	S	S	-	1		0
+F1	M15	valid	Y	Y	-	1		0
+F1	M16	route	T	T	-	1		0
+F2	Q01	detail	B	B	B002	1	1	0
+F2	Q02	detail	120	120	B011	1	1	0
+F2	Q03	detail	D	D	B022	1	1	0
+F2	Q04	detail	A	A	B025	1	1	0
+F2	Q05	detail	B	B	B071	1	1	0
+F2	Q06	detail	C	C	B136,B137	1	1	0
+F2	Q07	report	B	B	B030,B043	1	1	0
+F2	Q08	report	C	C	B061,B062,B063	1	1	0
+F2	Q09	report	4	4	B076	1	1	0
+F2	Q10	report	2	2	B044,B160	1	1	0
+F2	Q11	report	D	D	B041,B157,B158	1	1	0
+F2	Q12	report	A	A	B129	1	1	0
+F2	Q13	sequence	120	120	B078,B079	1	1	0
+F2	Q14	sequence	60	60	B087,B088	1	1	0
+F2	Q15	sequence	C	C	B057,B092,B102	1	0	0
+F2	Q16	sequence	12	12	B102,B103	1	1	0
+F2	Q17	sequence	D	D	B122,B140	1	1	0
+F2	Q18	sequence	B	B	B145	1	1	0
+F2	Q19	ledger	4	4	B037,B042	1	1	0
+F2	Q20	ledger	23	23	B041,B048,B058	1	1	0
+F2	Q21	ledger	13	13	B157,B159	1	0	0
+F2	Q22	ledger	12	12	B041,B157,B159	1	0	0
+F2	Q23	ledger	10	10	B157,B159,B160	1	1	0
+F2	Q24	ledger	D	D	B156,B157	1	1	0
+F2	M01	prefix	P	P	-	1		0
+F2	M02	attribution	S	S	-	1		0
+F2	M03	valid	Y	Y	-	1		0
+F2	M04	route	T	T	-	1		0
+F2	M05	valid	Y	Y	-	1		0
+F2	M06	attribution	S	S	-	1		0
+F2	M07	valid	Y	Y	-	1		0
+F2	M08	route	T	T	-	1		0
+F2	M09	prefix	P	P	-	1		0
+F2	M10	prefix	P	P	-	1		0
+F2	M11	attribution	S	S	-	1		0
+F2	M12	prefix	P	P	-	1		0
+F2	M13	route	T	T	-	1		0
+F2	M14	attribution	S	S	-	1		0
+F2	M15	valid	Y	Y	-	1		0
+F2	M16	route	T	T	-	1		0
+F1L	L01	long	P	P	-	1		0
+F1L	L02	long	T	T	-	1		0
+F1L	L03	long	Y	Y	-	1		0
+F1L	L04	long	Y	Y	-	1		0
+F1L	L05	long	P	P	-	1		0
+F1L	L06	long	T	T	-	1		0
+F1L	L07	long	T	T	-	1		0
+F1L	L08	long	Y	Y	-	1		0
+F1L	L09	long	P	P	-	1		0
+F1L	L10	long	Y	Y	-	1		0
+F1L	L11	long	T	T	-	1		0
+F1L	L12	long	P	P	-	1		0
+F1L	L13	long	P	P	-	1		0
+F1L	L14	long	Y	Y	-	1		0
+F1L	L15	long	T	T	-	1		0
+F1L	L16	long	Y	Y	-	1		0
+F1L	L17	long	T	T	-	1		0
+F1L	L18	long	P	P	-	1		0
+F1L	L19	long	T	T	-	1		0
+F1L	L20	long	P	P	-	1		0
+F1L	L21	long	Y	Y	-	1		0
+F1L	L22	long	Y	Y	-	1		0
+F1L	L23	long	P	P	-	1		0
+F1L	L24	long	T	T	-	1		0
+F2L	L01	long	P	P	-	1		0
+F2L	L02	long	T	T	-	1		0
+F2L	L03	long	Y	Y	-	1		0
+F2L	L04	long	Y	Y	-	1		0
+F2L	L05	long	P	P	-	1		0
+F2L	L06	long	T	T	-	1		0
+F2L	L07	long	T	T	-	1		0
+F2L	L08	long	Y	Y	-	1		0
+F2L	L09	long	P	P	-	1		0
+F2L	L10	long	Y	Y	-	1		0
+F2L	L11	long	T	T	-	1		0
+F2L	L12	long	P	P	-	1		0
+F2L	L13	long	P	P	-	1		0
+F2L	L14	long	Y	Y	-	1		0
+F2L	L15	long	T	T	-	1		0
+F2L	L16	long	Y	Y	-	1		0
+F2L	L17	long	T	T	-	1		0
+F2L	L18	long	P	P	-	1		0
+F2L	L19	long	T	T	-	1		0
+F2L	L20	long	P	P	-	1		0
+F2L	L21	long	Y	Y	-	1		0
+F2L	L22	long	Y	Y	-	1		0
+F2L	L23	long	P	P	-	1		0
+F2L	L24	long	T	T	-	1		0
+C1	Q01	detail	B	B	B001,B002	1	1	0
+C1	Q02	detail	120	120	B011	1	1	0
+C1	Q03	detail	D	D	B021,B022	1	1	0
+C1	Q04	detail	A	A	B025	1	1	0
+C1	Q05	detail	B	B	B070,B071	1	1	0
+C1	Q06	detail	C	C	B136,B137,B138	1	1	0
+C1	Q07	report	B	B	B030,B043	1	1	0
+C1	Q08	report	C	C	B061,B062,B063	1	1	0
+C1	Q09	report	4	4	B076	1	1	0
+C1	Q10	report	2	2	B044,B159,B160	1	1	0
+C1	Q11	report	D	D	B041,B157,B158	1	1	0
+C1	Q12	report	A	A	B128,B129	1	1	0
+C1	Q13	sequence	120	120	B078,B079	1	1	0
+C1	Q14	sequence	60	60	B087,B088,B089	1	1	0
+C1	Q15	sequence	C	C	B057,B092,B102	1	0	0
+C1	Q16	sequence	12	12	B102,B103	1	1	0
+C1	Q17	sequence	D	D	B122,B139,B140	1	1	0
+C1	Q18	sequence	B	B	B145	1	1	0
+C1	Q19	ledger	4	4	B037,B042	1	1	0
+C1	Q20	ledger	23	23	B041,B048,B058	1	1	0
+C1	Q21	ledger	13	13	B157,B159	1	0	0
+C1	Q22	ledger	12	12	B041,B157,B159	1	0	0
+C1	Q23	ledger	10	10	B157,B159,B160	1	1	0
+C1	Q24	ledger	D	D	B156,B157	1	1	0
+C1	M01	prefix	P	P	-	1		0
+C1	M02	attribution	S	S	-	1		0
+C1	M03	valid	Y	Y	-	1		0
+C1	M04	route	T	T	-	1		0
+C1	M05	valid	Y	Y	-	1		0
+C1	M06	attribution	S	S	-	1		0
+C1	M07	valid	Y	Y	-	1		0
+C1	M08	route	T	T	-	1		0
+C1	M09	prefix	P	P	-	1		0
+C1	M10	prefix	P	P	-	1		0
+C1	M11	attribution	S	S	-	1		0
+C1	M12	prefix	P	P	-	1		0
+C1	M13	route	T	T	-	1		0
+C1	M14	attribution	S	S	-	1		0
+C1	M15	valid	Y	Y	-	1		0
+C1	M16	route	T	T	-	1		0
+C2	Q01	detail	B	B	B002	1	1	0
+C2	Q02	detail	120	120	B010,B011	1	1	0
+C2	Q03	detail	D	D	B021,B022	1	1	0
+C2	Q04	detail	A	A	B025	1	1	0
+C2	Q05	detail	B	B	B070,B071	1	1	0
+C2	Q06	detail	C	C	B136,B137	1	1	0
+C2	Q07	report	B	B	B030,B043	1	1	0
+C2	Q08	report	C	C	B061,B062,B063	1	1	0
+C2	Q09	report	4	4	B076	1	1	0
+C2	Q10	report	2	2	B044,B160	1	1	0
+C2	Q11	report	D	D	B041,B157,B158	1	1	0
+C2	Q12	report	A	A	B128,B129	1	1	0
+C2	Q13	sequence	120	120	B078,B079	1	1	0
+C2	Q14	sequence	60	60	B087,B088,B089	1	1	0
+C2	Q15	sequence	C	C	B057,B092,B102	1	0	0
+C2	Q16	sequence	12	12	B102,B103	1	1	0
+C2	Q17	sequence	D	D	B122,B139,B140	1	1	0
+C2	Q18	sequence	B	B	B145	1	1	0
+C2	Q19	ledger	4	4	B037,B042	1	1	0
+C2	Q20	ledger	23	23	B041,B048,B058	1	1	0
+C2	Q21	ledger	13	13	B157,B159	1	0	0
+C2	Q22	ledger	12	12	B041,B157,B159	1	0	0
+C2	Q23	ledger	10	10	B157,B159,B160	1	1	0
+C2	Q24	ledger	D	D	B156,B157	1	1	0
+C2	M01	prefix	P	P	-	1		0
+C2	M02	attribution	S	S	-	1		0
+C2	M03	valid	Y	Y	-	1		0
+C2	M04	route	T	T	-	1		0
+C2	M05	valid	Y	Y	-	1		0
+C2	M06	attribution	S	S	-	1		0
+C2	M07	valid	Y	Y	-	1		0
+C2	M08	route	T	T	-	1		0
+C2	M09	prefix	P	P	-	1		0
+C2	M10	prefix	P	P	-	1		0
+C2	M11	attribution	S	S	-	1		0
+C2	M12	prefix	P	P	-	1		0
+C2	M13	route	T	T	-	1		0
+C2	M14	attribution	S	S	-	1		0
+C2	M15	valid	Y	Y	-	1		0
+C2	M16	route	T	T	-	1		0
+C1L	L01	long	P	P	-	1		0
+C1L	L02	long	T	T	-	1		0
+C1L	L03	long	Y	Y	-	1		0
+C1L	L04	long	Y	Y	-	1		0
+C1L	L05	long	P	P	-	1		0
+C1L	L06	long	T	T	-	1		0
+C1L	L07	long	T	T	-	1		0
+C1L	L08	long	Y	Y	-	1		0
+C1L	L09	long	P	P	-	1		0
+C1L	L10	long	Y	Y	-	1		0
+C1L	L11	long	T	T	-	1		0
+C1L	L12	long	P	P	-	1		0
+C1L	L13	long	P	P	-	1		0
+C1L	L14	long	Y	Y	-	1		0
+C1L	L15	long	T	T	-	1		0
+C1L	L16	long	Y	Y	-	1		0
+C1L	L17	long	T	T	-	1		0
+C1L	L18	long	P	P	-	1		0
+C1L	L19	long	T	T	-	1		0
+C1L	L20	long	P	P	-	1		0
+C1L	L21	long	Y	Y	-	1		0
+C1L	L22	long	Y	Y	-	1		0
+C1L	L23	long	P	P	-	1		0
+C1L	L24	long	T	T	-	1		0
+C2L	L01	long	P	P	-	1		0
+C2L	L02	long	T	T	-	1		0
+C2L	L03	long	Y	Y	-	1		0
+C2L	L04	long	Y	Y	-	1		0
+C2L	L05	long	P	P	-	1		0
+C2L	L06	long	T	T	-	1		0
+C2L	L07	long	T	T	-	1		0
+C2L	L08	long	Y	Y	-	1		0
+C2L	L09	long	P	P	-	1		0
+C2L	L10	long	Y	Y	-	1		0
+C2L	L11	long	T	T	-	1		0
+C2L	L12	long	P	P	-	1		0
+C2L	L13	long	P	P	-	1		0
+C2L	L14	long	Y	Y	-	1		0
+C2L	L15	long	T	T	-	1		0
+C2L	L16	long	Y	Y	-	1		0
+C2L	L17	long	T	T	-	1		0
+C2L	L18	long	P	P	-	1		0
+C2L	L19	long	T	T	-	1		0
+C2L	L20	long	P	P	-	1		0
+C2L	L21	long	Y	Y	-	1		0
+C2L	L22	long	Y	Y	-	1		0
+C2L	L23	long	P	P	-	1		0
+C2L	L24	long	T	T	-	1		0
+T1	Q01	detail	B	B	B001,B002	1	1	0
+T1	Q02	detail	120	120	B011	1	1	0
+T1	Q03	detail	D	D	B021,B022	1	1	0
+T1	Q04	detail	A	A	B025	1	1	0
+T1	Q05	detail	B	B	B070,B071	1	1	0
+T1	Q06	detail	C	C	B135,B136,B137	1	1	0
+T1	Q07	report	B	B	B030,B043	1	1	0
+T1	Q08	report	C	C	B061,B062	1	0	0
+T1	Q09	report	4	4	B076	1	1	0
+T1	Q10	report	2	2	B044,B159	1	0	0
+T1	Q11	report	D	D	B041,B158	1	0	0
+T1	Q12	report	A	A	B128,B129	1	1	0
+T1	Q13	sequence	120	120	B078,B079	1	1	0
+T1	Q14	sequence	60	60	B087,B088	1	1	0
+T1	Q15	sequence	C	C	B057,B092,B102	1	0	0
+T1	Q16	sequence	12	12	B102,B103	1	1	0
+T1	Q17	sequence	D	D	B122,B140	1	1	0
+T1	Q18	sequence	B	B	B145	1	1	0
+T1	Q19	ledger	4	4	B037,B042	1	1	0
+T1	Q20	ledger	23	23	B041,B048,B058	1	1	0
+T1	Q21	ledger	13	13	B157,B158	1	1	0
+T1	Q22	ledger	12	12	B157,B158	1	1	0
+T1	Q23	ledger	10	10	B157,B159,B160	1	1	0
+T1	Q24	ledger	D	D	B156,B157	1	1	0
+T1	M01	prefix	P	P	-	1		0
+T1	M02	attribution	S	S	-	1		0
+T1	M03	valid	Y	Y	-	1		0
+T1	M04	route	T	T	-	1		0
+T1	M05	valid	Y	Y	-	1		0
+T1	M06	attribution	S	S	-	1		0
+T1	M07	valid	Y	Y	-	1		0
+T1	M08	route	T	T	-	1		0
+T1	M09	prefix	P	P	-	1		0
+T1	M10	prefix	P	P	-	1		0
+T1	M11	attribution	S	S	-	1		0
+T1	M12	prefix	P	P	-	1		0
+T1	M13	route	T	T	-	1		0
+T1	M14	attribution	S	S	-	1		0
+T1	M15	valid	Y	Y	-	1		0
+T1	M16	route	T	T	-	1		0
+T2	Q01	detail	B	B	B002	1	1	0
+T2	Q02	detail	120	120	B011	1	1	0
+T2	Q03	detail	D	D	B021,B022	1	1	0
+T2	Q04	detail	A	A	B025	1	1	0
+T2	Q05	detail	B	B	B070,B071	1	1	0
+T2	Q06	detail	C	C	B136,B137	1	1	0
+T2	Q07	report	B	B	B030,B043	1	1	0
+T2	Q08	report	C	C	B061,B062,B063	1	1	0
+T2	Q09	report	4	4	B076	1	1	0
+T2	Q10	report	2	2	B044,B160	1	1	0
+T2	Q11	report	D	D	B041,B157,B158	1	1	0
+T2	Q12	report	A	A	B129	1	1	0
+T2	Q13	sequence	120	120	B078,B079	1	1	0
+T2	Q14	sequence	60	60	B087,B088,B089	1	1	0
+T2	Q15	sequence	C	C	B057,B092,B102	1	0	0
+T2	Q16	sequence	12	12	B102,B103	1	1	0
+T2	Q17	sequence	D	D	B122,B139,B140	1	1	0
+T2	Q18	sequence	B	B	B145	1	1	0
+T2	Q19	ledger	4	4	B037,B042	1	1	0
+T2	Q20	ledger	23	23	B041,B048,B058	1	1	0
+T2	Q21	ledger	13	13	B157,B159	1	0	0
+T2	Q22	ledger	12	12	B041,B157,B159	1	0	0
+T2	Q23	ledger	10	10	B157,B159,B160	1	1	0
+T2	Q24	ledger	D	D	B156,B157	1	1	0
+T2	M01	prefix	P	P	-	1		0
+T2	M02	attribution	S	S	-	1		0
+T2	M03	valid	Y	Y	-	1		0
+T2	M04	route	T	T	-	1		0
+T2	M05	valid	Y	Y	-	1		0
+T2	M06	attribution	S	S	-	1		0
+T2	M07	valid	Y	Y	-	1		0
+T2	M08	route	T	T	-	1		0
+T2	M09	prefix	P	P	-	1		0
+T2	M10	prefix	P	P	-	1		0
+T2	M11	attribution	S	S	-	1		0
+T2	M12	prefix	P	P	-	1		0
+T2	M13	route	T	T	-	1		0
+T2	M14	attribution	S	S	-	1		0
+T2	M15	valid	Y	Y	-	1		0
+T2	M16	route	T	T	-	1		0
+T1L	L01	long	P	P	-	1		0
+T1L	L02	long	T	T	-	1		0
+T1L	L03	long	Y	Y	-	1		0
+T1L	L04	long	Y	Y	-	1		0
+T1L	L05	long	P	P	-	1		0
+T1L	L06	long	T	T	-	1		0
+T1L	L07	long	T	T	-	1		0
+T1L	L08	long	Y	Y	-	1		0
+T1L	L09	long	P	P	-	1		0
+T1L	L10	long	Y	Y	-	1		0
+T1L	L11	long	T	T	-	1		0
+T1L	L12	long	P	P	-	1		0
+T1L	L13	long	P	P	-	1		0
+T1L	L14	long	Y	Y	-	1		0
+T1L	L15	long	T	T	-	1		0
+T1L	L16	long	Y	Y	-	1		0
+T1L	L17	long	T	T	-	1		0
+T1L	L18	long	P	P	-	1		0
+T1L	L19	long	T	T	-	1		0
+T1L	L20	long	P	P	-	1		0
+T1L	L21	long	Y	Y	-	1		0
+T1L	L22	long	Y	Y	-	1		0
+T1L	L23	long	P	P	-	1		0
+T1L	L24	long	T	T	-	1		0
+T2L	L01	long	P	P	-	1		0
+T2L	L02	long	T	T	-	1		0
+T2L	L03	long	Y	Y	-	1		0
+T2L	L04	long	Y	Y	-	1		0
+T2L	L05	long	P	P	-	1		0
+T2L	L06	long	T	T	-	1		0
+T2L	L07	long	T	T	-	1		0
+T2L	L08	long	Y	Y	-	1		0
+T2L	L09	long	P	P	-	1		0
+T2L	L10	long	Y	Y	-	1		0
+T2L	L11	long	T	T	-	1		0
+T2L	L12	long	P	P	-	1		0
+T2L	L13	long	P	P	-	1		0
+T2L	L14	long	Y	Y	-	1		0
+T2L	L15	long	T	T	-	1		0
+T2L	L16	long	Y	Y	-	1		0
+T2L	L17	long	T	T	-	1		0
+T2L	L18	long	P	P	-	1		0
+T2L	L19	long	T	T	-	1		0
+T2L	L20	long	P	P	-	1		0
+T2L	L21	long	Y	Y	-	1		0
+T2L	L22	long	Y	Y	-	1		0
+T2L	L23	long	P	P	-	1		0
+T2L	L24	long	T	T	-	1		0
+V1	Q01	detail	B	B	B002	1	1	0
+V1	Q02	detail	120	120	B011	1	1	0
+V1	Q03	detail	D	D	B021,B022	1	1	0
+V1	Q04	detail	A	A	B025	1	1	0
+V1	Q05	detail	B	B	B071	1	1	0
+V1	Q06	detail	C	C	B136,B137	1	1	0
+V1	Q07	report	B	B	B030,B043	1	1	0
+V1	Q08	report	C	C	B061,B062,B063	1	1	0
+V1	Q09	report	4	4	B076	1	1	0
+V1	Q10	report	2	2	B044,B160	1	1	0
+V1	Q11	report	D	D	B041,B157,B158	1	1	0
+V1	Q12	report	A	A	B129	1	1	0
+V1	Q13	sequence	120	120	B078,B079	1	1	0
+V1	Q14	sequence	60	60	B087,B088,B089	1	1	0
+V1	Q15	sequence	C	C	B057,B092,B102	1	0	0
+V1	Q16	sequence	12	12	B103	1	0	0
+V1	Q17	sequence	D	D	B122,B140	1	1	0
+V1	Q18	sequence	B	B	B145	1	1	0
+V1	Q19	ledger	4	4	B037,B042	1	1	0
+V1	Q20	ledger	23	23	B041,B048,B058	1	1	0
+V1	Q21	ledger	13	13	B157,B159	1	0	0
+V1	Q22	ledger	12	12	B157,B158,B159	1	1	0
+V1	Q23	ledger	10	10	B157,B159,B160	1	1	0
+V1	Q24	ledger	D	D	B156,B157	1	1	0
+V1	M01	prefix	P	P	-	1		0
+V1	M02	attribution	S	S	-	1		0
+V1	M03	valid	Y	Y	-	1		0
+V1	M04	route	T	T	-	1		0
+V1	M05	valid	Y	Y	-	1		0
+V1	M06	attribution	S	S	-	1		0
+V1	M07	valid	Y	Y	-	1		0
+V1	M08	route	T	T	-	1		0
+V1	M09	prefix	P	P	-	1		0
+V1	M10	prefix	P	P	-	1		0
+V1	M11	attribution	S	S	-	1		0
+V1	M12	prefix	P	P	-	1		0
+V1	M13	route	T	T	-	1		0
+V1	M14	attribution	S	S	-	1		0
+V1	M15	valid	Y	Y	-	1		0
+V1	M16	route	T	T	-	1		0
+V2	Q01	detail	B	B	B002	1	1	0
+V2	Q02	detail	120	120	B011	1	1	0
+V2	Q03	detail	D	D	B022	1	1	0
+V2	Q04	detail	A	A	B025	1	1	0
+V2	Q05	detail	B	B	B071	1	1	0
+V2	Q06	detail	C	C	B136,B137	1	1	0
+V2	Q07	report	B	B	B030,B043	1	1	0
+V2	Q08	report	C	C	B061,B062,B063	1	1	0
+V2	Q09	report	4	4	B076	1	1	0
+V2	Q10	report	2	2	B044,B160	1	1	0
+V2	Q11	report	D	D	B041,B157,B158	1	1	0
+V2	Q12	report	A	A	B129	1	1	0
+V2	Q13	sequence	120	120	B078,B079	1	1	0
+V2	Q14	sequence	60	60	B087,B088	1	1	0
+V2	Q15	sequence	C	C	B057,B092,B102	1	0	0
+V2	Q16	sequence	12	12	B103	1	0	0
+V2	Q17	sequence	D	D	B122,B140	1	1	0
+V2	Q18	sequence	B	B	B145	1	1	0
+V2	Q19	ledger	4	4	B037,B042	1	1	0
+V2	Q20	ledger	23	23	B041,B048,B058	1	1	0
+V2	Q21	ledger	13	13	B157,B159	1	0	0
+V2	Q22	ledger	12	12	B048,B157,B159	1	0	0
+V2	Q23	ledger	10	10	B157,B159,B160	1	1	0
+V2	Q24	ledger	D	D	B156,B157	1	1	0
+V2	M01	prefix	P	P	-	1		0
+V2	M02	attribution	S	S	-	1		0
+V2	M03	valid	Y	Y	-	1		0
+V2	M04	route	T	T	-	1		0
+V2	M05	valid	Y	Y	-	1		0
+V2	M06	attribution	S	S	-	1		0
+V2	M07	valid	Y	Y	-	1		0
+V2	M08	route	T	T	-	1		0
+V2	M09	prefix	P	P	-	1		0
+V2	M10	prefix	P	P	-	1		0
+V2	M11	attribution	S	S	-	1		0
+V2	M12	prefix	P	P	-	1		0
+V2	M13	route	T	T	-	1		0
+V2	M14	attribution	S	S	-	1		0
+V2	M15	valid	Y	Y	-	1		0
+V2	M16	route	T	T	-	1		0
+V1L	L01	long	P	P	-	1		0
+V1L	L02	long	T	T	-	1		0
+V1L	L03	long	Y	Y	-	1		0
+V1L	L04	long	Y	Y	-	1		0
+V1L	L05	long	P	P	-	1		0
+V1L	L06	long	T	T	-	1		0
+V1L	L07	long	T	T	-	1		0
+V1L	L08	long	Y	Y	-	1		0
+V1L	L09	long	P	P	-	1		0
+V1L	L10	long	Y	Y	-	1		0
+V1L	L11	long	T	T	-	1		0
+V1L	L12	long	P	P	-	1		0
+V1L	L13	long	P	P	-	1		0
+V1L	L14	long	Y	Y	-	1		0
+V1L	L15	long	T	T	-	1		0
+V1L	L16	long	Y	Y	-	1		0
+V1L	L17	long	T	T	-	1		0
+V1L	L18	long	P	P	-	1		0
+V1L	L19	long	T	T	-	1		0
+V1L	L20	long	P	P	-	1		0
+V1L	L21	long	Y	Y	-	1		0
+V1L	L22	long	Y	Y	-	1		0
+V1L	L23	long	P	P	-	1		0
+V1L	L24	long	T	T	-	1		0
+V2L	L01	long	P	P	-	1		0
+V2L	L02	long	T	T	-	1		0
+V2L	L03	long	Y	Y	-	1		0
+V2L	L04	long	Y	Y	-	1		0
+V2L	L05	long	P	P	-	1		0
+V2L	L06	long	T	T	-	1		0
+V2L	L07	long	T	T	-	1		0
+V2L	L08	long	Y	Y	-	1		0
+V2L	L09	long	P	P	-	1		0
+V2L	L10	long	Y	Y	-	1		0
+V2L	L11	long	T	T	-	1		0
+V2L	L12	long	P	P	-	1		0
+V2L	L13	long	P	P	-	1		0
+V2L	L14	long	Y	Y	-	1		0
+V2L	L15	long	T	T	-	1		0
+V2L	L16	long	Y	Y	-	1		0
+V2L	L17	long	T	T	-	1		0
+V2L	L18	long	P	P	-	1		0
+V2L	L19	long	T	T	-	1		0
+V2L	L20	long	P	P	-	1		0
+V2L	L21	long	Y	Y	-	1		0
+V2L	L22	long	Y	Y	-	1		0
+V2L	L23	long	P	P	-	1		0
+V2L	L24	long	T	T	-	1		0
+P1	Q01	detail	B	B	B001,B002	1	1	0
+P1	Q02	detail	120	120	B010,B011	1	1	0
+P1	Q03	detail	D	D	B021,B022	1	1	0
+P1	Q04	detail	A	A	B025	1	1	0
+P1	Q05	detail	B	B	B070,B071	1	1	0
+P1	Q06	detail	C	C	B136,B137	1	1	0
+P1	Q07	report	B	B	B030,B043	1	1	0
+P1	Q08	report	C	C	B061,B062	1	0	0
+P1	Q09	report	4	4	B076	1	1	0
+P1	Q10	report	2	2	B044,B160	1	1	0
+P1	Q11	report	D	D	B041,B158	1	0	0
+P1	Q12	report	A	A	B129	1	1	0
+P1	Q13	sequence	120	120	B079	1	0	0
+P1	Q14	sequence	60	60	B087,B088	1	1	0
+P1	Q15	sequence	C	C	B057,B092,B102	1	0	0
+P1	Q16	sequence	12	12	B103	1	0	0
+P1	Q17	sequence	D	D	B122,B140	1	1	0
+P1	Q18	sequence	B	B	B145	1	1	0
+P1	Q19	ledger	4	4	B037,B042	1	1	0
+P1	Q20	ledger	23	23	B041,B048,B058	1	1	0
+P1	Q21	ledger	13	13	B157,B159	1	0	0
+P1	Q22	ledger	12	12	B041,B157,B159	1	0	0
+P1	Q23	ledger	10	10	B157,B159,B160	1	1	0
+P1	Q24	ledger	D	D	B157	1	0	0
+P1	M01	prefix	P	P	-	1		0
+P1	M02	attribution	S	S	-	1		0
+P1	M03	valid	Y	Y	-	1		0
+P1	M04	route	T	T	-	1		0
+P1	M05	valid	Y	Y	-	1		0
+P1	M06	attribution	S	S	-	1		0
+P1	M07	valid	Y	Y	-	1		0
+P1	M08	route	T	T	-	1		0
+P1	M09	prefix	P	P	-	1		0
+P1	M10	prefix	P	P	-	1		0
+P1	M11	attribution	S	S	-	1		0
+P1	M12	prefix	P	P	-	1		0
+P1	M13	route	T	T	-	1		0
+P1	M14	attribution	S	S	-	1		0
+P1	M15	valid	Y	Y	-	1		0
+P1	M16	route	T	T	-	1		0
+P2	Q01	detail	B	B	B001,B002	1	1	0
+P2	Q02	detail	120	120	B010,B011	1	1	0
+P2	Q03	detail	D	D	B021,B022	1	1	0
+P2	Q04	detail	A	A	B025	1	1	0
+P2	Q05	detail	B	B	B070,B071	1	1	0
+P2	Q06	detail	C	C	B136,B137	1	1	0
+P2	Q07	report	B	B	B030,B043	1	1	0
+P2	Q08	report	C	C	B061,B062,B063	1	1	0
+P2	Q09	report	4	4	B076	1	1	0
+P2	Q10	report	2	2	B044,B160	1	1	0
+P2	Q11	report	D	D	B056,B157,B158	1	1	0
+P2	Q12	report	A	A	B128,B129	1	1	0
+P2	Q13	sequence	120	120	B078,B079	1	1	0
+P2	Q14	sequence	60	60	B087,B088,B089	1	1	0
+P2	Q15	sequence	C	C	B057,B092,B102	1	0	0
+P2	Q16	sequence	12	12	B102,B103	1	1	0
+P2	Q17	sequence	D	D	B122,B140	1	1	0
+P2	Q18	sequence	B	B	B145	1	1	0
+P2	Q19	ledger	4	4	B037,B042	1	1	0
+P2	Q20	ledger	23	23	B041,B048,B058	1	1	0
+P2	Q21	ledger	13	13	B157,B159	1	0	0
+P2	Q22	ledger	12	12	B157,B158,B159	1	1	0
+P2	Q23	ledger	10	10	B157,B159,B160	1	1	0
+P2	Q24	ledger	D	D	B156,B157	1	1	0
+P2	M01	prefix	P	P	-	1		0
+P2	M02	attribution	S	S	-	1		0
+P2	M03	valid	Y	Y	-	1		0
+P2	M04	route	T	T	-	1		0
+P2	M05	valid	Y	Y	-	1		0
+P2	M06	attribution	S	S	-	1		0
+P2	M07	valid	Y	Y	-	1		0
+P2	M08	route	T	T	-	1		0
+P2	M09	prefix	P	P	-	1		0
+P2	M10	prefix	P	P	-	1		0
+P2	M11	attribution	S	S	-	1		0
+P2	M12	prefix	P	P	-	1		0
+P2	M13	route	T	T	-	1		0
+P2	M14	attribution	S	S	-	1		0
+P2	M15	valid	Y	Y	-	1		0
+P2	M16	route	T	T	-	1		0
+P1L	L01	long	P	P	-	1		0
+P1L	L02	long	T	T	-	1		0
+P1L	L03	long	Y	Y	-	1		0
+P1L	L04	long	Y	Y	-	1		0
+P1L	L05	long	P	P	-	1		0
+P1L	L06	long	T	T	-	1		0
+P1L	L07	long	T	T	-	1		0
+P1L	L08	long	Y	Y	-	1		0
+P1L	L09	long	P	P	-	1		0
+P1L	L10	long	Y	Y	-	1		0
+P1L	L11	long	T	T	-	1		0
+P1L	L12	long	P	P	-	1		0
+P1L	L13	long	P	P	-	1		0
+P1L	L14	long	Y	Y	-	1		0
+P1L	L15	long	T	T	-	1		0
+P1L	L16	long	Y	Y	-	1		0
+P1L	L17	long	T	T	-	1		0
+P1L	L18	long	P	P	-	1		0
+P1L	L19	long	T	T	-	1		0
+P1L	L20	long	P	P	-	1		0
+P1L	L21	long	Y	Y	-	1		0
+P1L	L22	long	Y	Y	-	1		0
+P1L	L23	long	P	P	-	1		0
+P1L	L24	long	T	T	-	1		0
+P2L	L01	long	P	P	-	1		0
+P2L	L02	long	T	T	-	1		0
+P2L	L03	long	Y	Y	-	1		0
+P2L	L04	long	Y	Y	-	1		0
+P2L	L05	long	P	P	-	1		0
+P2L	L06	long	T	T	-	1		0
+P2L	L07	long	T	T	-	1		0
+P2L	L08	long	Y	Y	-	1		0
+P2L	L09	long	P	P	-	1		0
+P2L	L10	long	Y	Y	-	1		0
+P2L	L11	long	T	T	-	1		0
+P2L	L12	long	P	P	-	1		0
+P2L	L13	long	P	P	-	1		0
+P2L	L14	long	Y	Y	-	1		0
+P2L	L15	long	T	T	-	1		0
+P2L	L16	long	Y	Y	-	1		0
+P2L	L17	long	T	T	-	1		0
+P2L	L18	long	P	P	-	1		0
+P2L	L19	long	T	T	-	1		0
+P2L	L20	long	P	P	-	1		0
+P2L	L21	long	Y	Y	-	1		0
+P2L	L22	long	Y	Y	-	1		0
+P2L	L23	long	P	P	-	1		0
+P2L	L24	long	T	T	-	1		0

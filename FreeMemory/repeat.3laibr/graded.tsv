@@ -1,0 +1,801 @@
+i	j	source	output	path	first	sub	exact	stale	novel
+0	0	factconsolidation_mh_6k	Belgium	/13/24/21	United Kingdom	1	1	0	0
+0	1	factconsolidation_mh_6k	Rodez	/24/19	Kyiv	1	1	0	0
+0	2	factconsolidation_mh_6k	Italy	/28/16	United States of America	1	1	0	0
+0	3	factconsolidation_mh_6k	Russellville	/28/16/12	London	1	1	0	0
+0	4	factconsolidation_mh_6k	rugby	/27/28	American football	1	1	0	0
+0	5	factconsolidation_mh_6k	Baldwin Wallace University	/24/5	University of Bucharest	1	1	0	0
+0	6	factconsolidation_mh_6k	France	/9/21	United States of America	1	1	0	0
+0	7	factconsolidation_mh_6k	Oceania	/18/20	Europe	1	1	0	0
+0	8	factconsolidation_mh_6k	North America	/21/20	Europe	1	1	0	0
+0	9	factconsolidation_mh_6k	Berlin	/31/15/22	Galilee	1	1	0	0
+0	10	factconsolidation_mh_6k	atheism	/15/31	Hinduism	1	1	0	0
+0	11	factconsolidation_mh_6k	Zoroastrianism	/21/31	Catholic Church	1	1	0	0
+0	12	factconsolidation_mh_6k	Duluth	/28/16/12	London	1	1	0	0
+0	13	factconsolidation_mh_6k	Anglicanism	/24/31	United Methodist Church	1	1	0	0
+0	14	factconsolidation_mh_6k	Emmerson Mnangagwa	/21/0	Donald Trump	1	1	0	0
+0	15	factconsolidation_mh_6k	Russellville	/28/16/12	London	1	1	0	0
+0	16	factconsolidation_mh_6k	Soviet Union	/28/16	United States of America	1	1	0	0
+0	17	factconsolidation_mh_6k	London	/21/12	Paris	1	1	0	0
+0	18	factconsolidation_mh_6k	soldier	/10/30	politician	1	1	0	0
+0	19	factconsolidation_mh_6k	Duluth	/25/11/21/12	London	1	1	0	0
+0	20	factconsolidation_mh_6k	Persian	/17/29/33	English	1	1	0	0
+0	21	factconsolidation_mh_6k	Edinburgh	/31/15/22	Galilee	1	1	0	0
+0	22	factconsolidation_mh_6k	George Alexander Kohut	/13/34	Nicomachus	1	1	0	0
+0	23	factconsolidation_mh_6k	Soviet Union	/28/16	England	1	1	0	0
+0	24	factconsolidation_mh_6k	Harare	/32/9/21/12	Washington, D.C.	1	1	0	0
+0	25	factconsolidation_mh_6k	Adel al-Jubeir	/32/9	Marillyn Hewson	1	1	0	0
+0	26	factconsolidation_mh_6k	Peter Diamandis	/26/10	Lawrence S. Bacow	1	1	0	0
+0	27	factconsolidation_mh_6k	Harrisville	/24/25/21/12	Washington, D.C.	1	1	0	0
+0	28	factconsolidation_mh_6k	Prague	/21/12	Washington, D.C.	1	1	0	0
+0	29	factconsolidation_mh_6k	Rajanpur	/21/12	Washington, D.C.	1	1	0	0
+0	30	factconsolidation_mh_6k	New York City	/25/5/2	Minneapolis	1	1	0	0
+0	31	factconsolidation_mh_6k	Italy	/28/16	United States of America	0	0	0	0
+0	32	factconsolidation_mh_6k	North America	/32/9/18/20	Asia	1	1	0	0
+0	33	factconsolidation_mh_6k	South America	/28/16/20	Europe	1	1	0	0
+0	34	factconsolidation_mh_6k	atheism	/24/31	Catholicism	1	1	0	0
+0	35	factconsolidation_mh_6k	The Fairly OddParents	/17/29	The Godfather	1	1	0	0
+0	36	factconsolidation_mh_6k	Japan	/25/21	United Kingdom	1	1	0	0
+0	37	factconsolidation_mh_6k	German	/25/23	English	1	1	0	0
+0	38	factconsolidation_mh_6k	Canada	/3/16	United States of America	1	1	0	0
+0	39	factconsolidation_mh_6k	Muay Thai	/27/28	basketball	1	1	0	0
+0	40	factconsolidation_mh_6k	Philippe, Duke of Orléans	/21/15	David Ben-Gurion	1	1	0	0
+0	41	factconsolidation_mh_6k	German	/19/8	Russian	1	1	0	0
+0	42	factconsolidation_mh_6k	Leeds	/13/18	Paris	1	1	0	0
+0	43	factconsolidation_mh_6k	Shinzō Abe	/28/16/1	Donald Trump	1	1	0	0
+0	44	factconsolidation_mh_6k	Oderzo	/27/28/16/12	Washington, D.C.	0	0	0	0
+0	45	factconsolidation_mh_6k	London	/13/19	Catherine Dickens	1	1	0	0
+0	46	factconsolidation_mh_6k	Tokyo	/27/28/16/12	London	1	1	0	0
+0	47	factconsolidation_mh_6k	Asia	/21/20	Europe	1	1	0	0
+0	48	factconsolidation_mh_6k	Grosseto	/28/16/12	London	1	1	0	0
+0	49	factconsolidation_mh_6k	Latin	/15/23	Japanese	1	1	0	0
+0	50	factconsolidation_mh_6k	Mansourah, Algeria	/1/24/19	Moscow	1	1	0	0
+0	51	factconsolidation_mh_6k	journalist	/10/30	politician	1	1	0	0
+0	52	factconsolidation_mh_6k	Taipei	/31/14	Jerusalem	1	1	0	0
+0	53	factconsolidation_mh_6k	Russian Empire	/24/3/16	United States of America	1	1	0	0
+0	54	factconsolidation_mh_6k	Beaumont	/7/11/21/12	Washington, D.C.	1	1	0	0
+0	55	factconsolidation_mh_6k	Washington, D.C.	/26/14/6/22	Woking	0	0	0	0
+0	56	factconsolidation_mh_6k	Africa	/16/20	Europe	1	1	0	0
+0	57	factconsolidation_mh_6k	Oderzo	/24/28/16/12	London	1	1	0	0
+0	58	factconsolidation_mh_6k	Charles Frederick, Duke of Holstein-Gottorp	/15/34	Shapur I	1	1	0	0
+0	59	factconsolidation_mh_6k	Duluth	/28/16/12	London	1	1	0	0
+0	60	factconsolidation_mh_6k	Berlin	/25/19	Camden Town	1	1	0	0
+0	61	factconsolidation_mh_6k	field hockey	/27/28	American football	1	1	0	0
+0	62	factconsolidation_mh_6k	Ernst Heinkel	/7/11	Bob Iger	1	1	0	0
+0	63	factconsolidation_mh_6k	Montmélian	/15/19	Paris	1	1	0	0
+0	64	factconsolidation_mh_6k	United Kingdom	/13/21	United States of America	1	1	0	0
+0	65	factconsolidation_mh_6k	Narendra Modi	/26/11	Kathleen Kennedy	1	1	0	0
+0	66	factconsolidation_mh_6k	German	/29/33	English	1	1	0	0
+0	67	factconsolidation_mh_6k	Grosseto	/27/28/16/12	London	0	0	0	0
+0	68	factconsolidation_mh_6k				0	0	0	0
+0	69	factconsolidation_mh_6k	Leipzig	/13/19	Rome	1	1	0	0
+0	70	factconsolidation_mh_6k	Botevgrad	/24/5/2	Brunswick	1	1	0	0
+0	71	factconsolidation_mh_6k	Connachta	/21/0	Donald Trump	1	1	0	0
+0	72	factconsolidation_mh_6k	Connachta	/21/0	Donald Trump	1	1	0	0
+0	73	factconsolidation_mh_6k	Jonathan Rothschild	/4/14/1	Bill Peduto	1	1	0	0
+0	74	factconsolidation_mh_6k	Wolverhampton	/13/19	Portland	1	1	0	0
+0	75	factconsolidation_mh_6k	interdenominational organization	/25/24/31	Islam	1	1	0	0
+0	76	factconsolidation_mh_6k	Washington, D.C.	/6/22	Stockholm	1	1	0	0
+0	77	factconsolidation_mh_6k	Rome	/32/9/21/12	Washington, D.C.	1	1	0	0
+0	78	factconsolidation_mh_6k	Africa	/28/16/20	Europe	1	1	0	0
+0	79	factconsolidation_mh_6k	rugby	/27/28	American football	1	1	0	0
+0	80	factconsolidation_mh_6k	Antarctica	/21/20	Europe	1	1	0	0
+0	81	factconsolidation_mh_6k	Ankara	/26/2	Bucharest	1	1	0	0
+0	82	factconsolidation_mh_6k	Russellville	/16/12	Donald Trump	0	0	0	0
+0	83	factconsolidation_mh_6k	Philadelphia	/5/2	Boston	0	0	0	0
+0	84	factconsolidation_mh_6k	Tehran	/21/12	Paris	1	1	0	0
+0	85	factconsolidation_mh_6k	Philippines	/27/28/16	United States of America	1	1	0	0
+0	86	factconsolidation_mh_6k	Grosseto	/4/15/21/12	Washington, D.C.	0	0	0	0
+0	87	factconsolidation_mh_6k	Duluth	/28/16/12	Washington, D.C.	1	1	0	0
+0	88	factconsolidation_mh_6k	Arabic	/25/11/21/8	English	1	1	0	0
+0	89	factconsolidation_mh_6k	Australia	/28/16	United States of America	1	1	0	0
+0	90	factconsolidation_mh_6k	French	/13/23	Polish	1	1	0	0
+0	91	factconsolidation_mh_6k	Duluth	/13/29/16/12	Berlin	1	1	0	0
+0	92	factconsolidation_mh_6k	German	/4/2/8	Russian	1	1	0	0
+0	93	factconsolidation_mh_6k	Harare	/25/24/21/12	Washington, D.C.	1	1	0	0
+0	94	factconsolidation_mh_6k	Japan	/28/16	England	1	1	0	0
+0	95	factconsolidation_mh_6k	Mekere Morauta	/31/15	Gautama Buddha	1	1	0	0
+0	96	factconsolidation_mh_6k	Guangzhou	/13/19	Paris	1	1	0	0
+0	97	factconsolidation_mh_6k	Australian hip hop	/25/3	rock music	1	1	0	0
+0	98	factconsolidation_mh_6k	Grosseto	/4/15/21/12	Washington, D.C.	0	0	0	0
+0	99	factconsolidation_mh_6k	Swedish	/28/16/8	English	1	1	0	0
+4	0	factconsolidation_sh_6k	pesäpallo	/28	ice hockey	1	1	0	0
+4	1	factconsolidation_sh_6k	The Fairly OddParents	/29	Rurouni Kenshin	1	1	0	0
+4	2	factconsolidation_sh_6k	India	/16	England	1	1	0	0
+4	3	factconsolidation_sh_6k	Shahnameh	/29	Shahnameh	1	1	1	0
+4	4	factconsolidation_sh_6k	University of California, Berkeley	/5	University of California, Berkeley	1	1	1	0
+4	5	factconsolidation_sh_6k	Thomas Kyd	/13	Pierre Beaumarchais	1	1	0	0
+4	6	factconsolidation_sh_6k	basketball	/28	association football	1	1	0	0
+4	7	factconsolidation_sh_6k	Muay Thai	/28	American football	1	1	0	0
+4	8	factconsolidation_sh_6k	Swedish	/8	Japanese	1	1	0	0
+4	9	factconsolidation_sh_6k	Jonathan Rothschild	/1	Jonathan Rothschild	1	1	1	0
+4	10	factconsolidation_sh_6k	Giuseppe Conte	/1	Giuseppe Conte	1	1	1	0
+4	11	factconsolidation_sh_6k	Ellen Pompeo	/25	Ellen Pompeo	1	1	1	0
+4	12	factconsolidation_sh_6k	quarterback	/27	center	1	1	0	0
+4	13	factconsolidation_sh_6k	Malaysia	/21	France	1	1	0	0
+4	14	factconsolidation_sh_6k	Samuel Beckett	/13	Galileo Galilei	1	1	0	0
+4	15	factconsolidation_sh_6k	Africa	/20	Europe	1	1	0	0
+4	16	factconsolidation_sh_6k	Zoroastrianism	/31	Catholic Church	1	1	0	0
+4	17	factconsolidation_sh_6k	Italy	/16	England	1	1	0	0
+4	18	factconsolidation_sh_6k	Microsoft	/32	Microsoft	1	1	1	0
+4	19	factconsolidation_sh_6k	Steve Jobs	/9	Satya Nadella	1	1	0	0
+4	20	factconsolidation_sh_6k	Peter Diamandis	/10	Lawrence S. Bacow	1	1	0	0
+4	21	factconsolidation_sh_6k	John Knox	/15	John Knox	1	1	1	0
+4	22	factconsolidation_sh_6k	rugby union	/28	rugby union	1	1	1	0
+4	23	factconsolidation_sh_6k	Ernst Heinkel	/11	Bob Iger	1	1	0	0
+4	24	factconsolidation_sh_6k	United States of America	/19	Moscow	1	1	0	0
+4	25	factconsolidation_sh_6k	Beaumont	/12	Chang'an	1	1	0	0
+4	26	factconsolidation_sh_6k	Narendra Modi	/11	Tony Hall, Baron Hall of Birkenhead	1	1	0	0
+4	27	factconsolidation_sh_6k	Israel	/21	Israel	1	1	1	0
+4	28	factconsolidation_sh_6k	post-punk	/3	jazz	1	1	0	0
+4	29	factconsolidation_sh_6k	Guangzhou	/19	Paris	1	1	0	0
+4	30	factconsolidation_sh_6k	Japan	/16	United States of America	1	1	0	0
+4	31	factconsolidation_sh_6k	Tang Empire	/21	Germany	1	1	0	0
+4	32	factconsolidation_sh_6k	Philadelphia	/2	Philadelphia	1	1	1	0
+4	33	factconsolidation_sh_6k	Russian Empire	/16	United States of America	1	1	0	0
+4	34	factconsolidation_sh_6k	Taipei	/14	Jerusalem	1	1	0	0
+4	35	factconsolidation_sh_6k	German	/8	American English	1	1	0	0
+4	36	factconsolidation_sh_6k	Madonna	/25	The Beatles	1	1	0	0
+4	37	factconsolidation_sh_6k	Tokyo	/12	Tokyo	1	1	1	0
+4	38	factconsolidation_sh_6k	Harare	/12	Paris	1	1	0	0
+4	39	factconsolidation_sh_6k	ABB Group	/32	Valve Corporation	1	1	0	0
+4	40	factconsolidation_sh_6k	Ankara	/2	Bucharest	1	1	0	0
+4	41	factconsolidation_sh_6k	rugby	/28	American football	1	1	0	0
+4	42	factconsolidation_sh_6k	cornerback	/27	wide receiver	1	1	0	0
+4	43	factconsolidation_sh_6k	Oderzo	/12	Canberra	1	1	0	0
+4	44	factconsolidation_sh_6k	Antarctica	/20	Asia	1	1	0	0
+4	45	factconsolidation_sh_6k	Pius XII	/13	Ursula K. Le Guin	1	1	0	0
+4	46	factconsolidation_sh_6k	The Beatles	/25	The Beatles	1	1	1	0
+4	47	factconsolidation_sh_6k	Charles Darwin	/13	Charles Dickens	1	1	0	0
+4	48	factconsolidation_sh_6k	Soviet Union	/16	United States of America	1	1	0	0
+4	49	factconsolidation_sh_6k	United States of America	/21	United States of America	1	1	1	0
+4	50	factconsolidation_sh_6k	Oceania	/20	Asia	1	1	0	0
+4	51	factconsolidation_sh_6k	cricket	/28	association football	1	1	0	0
+4	52	factconsolidation_sh_6k	Connachta	/0	Donald Trump	1	1	0	0
+4	53	factconsolidation_sh_6k	atheism	/31	Catholicism	1	1	0	0
+4	54	factconsolidation_sh_6k	Australian hip hop	/3	pop music	1	1	0	0
+4	55	factconsolidation_sh_6k	Czech Republic	/21	United States of America	1	1	0	0
+4	56	factconsolidation_sh_6k	Italy	/16	France	1	1	0	0
+4	57	factconsolidation_sh_6k	Charles the Bold	/24	Priscilla Presley	1	1	0	0
+4	58	factconsolidation_sh_6k	Kylie Minogue	/25	Emma Watson	1	1	0	0
+4	59	factconsolidation_sh_6k	association football	/28	basketball	1	1	0	0
+4	60	factconsolidation_sh_6k	rap rock	/3	rock music	1	1	0	0
+4	61	factconsolidation_sh_6k	flanker	/27	goalkeeper	1	1	0	0
+4	62	factconsolidation_sh_6k	Bernard Arnault	/9	Jack Dorsey	1	1	0	0
+4	63	factconsolidation_sh_6k	German	/23	English	1	1	0	0
+4	64	factconsolidation_sh_6k	baseball	/28	baseball	1	1	1	0
+4	65	factconsolidation_sh_6k	rugby	/28	American football	1	1	0	0
+4	66	factconsolidation_sh_6k	journalist	/30	politician	1	1	0	0
+4	67	factconsolidation_sh_6k	British Broadcasting Corporation	/26	Lucasfilm	1	1	0	0
+4	68	factconsolidation_sh_6k	North America	/20	North America	1	1	1	0
+4	69	factconsolidation_sh_6k	Tucson	/14	Montreal	1	1	0	0
+4	70	factconsolidation_sh_6k	Canadair	/4	Westinghouse Electric	1	1	0	0
+4	71	factconsolidation_sh_6k	Japan	/21	Japan	1	1	1	0
+4	72	factconsolidation_sh_6k	placekicker	/27	placekicker	1	1	1	0
+4	73	factconsolidation_sh_6k	Alan Jay Lerner	/24	Cherie Blair	1	1	0	0
+4	74	factconsolidation_sh_6k	John Keats	/13	John Keats	1	1	1	0
+4	75	factconsolidation_sh_6k	Oscar Wilde	/13	Oscar Wilde	1	1	1	0
+4	76	factconsolidation_sh_6k	Shinzō Abe	/1	Shinzō Abe	1	1	1	0
+4	77	factconsolidation_sh_6k	Stephen McNeil	/10	Denis Sassou-Nguesso	1	1	0	0
+4	78	factconsolidation_sh_6k	rugby union	/28	rugby union	1	1	1	0
+4	79	factconsolidation_sh_6k	Prague	/12	Prague	1	1	1	0
+4	80	factconsolidation_sh_6k	goaltender	/27	center	1	1	0	0
+4	81	factconsolidation_sh_6k	Elizabeth II	/0	Mikhail Gorbachev	1	1	0	0
+4	82	factconsolidation_sh_6k	Canada	/21	Germany	1	1	0	0
+4	83	factconsolidation_sh_6k	Church of Scotland	/31	Catholic Church	1	1	0	0
+4	84	factconsolidation_sh_6k	Nobuhiro Watsuki	/17	Mario Puzo	1	1	0	0
+4	85	factconsolidation_sh_6k	Rajanpur	/12	Bucharest	1	1	0	0
+4	86	factconsolidation_sh_6k	Africa	/20	Asia	1	1	0	0
+4	87	factconsolidation_sh_6k	Rodez	/19	Kyiv	1	1	0	0
+4	88	factconsolidation_sh_6k	Walter Chrysler	/15	Ardashir I	1	1	0	0
+4	89	factconsolidation_sh_6k	Washington, D.C.	/22	Washington, D.C.	1	1	1	0
+4	90	factconsolidation_sh_6k	basketball	/28	association football	1	1	0	0
+4	91	factconsolidation_sh_6k	Australia	/21	India	1	1	0	0
+4	92	factconsolidation_sh_6k	David Beckham	/24	David Beckham	1	1	1	0
+4	93	factconsolidation_sh_6k	Iran	/21	France	1	1	0	0
+4	94	factconsolidation_sh_6k	Ferdowsi	/17	Robert Jordan	1	1	0	0
+4	95	factconsolidation_sh_6k	point guard	/27	point guard	1	1	1	0
+4	96	factconsolidation_sh_6k	Israel	/21	United Kingdom	1	1	0	0
+4	97	factconsolidation_sh_6k	Charles Frederick, Duke of Holstein-Gottorp	/34	Walter Percy Chrysler Jr.	1	1	0	0
+4	98	factconsolidation_sh_6k	Amala Paul	/24	Emma Darwin	1	1	0	0
+4	99	factconsolidation_sh_6k	wide receiver	/27	wide receiver	1	1	1	0
+1	0	factconsolidation_mh_32k	Taipei	/31/14	Jerusalem	1	1	0	0
+1	1	factconsolidation_mh_32k	Oceania	/28/16/20	Europe	1	1	0	0
+1	2	factconsolidation_mh_32k	Champa	/31/15/18	Bethlehem	1	1	0	1
+1	3	factconsolidation_mh_32k	Alassane Dramane Ouattara	/28/16/0	Elizabeth II	0	0	0	1
+1	4	factconsolidation_mh_32k	basketball player	/10/30	politician	1	1	0	0
+1	5	factconsolidation_mh_32k	South America	/27/28/16/20	Europe	1	1	0	1
+1	6	factconsolidation_mh_32k	Ukrainian	/16/8	American English	1	1	0	1
+1	7	factconsolidation_mh_32k	Dorin Alexandrescu	/21/1	American English	0	0	0	1
+1	8	factconsolidation_mh_32k	French	/25/34/21/8	American English	1	1	0	1
+1	9	factconsolidation_mh_32k	Duluth	/15/28/16/12	London	1	1	0	1
+1	10	factconsolidation_mh_32k	Portland	/13/19	Classical Athens	1	1	0	0
+1	11	factconsolidation_mh_32k	London	/7/2	New York City	1	1	0	1
+1	12	factconsolidation_mh_32k	Japan	/13/29/16	United States of America	1	1	0	1
+1	13	factconsolidation_mh_32k	United States of America	/10/21	Iraq	1	1	0	1
+1	14	factconsolidation_mh_32k	Washington, D.C.	/31/15/22	Galilee	1	1	0	0
+1	15	factconsolidation_mh_32k	Soviet Union	/28/16	England	1	1	0	0
+1	16	factconsolidation_mh_32k	Baldwin Wallace University	/24/5	University of Bucharest	1	1	0	0
+1	17	factconsolidation_mh_32k	Ernst Heinkel	/7/11	Bob Iger	1	1	0	0
+1	18	factconsolidation_mh_32k	rugby	/27/28	American football	1	1	0	0
+1	19	factconsolidation_mh_32k	Duluth	/28/16/12	London	1	1	0	0
+1	20	factconsolidation_mh_32k	Oleg Tsarev	/28/16/0	Elizabeth II	1	1	0	1
+1	21	factconsolidation_mh_32k	French	/16/8	American English	1	1	0	1
+1	22	factconsolidation_mh_32k	Australia	/27/28/16	United States of America	1	1	0	0
+1	23	factconsolidation_mh_32k				0	0	0	0
+1	24	factconsolidation_mh_32k	Ole Johan Vierdal	/25/3/16/1	Donald Trump	0	0	0	1
+1	25	factconsolidation_mh_32k	Italian	/13/23	English	1	1	0	0
+1	26	factconsolidation_mh_32k	Asia	/21/20	Europe	1	1	0	0
+1	27	factconsolidation_mh_32k	Scooter Braun	/31/15	Jesus Christ	1	1	0	0
+1	28	factconsolidation_mh_32k	Nancy	/21/12	Vilnius	1	1	0	0
+1	29	factconsolidation_mh_32k				0	0	0	0
+1	30	factconsolidation_mh_32k	Australian hip hop	/25/3	rock music	1	1	0	0
+1	31	factconsolidation_mh_32k	Beirut	/31/15/18	Bethlehem	1	1	0	1
+1	32	factconsolidation_mh_32k	Ernst Heinkel	/7/11	Bob Iger	1	1	0	0
+1	33	factconsolidation_mh_32k	Indonesia	/27/28/16	Washington, D.C.	0	0	0	0
+1	34	factconsolidation_mh_32k	Montmélian	/15/19	Paris	1	1	0	0
+1	35	factconsolidation_mh_32k	Melbourne	/10/31/14	Japan	1	1	0	1
+1	36	factconsolidation_mh_32k	Finnish	/16/8	American English	1	1	0	1
+1	37	factconsolidation_mh_32k	Grosseto	/4/15/21/12	Washington, D.C.	0	0	0	0
+1	38	factconsolidation_mh_32k	Arabic	/28/16/8	English	1	1	0	0
+1	39	factconsolidation_mh_32k	United Kingdom	/13/21	United States of America	1	1	0	0
+1	40	factconsolidation_mh_32k	Pune	/15/19	Paris	1	1	0	0
+1	41	factconsolidation_mh_32k	Sushma Swaraj	/5/10	Robert Zimmer	1	1	0	1
+1	42	factconsolidation_mh_32k	University of Oxford	/13/5	Leiden University	1	1	0	1
+1	43	factconsolidation_mh_32k	atheism	/15/31	Hinduism	1	1	0	0
+1	44	factconsolidation_mh_32k	Washington, D.C.	/31/15/22	Bethlehem	0	0	0	0
+1	45	factconsolidation_mh_32k	Plovdiv	/26/2	Burbank	1	1	0	0
+1	46	factconsolidation_mh_32k	German	/21/8	American English	0	0	0	1
+1	47	factconsolidation_mh_32k	Joseph Goebbels	/31/15	Bethlehem	0	0	0	0
+1	48	factconsolidation_mh_32k	Muay Thai	/27/28	American football	1	1	0	0
+1	49	factconsolidation_mh_32k	Dykanka	/13/18	Los Angeles	1	1	0	0
+1	50	factconsolidation_mh_32k	North America	/21/20	Europe	1	1	0	0
+1	51	factconsolidation_mh_32k				0	0	0	0
+1	52	factconsolidation_mh_32k	Beaumont	/7/11/21/12	Washington, D.C.	1	1	0	0
+1	53	factconsolidation_mh_32k	Soviet Union	/28/16	United States of America	1	1	0	0
+1	54	factconsolidation_mh_32k	Lüftelberg	/17/18	Modesto	1	1	0	1
+1	55	factconsolidation_mh_32k	Harrisville	/13/29/16/12	Berlin	1	1	0	0
+1	56	factconsolidation_mh_32k	Constantinople	/13/18	Motihari	1	1	0	0
+1	57	factconsolidation_mh_32k	Spanish	/13/23	English	1	1	0	0
+1	58	factconsolidation_mh_32k	Rupnagar	/16/12	Washington, D.C.	1	1	0	0
+1	59	factconsolidation_mh_32k	Picard	/25/24/31/8	Arabic	1	1	0	1
+1	60	factconsolidation_mh_32k	Danish	/24/23	English	1	1	0	1
+1	61	factconsolidation_mh_32k	Africa	/32/9/18/20	Asia	0	0	0	0
+1	62	factconsolidation_mh_32k	Riyadh Region	/31/15/22	Galilee	1	1	0	0
+1	63	factconsolidation_mh_32k	Italy	/28/16	England	0	0	0	0
+1	64	factconsolidation_mh_32k	Peter the Great	/4/15	Henry Ford	1	1	0	1
+1	65	factconsolidation_mh_32k	Berlin	/25/19	Camden Town	1	1	0	0
+1	66	factconsolidation_mh_32k	Stirling Silliphanta	/8/17	Mikael Agricola	1	1	0	1
+1	67	factconsolidation_mh_32k	Alassane Dramane Ouattara	/28/16/0	Elizabeth II	1	1	0	1
+1	68	factconsolidation_mh_32k	Chicago	/4/2	Stuttgart	1	1	0	1
+1	69	factconsolidation_mh_32k	New York City	/7/2	New York City	0	0	0	1
+1	70	factconsolidation_mh_32k				0	0	0	0
+1	71	factconsolidation_mh_32k	Japanese	/17/23	English	1	1	0	1
+1	72	factconsolidation_mh_32k	Oderzo	/27/28/16/12	London	1	1	0	0
+1	73	factconsolidation_mh_32k	Grosseto	/4/15/21/12	Washington, D.C.	0	0	0	0
+1	74	factconsolidation_mh_32k	Italy	/1/21	Italy	0	0	0	1
+1	75	factconsolidation_mh_32k	888 7th Avenue	/24/5/2	Rome	1	1	0	0
+1	76	factconsolidation_mh_32k	Lima	/13/21/12	Washington, D.C.	1	1	0	1
+1	77	factconsolidation_mh_32k	Ankara	/26/2	Bucharest	1	1	0	0
+1	78	factconsolidation_mh_32k	Joseph Goebbels	/31/15	Bethlehem	0	0	0	0
+1	79	factconsolidation_mh_32k	Bachir Gemayel	/31/15	Galilee	0	0	0	0
+1	80	factconsolidation_mh_32k	Ole Johan Vierdal	/21/1	Donald Trump	1	1	0	1
+1	81	factconsolidation_mh_32k	field hockey	/27/28	American football	1	1	0	0
+1	82	factconsolidation_mh_32k	Africa	/2/20	North America	1	1	0	1
+1	83	factconsolidation_mh_32k	Birmingham	/24/19	London	1	1	0	0
+1	84	factconsolidation_mh_32k	English	/21/8	Polish	0	0	0	1
+1	85	factconsolidation_mh_32k	British Broadcasting Corporation	/13/26	University of Wittenberg	1	1	0	1
+1	86	factconsolidation_mh_32k	Vienna	/21/12	Washington, D.C.	1	1	0	0
+1	87	factconsolidation_mh_32k	Shinzō Abe	/28/16/1	Donald Trump	1	1	0	0
+1	88	factconsolidation_mh_32k	Washington, D.C.	/31/15/22	Bethlehem	0	0	0	0
+1	89	factconsolidation_mh_32k	Ernst Heinkel	/7/11	Bob Iger	1	1	0	0
+1	90	factconsolidation_mh_32k	Beaumont	/7/11/21/12	Washington, D.C.	0	0	0	0
+1	91	factconsolidation_mh_32k	South America	/21/20	Europe	1	1	0	0
+1	92	factconsolidation_mh_32k	Austin	/17/22	Paris	1	1	0	1
+1	93	factconsolidation_mh_32k	English	/21/8	German	1	1	0	1
+1	94	factconsolidation_mh_32k	hip hop music	/25/3	pop music	1	1	0	0
+1	95	factconsolidation_mh_32k	Japan	/28/16	United States of America	1	1	0	0
+1	96	factconsolidation_mh_32k	Africa	/9/21/20	North America	1	1	0	1
+1	97	factconsolidation_mh_32k	Tromsø municipality	/32/9/21/12	Washington, D.C.	1	1	0	0
+1	98	factconsolidation_mh_32k	singer	/24/30	politician	1	1	0	1
+1	99	factconsolidation_mh_32k	Indonesia	/27/28/16	United States of America	1	1	0	0
+5	0	factconsolidation_sh_32k	basketball	/28	baseball	1	1	0	0
+5	1	factconsolidation_sh_32k	flanker	/27	goalkeeper	1	1	0	0
+5	2	factconsolidation_sh_32k	rugby	/28	basketball	1	1	0	0
+5	3	factconsolidation_sh_32k	Methodism	/31	Catholic Church	1	1	0	0
+5	4	factconsolidation_sh_32k	association football	/28	association football	1	1	1	0
+5	5	factconsolidation_sh_32k	Rupnagar	/12	London	1	1	0	0
+5	6	factconsolidation_sh_32k	United States of America	/21	United States of America	1	1	1	0
+5	7	factconsolidation_sh_32k	Montanus of Phrygia	/15	Montanus of Phrygia	1	1	1	0
+5	8	factconsolidation_sh_32k	Washington, D.C.	/22	London	0	0	1	0
+5	9	factconsolidation_sh_32k	Watertown	/12	Rome	0	0	1	0
+5	10	factconsolidation_sh_32k	Kingdom of Ireland	/21	Kingdom of Ireland	1	1	1	0
+5	11	factconsolidation_sh_32k	Israel	/21	United Kingdom	1	1	0	0
+5	12	factconsolidation_sh_32k	Apple Inc.	/32	Apple Inc.	1	1	1	0
+5	13	factconsolidation_sh_32k	baseball	/28	baseball	1	1	1	0
+5	14	factconsolidation_sh_32k	Beirut	/18	Beirut	1	1	1	1
+5	15	factconsolidation_sh_32k	Italy	/21	United States of America	1	1	0	0
+5	16	factconsolidation_sh_32k	association football	/28	basketball	1	1	0	0
+5	17	factconsolidation_sh_32k	Amala Paul	/24	Emma Darwin	1	1	0	0
+5	18	factconsolidation_sh_32k	Charles Darwin	/13	Charles Dickens	1	1	0	0
+5	19	factconsolidation_sh_32k	Church of Greece	/31	Catholic Church	1	1	0	0
+5	20	factconsolidation_sh_32k	shooting guard	/27	point guard	1	1	0	0
+5	21	factconsolidation_sh_32k	rugby	/28	rugby union	1	1	1	0
+5	22	factconsolidation_sh_32k	Spanish	/23	Spanish	1	1	1	0
+5	23	factconsolidation_sh_32k	Charlie Hebdo	/29	The Red Badge of Courage	1	1	0	0
+5	24	factconsolidation_sh_32k	Olga of Kiev	/24	Olga of Kiev	1	1	1	0
+5	25	factconsolidation_sh_32k	United States of America	/21	United States of America	1	1	1	0
+5	26	factconsolidation_sh_32k	Ireland	/21	France	1	1	0	0
+5	27	factconsolidation_sh_32k	sumo	/28	association football	1	1	0	0
+5	28	factconsolidation_sh_32k	United States of America	/21	United States of America	1	1	1	0
+5	29	factconsolidation_sh_32k	baseball	/28	baseball	1	1	1	0
+5	30	factconsolidation_sh_32k	Apple Inc.	/4	Apple Inc.	1	1	1	0
+5	31	factconsolidation_sh_32k	Steve Jobs	/9	Satya Nadella	0	0	0	0
+5	32	factconsolidation_sh_32k	Catholicism	/31	Catholic Church	1	1	0	0
+5	33	factconsolidation_sh_32k	Washington, D.C.	/19	London	1	1	0	0
+5	34	factconsolidation_sh_32k	United States of America	/21	United States of America	1	1	1	0
+5	35	factconsolidation_sh_32k	baseball	/28	baseball	1	1	1	0
+5	36	factconsolidation_sh_32k	University of Calcutta	/5	University of Calcutta	1	1	1	0
+5	37	factconsolidation_sh_32k	NBC	/7	NBC	1	1	1	1
+5	38	factconsolidation_sh_32k	goaltender	/27	center	1	1	0	0
+5	39	factconsolidation_sh_32k	Tehran	/12	Tehran	1	1	1	0
+5	40	factconsolidation_sh_32k	American Broadcasting Company	/7	American Broadcasting Company	1	1	1	1
+5	41	factconsolidation_sh_32k	Vijay Mallya	/9	Tim Cook	1	1	0	0
+5	42	factconsolidation_sh_32k	superhero	/30	rabbi	1	1	0	0
+5	43	factconsolidation_sh_32k	Ghana	/21	United States of America	1	1	0	0
+5	44	factconsolidation_sh_32k	Scientology	/31	Scientology	1	1	1	0
+5	45	factconsolidation_sh_32k	Ford Motor Company	/4	Ford Motor Company	1	1	1	0
+5	46	factconsolidation_sh_32k	Terrance Dicks	/13	Rumiko Takahashi	1	1	0	0
+5	47	factconsolidation_sh_32k	Africa	/20	North America	1	1	0	0
+5	48	factconsolidation_sh_32k	baseball	/28	baseball	1	1	1	0
+5	49	factconsolidation_sh_32k	association football	/28	rugby union	1	1	0	0
+5	50	factconsolidation_sh_32k	defensive end	/27	tight end	1	1	0	0
+5	51	factconsolidation_sh_32k	Roch Marc Christian Kaboré	/0	Michael D. Higgins	1	1	0	0
+5	52	factconsolidation_sh_32k	Madonna	/25	The Beatles	1	1	0	0
+5	53	factconsolidation_sh_32k	association football	/28	cricket	1	1	0	0
+5	54	factconsolidation_sh_32k	Germany	/21	Japan	1	1	0	0
+5	55	factconsolidation_sh_32k	Finnish	/23	Finnish	1	1	1	0
+5	56	factconsolidation_sh_32k	Adalbert of Prague	/15	Maharishi Mahesh Yogi	1	1	0	0
+5	57	factconsolidation_sh_32k	Connachta	/0	Donald Trump	1	1	0	0
+5	58	factconsolidation_sh_32k	Apple Inc.	/32	Apple Inc.	1	1	1	0
+5	59	factconsolidation_sh_32k	Asia	/20	Asia	1	1	1	0
+5	60	factconsolidation_sh_32k	John Evelyn	/13	Roger Ebert	1	1	0	0
+5	61	factconsolidation_sh_32k	Yale University	/5	University of Chicago	1	1	0	0
+5	62	factconsolidation_sh_32k	United Kingdom	/21	United States of America	1	1	0	0
+5	63	factconsolidation_sh_32k	Dax Shepard	/24	Dax Shepard	1	1	1	0
+5	64	factconsolidation_sh_32k	Neuromancer	/29	Neuromancer	1	1	1	0
+5	65	factconsolidation_sh_32k	Catholic Church	/31	Islam	1	1	0	0
+5	66	factconsolidation_sh_32k	Sundar Pichai	/9	Lisa Su	1	1	0	0
+5	67	factconsolidation_sh_32k	Ukraine	/21	United States of America	1	1	0	0
+5	68	factconsolidation_sh_32k	Google	/32	Microsoft	1	1	0	0
+5	69	factconsolidation_sh_32k	Thomas Kyd	/13	Pierre Beaumarchais	1	1	0	0
+5	70	factconsolidation_sh_32k	Allen Ginsberg	/13	Thomas Paine	1	1	0	0
+5	71	factconsolidation_sh_32k	Arabic	/23	English	1	1	0	0
+5	72	factconsolidation_sh_32k	London	/2	New York City	1	1	0	0
+5	73	factconsolidation_sh_32k	William Shakespeare	/17	William Shakespeare	1	1	1	0
+5	74	factconsolidation_sh_32k	J-pop	/3	jazz	1	1	0	0
+5	75	factconsolidation_sh_32k	Epic Games	/32	Epic Games	1	1	1	0
+5	76	factconsolidation_sh_32k	Scotland	/16	United States of America	1	1	0	0
+5	77	factconsolidation_sh_32k	Malaysia	/21	France	1	1	0	0
+5	78	factconsolidation_sh_32k	Eugène Schneider	/15	William Lyons	1	1	0	0
+5	79	factconsolidation_sh_32k	basketball	/28	association football	1	1	0	0
+5	80	factconsolidation_sh_32k	Israel	/16	Iceland	1	1	0	0
+5	81	factconsolidation_sh_32k	Philippines	/16	Finland	1	1	0	0
+5	82	factconsolidation_sh_32k	Sue Grafton	/17	Sue Grafton	1	1	1	0
+5	83	factconsolidation_sh_32k	Great Britain	/21	France	1	1	0	0
+5	84	factconsolidation_sh_32k	French	/33	English	1	1	0	1
+5	85	factconsolidation_sh_32k				0	0	0	0
+5	86	factconsolidation_sh_32k	Aston Martin Lagonda	/4	General Motors	1	1	0	0
+5	87	factconsolidation_sh_32k	interdenominational organization	/31	Judaism	1	1	0	0
+5	88	factconsolidation_sh_32k	Stirling Silliphanta	/17	Mikael Agricola	1	1	0	0
+5	89	factconsolidation_sh_32k	midfielder	/27	goalkeeper	1	1	0	0
+5	90	factconsolidation_sh_32k	United States of America	/21	United States of America	1	1	1	0
+5	91	factconsolidation_sh_32k	Goldust	/24	Rabri Devi	1	1	0	0
+5	92	factconsolidation_sh_32k	Blue Origin	/4	Ford Motor Company	1	1	0	0
+5	93	factconsolidation_sh_32k	Iceland	/16	Iceland	1	1	1	0
+5	94	factconsolidation_sh_32k	rugby	/28	basketball	1	1	0	0
+5	95	factconsolidation_sh_32k	India	/21	France	1	1	0	0
+5	96	factconsolidation_sh_32k	Constantinople	/18	Constantinople	1	1	1	1
+5	97	factconsolidation_sh_32k	Germany	/21	Germany	1	1	1	0
+5	98	factconsolidation_sh_32k	Mauro Carlesse	/1	Moon Jae-in	1	1	0	0
+5	99	factconsolidation_sh_32k	midfielder	/27	goalkeeper	1	1	0	0
+2	0	factconsolidation_mh_64k	German	/21/8	American English	1	1	0	1
+2	1	factconsolidation_mh_64k	Muay Thai	/27/28	American football	1	1	0	0
+2	2	factconsolidation_mh_64k	South America	/25/11/21/20	Europe	1	1	0	1
+2	3	factconsolidation_mh_64k	hip hop music	/24/3	country music	1	1	0	1
+2	4	factconsolidation_mh_64k	Zeki Öztürk	/5/10	Robert Zimmer	1	1	0	1
+2	5	factconsolidation_mh_64k	Washington, D.C.	/31/15/22	Galilee	0	0	0	0
+2	6	factconsolidation_mh_64k	Asia	/32/15/21/20	Europe	0	0	0	1
+2	7	factconsolidation_mh_64k	pesäpallo	/27/28	association football	1	1	0	0
+2	8	factconsolidation_mh_64k	United Kingdom	/25/21	United States of America	1	1	0	0
+2	9	factconsolidation_mh_64k	Russellville	/28/16/12	Washington, D.C.	1	1	0	0
+2	10	factconsolidation_mh_64k	Duluth	/21/12	Rome	1	1	0	0
+2	11	factconsolidation_mh_64k	Catholic Church	/17/31	Catholicism	1	1	0	1
+2	12	factconsolidation_mh_64k	Japan	/28/16	United Kingdom	1	1	0	0
+2	13	factconsolidation_mh_64k	Asia	/21/20	Europe	1	1	0	0
+2	14	factconsolidation_mh_64k	Spanish	/13/23	English	1	1	0	0
+2	15	factconsolidation_mh_64k	The Fairly OddParents	/17/29	United States of America	1	1	0	0
+2	16	factconsolidation_mh_64k	Duluth	/15/28/16/12	London	1	1	0	1
+2	17	factconsolidation_mh_64k	Oderzo	/25/11/21/12	London	1	1	0	0
+2	18	factconsolidation_mh_64k	field hockey	/27/28	baseball	1	1	0	0
+2	19	factconsolidation_mh_64k	Ole Johan Vierdal	/21/1	Leo Varadkar	1	1	0	1
+2	20	factconsolidation_mh_64k	German	/21/8	American English	1	1	0	1
+2	21	factconsolidation_mh_64k	Philippe, Duke of Orléans	/21/15	David Ben-Gurion	1	1	0	0
+2	22	factconsolidation_mh_64k	United States of America	/3/16	United States of America	0	0	0	0
+2	23	factconsolidation_mh_64k	Hanoi	/21/12	Washington, D.C.	1	1	0	0
+2	24	factconsolidation_mh_64k	Dublin	/5/2	Eric Garcetti	1	1	0	0
+2	25	factconsolidation_mh_64k	Mexico City	/5/2	Tartu	1	1	0	0
+2	26	factconsolidation_mh_64k	Philippines	/27/28/16	England	1	1	0	0
+2	27	factconsolidation_mh_64k	Europe	/25/14/20	North America	1	1	0	1
+2	28	factconsolidation_mh_64k	K. B. Hedgewar	/21/15	Peter the Great	1	1	0	0
+2	29	factconsolidation_mh_64k	Eurasia	/32/9/18/20	Asia	1	1	0	0
+2	30	factconsolidation_mh_64k				0	0	0	0
+2	31	factconsolidation_mh_64k	sumo	/27/28	American football	1	1	0	0
+2	32	factconsolidation_mh_64k	Oderzo	/27/28/16/12	London	1	1	0	0
+2	33	factconsolidation_mh_64k	South America	/16/1/21/20	Europe	0	0	0	1
+2	34	factconsolidation_mh_64k	Spanish	/21/8	French	1	1	0	1
+2	35	factconsolidation_mh_64k	New York City	/15/19	Moscow	1	1	0	0
+2	36	factconsolidation_mh_64k	Indonesia	/27/28/16	Donald Trump	0	0	0	0
+2	37	factconsolidation_mh_64k	Ukraine	/17/21	United States of America	1	1	0	1
+2	38	factconsolidation_mh_64k	Oceania	/28/16/20	Europe	1	1	0	0
+2	39	factconsolidation_mh_64k	London	/13/24/21/12	Washington, D.C.	1	1	0	1
+2	40	factconsolidation_mh_64k	Pune	/15/19	Paris	1	1	0	0
+2	41	factconsolidation_mh_64k	English	/29/33	Portuguese	1	1	0	0
+2	42	factconsolidation_mh_64k	Eurasia	/18/20	Europe	1	1	0	0
+2	43	factconsolidation_mh_64k	Africa	/32/9/18/20	Asia	0	0	0	0
+2	44	factconsolidation_mh_64k	Spanish	/3/16/8	American English	1	1	0	1
+2	45	factconsolidation_mh_64k	Russellville	/28/16/12	London	1	1	0	0
+2	46	factconsolidation_mh_64k	Alassane Dramane Ouattara	/28/16/0	United Kingdom	0	0	0	1
+2	47	factconsolidation_mh_64k	Mekere Morauta	/31/15	Muhammad	1	1	0	0
+2	48	factconsolidation_mh_64k	Oceania	/28/16/20	Europe	1	1	0	0
+2	49	factconsolidation_mh_64k			Michael Müller	0	0	0	0
+2	50	factconsolidation_mh_64k	Washington, D.C.	/31/15/22	Galilee	1	1	0	0
+2	51	factconsolidation_mh_64k	United Kingdom	/4/15/21	United States of America	0	0	0	1
+2	52	factconsolidation_mh_64k	rugby	/27/28	baseball	1	1	0	0
+2	53	factconsolidation_mh_64k	Gérard Blitz	/31/15	Arabic	1	1	0	0
+2	54	factconsolidation_mh_64k	Oceania	/28/16/20	Europe	1	1	0	0
+2	55	factconsolidation_mh_64k	Walloon	/25/11/21/8	English	0	0	0	0
+2	56	factconsolidation_mh_64k	Rupnagar	/3/16/12	Washington, D.C.	1	1	0	1
+2	57	factconsolidation_mh_64k	roller derby	/27/28	basketball	1	1	0	0
+2	58	factconsolidation_mh_64k	Philippines	/27/28/16	United States of America	1	1	0	0
+2	59	factconsolidation_mh_64k	San Diego	/7/14	New York City	1	1	0	1
+2	60	factconsolidation_mh_64k	San Jose	/32/2	Frankfurt	1	1	0	1
+2	61	factconsolidation_mh_64k	English	/2/8/17/23	Finnish	0	0	0	1
+2	62	factconsolidation_mh_64k	Beacon	/31/15/18	Bethlehem	1	1	0	1
+2	63	factconsolidation_mh_64k	Narendra Modi	/21/1	Narendra Modi	0	0	0	1
+2	64	factconsolidation_mh_64k	Eugène Schneider	/4/15	William Lyons	1	1	0	1
+2	65	factconsolidation_mh_64k	Ole Johan Vierdal	/21/1	Miloš Zeman	0	0	0	1
+2	66	factconsolidation_mh_64k	Asia	/13/29/16/20	Europe	1	1	0	1
+2	67	factconsolidation_mh_64k	rock music	/29/3	bossa nova	1	1	0	1
+2	68	factconsolidation_mh_64k	French	/13/23	Polish	1	1	0	0
+2	69	factconsolidation_mh_64k	German	/24/23	English	1	1	0	1
+2	70	factconsolidation_mh_64k	Guangzhou	/13/19	Paris	1	1	0	0
+2	71	factconsolidation_mh_64k	Sipirok	/32/9/21/12	Washington, D.C.	1	1	0	0
+2	72	factconsolidation_mh_64k				0	0	0	0
+2	73	factconsolidation_mh_64k	Kingdom of Bavaria	/28/16/0/21	United States of America	0	0	0	1
+2	74	factconsolidation_mh_64k	Oceania	/28/16/20	Europe	1	1	0	0
+2	75	factconsolidation_mh_64k	North America	/21/20	Europe	1	1	0	0
+2	76	factconsolidation_mh_64k	North America	/2/20	Europe	1	1	0	1
+2	77	factconsolidation_mh_64k	University of South Carolina	/15/5	University of Madras	1	1	0	1
+2	78	factconsolidation_mh_64k	German	/17/24/21/8	American English	1	1	0	1
+2	79	factconsolidation_mh_64k	Antarctica	/5/2/20	North America	1	1	0	1
+2	80	factconsolidation_mh_64k	Europe	/32/11/21/20	Asia	1	1	0	1
+2	81	factconsolidation_mh_64k	Japan	/28/16	United Kingdom	1	1	0	0
+2	82	factconsolidation_mh_64k	Swedish	/13/24/21/8	American English	1	1	0	1
+2	83	factconsolidation_mh_64k	Berlin	/21/12	Washington, D.C.	1	1	0	0
+2	84	factconsolidation_mh_64k	Joseph Goebbels	/31/15	Bethlehem	0	0	0	0
+2	85	factconsolidation_mh_64k	India	/27/28/16	England	1	1	0	0
+2	86	factconsolidation_mh_64k	Bondi Junction	/24/17/21/12	Washington, D.C.	1	1	0	1
+2	87	factconsolidation_mh_64k	Azusa Pacific University	/24/5	University of Oslo	1	1	0	0
+2	88	factconsolidation_mh_64k	German	/3/16/8	American English	1	1	0	1
+2	89	factconsolidation_mh_64k	Rupnagar	/24/21/12	London	1	1	0	1
+2	90	factconsolidation_mh_64k	Asia	/21/20	North America	1	1	0	0
+2	91	factconsolidation_mh_64k	German	/17/23	English	1	1	0	1
+2	92	factconsolidation_mh_64k	rugby	/27/28	American football	1	1	0	0
+2	93	factconsolidation_mh_64k	Louisville	/13/19	Baltimore	1	1	0	0
+2	94	factconsolidation_mh_64k	alternative country	/13/3	rock music	1	1	0	1
+2	95	factconsolidation_mh_64k	Oderzo	/7/11/21/12	Washington, D.C.	1	1	0	0
+2	96	factconsolidation_mh_64k	Narendra Modi	/26/11	Kathleen Kennedy	1	1	0	0
+2	97	factconsolidation_mh_64k	Wil	/17/26/2	Oxford	1	1	0	1
+2	98	factconsolidation_mh_64k	Prokopis Pavlopoulos	/21/0	Donald Trump	1	1	0	0
+2	99	factconsolidation_mh_64k	Grosseto	/27/28/16/12	Washington, D.C.	1	1	0	0
+6	0	factconsolidation_sh_64k	Ancient Greek	/33	English	1	1	0	1
+6	1	factconsolidation_sh_64k	Martin Luther King Jr.	/13	Charles Dickens	1	1	0	0
+6	2	factconsolidation_sh_64k	Denmark	/21	United States of America	1	1	0	0
+6	3	factconsolidation_sh_64k	Lord Voldemort	/15	Lord Voldemort	1	1	1	0
+6	4	factconsolidation_sh_64k	United Kingdom	/21	United States of America	1	1	0	0
+6	5	factconsolidation_sh_64k	Carnatic music	/3	jazz	1	1	0	0
+6	6	factconsolidation_sh_64k	Greece	/16	Japan	1	1	0	0
+6	7	factconsolidation_sh_64k	Church of Scotland	/31	Catholic Church	1	1	0	0
+6	8	factconsolidation_sh_64k	German	/33	English	0	0	0	1
+6	9	factconsolidation_sh_64k	Hiroshige	/17	Jim Henson	1	1	0	0
+6	10	factconsolidation_sh_64k	London	/18	London	1	1	1	1
+6	11	factconsolidation_sh_64k	Mahidol Adulyadej	/24	Sarah, Duchess of York	1	1	0	0
+6	12	factconsolidation_sh_64k	Madonna	/25	The Beatles	1	1	0	0
+6	13	factconsolidation_sh_64k	Paris	/22	Paris	1	1	1	0
+6	14	factconsolidation_sh_64k	Giorgio Armani	/11	Fabiola Gianotti	1	1	0	0
+6	15	factconsolidation_sh_64k	Natalie Portman	/25	Natalie Portman	1	1	1	0
+6	16	factconsolidation_sh_64k				0	0	0	0
+6	17	factconsolidation_sh_64k	American Broadcasting Company	/7	American Broadcasting Company	1	1	1	1
+6	18	factconsolidation_sh_64k	Torquato Tasso	/13	Tom Clancy	0	0	1	0
+6	19	factconsolidation_sh_64k	French	/8	Russian	1	1	0	0
+6	20	factconsolidation_sh_64k	Asia	/20	Europe	0	0	1	0
+6	21	factconsolidation_sh_64k	Dōgen	/15	Dōgen	1	1	1	0
+6	22	factconsolidation_sh_64k	United Kingdom	/16	United States of America	1	1	0	0
+6	23	factconsolidation_sh_64k	Australian rules football	/28	racing	1	1	0	0
+6	24	factconsolidation_sh_64k	United Kingdom	/21	Spain	1	1	0	0
+6	25	factconsolidation_sh_64k	Os Lusíadas	/29	Os Lusíadas	1	1	1	0
+6	26	factconsolidation_sh_64k	Eric Garcetti	/34	Pebbles Flintstone	1	1	0	0
+6	27	factconsolidation_sh_64k	American Broadcasting Company	/7	American Broadcasting Company	1	1	1	1
+6	28	factconsolidation_sh_64k	basketball	/28	basketball	1	1	1	0
+6	29	factconsolidation_sh_64k	Microsoft	/32	Apple Inc.	1	1	0	0
+6	30	factconsolidation_sh_64k	English	/33	Portuguese	1	1	0	1
+6	31	factconsolidation_sh_64k	Austrian Empire	/16	German Empire	1	1	0	0
+6	32	factconsolidation_sh_64k	St Leonards-on-Sea	/19	Memphis	1	1	0	0
+6	33	factconsolidation_sh_64k	Nepal	/21	Nepal	1	1	1	0
+6	34	factconsolidation_sh_64k	Nobuaki Kurumatani	/9	Nobuaki Kurumatani	1	1	1	0
+6	35	factconsolidation_sh_64k	Montana State University - Bozeman	/5	University of Tirana	1	1	0	0
+6	36	factconsolidation_sh_64k	Watership Down	/29	Watership Down	1	1	1	0
+6	37	factconsolidation_sh_64k	Yoweri Kaguta Museveni	/10	Mary Barra	1	1	0	0
+6	38	factconsolidation_sh_64k	Antarctica	/20	Europe	1	1	0	0
+6	39	factconsolidation_sh_64k	Arabic	/23	English	1	1	0	0
+6	40	factconsolidation_sh_64k	Multatuli	/13	Michael Crichton	1	1	0	0
+6	41	factconsolidation_sh_64k	Narendra Modi	/1	Narendra Modi	1	1	1	0
+6	42	factconsolidation_sh_64k	United Kingdom	/21	Sweden	1	1	0	0
+6	43	factconsolidation_sh_64k	Denmark	/21	United Kingdom	1	1	0	0
+6	44	factconsolidation_sh_64k	Helsinki	/14	Helsinki	1	1	1	0
+6	45	factconsolidation_sh_64k	Blizzard Entertainment	/32	NetherRealm Studios	1	1	0	0
+6	46	factconsolidation_sh_64k	United States of America	/21	South Korea	1	1	0	0
+6	47	factconsolidation_sh_64k	BlackBerry	/32	Microsoft	1	1	0	0
+6	48	factconsolidation_sh_64k	Old Turkic	/8	Dutch	1	1	0	0
+6	49	factconsolidation_sh_64k	The Thorn Birds	/29	The Thorn Birds	1	1	1	0
+6	50	factconsolidation_sh_64k	Church of Scotland	/31	Catholic Church	1	1	0	0
+6	51	factconsolidation_sh_64k	Madonna	/25	The Beatles	1	1	0	0
+6	52	factconsolidation_sh_64k	Manchester	/2	Manchester	1	1	1	0
+6	53	factconsolidation_sh_64k	cricket	/28	basketball	1	1	0	0
+6	54	factconsolidation_sh_64k	Brazil	/21	Spain	1	1	0	0
+6	55	factconsolidation_sh_64k	Catholic Church	/31	Islam	1	1	0	0
+6	56	factconsolidation_sh_64k	midfielder	/27	midfielder	1	1	1	0
+6	57	factconsolidation_sh_64k	Italy	/16	England	1	1	0	0
+6	58	factconsolidation_sh_64k	country rock	/3	hip hop music	1	1	0	0
+6	59	factconsolidation_sh_64k	Indonesia	/16	United States of America	1	1	0	0
+6	60	factconsolidation_sh_64k	cricket	/28	association football	1	1	0	0
+6	61	factconsolidation_sh_64k	Adam Sandler	/9	Elon Musk	1	1	0	0
+6	62	factconsolidation_sh_64k	Pierre Omidyar	/15	Pierre Omidyar	1	1	1	0
+6	63	factconsolidation_sh_64k	Boston	/2	Boston	1	1	1	0
+6	64	factconsolidation_sh_64k	Przeworsk	/12	Prague	1	1	0	0
+6	65	factconsolidation_sh_64k	United States of America	/21	United States of America	1	1	1	0
+6	66	factconsolidation_sh_64k	United Kingdom	/21	United Kingdom	1	1	1	0
+6	67	factconsolidation_sh_64k	William Blake	/13	Petronius	1	1	0	0
+6	68	factconsolidation_sh_64k	British Broadcasting Corporation	/7	American Broadcasting Company	1	1	0	1
+6	69	factconsolidation_sh_64k	California State University, Long Beach	/5	University of Arizona	1	1	0	0
+6	70	factconsolidation_sh_64k	Lamar Alexander	/10	Arvind Kejriwal	1	1	0	0
+6	71	factconsolidation_sh_64k	Madonna	/25	The Beatles	1	1	0	0
+6	72	factconsolidation_sh_64k	basketball	/28	basketball	1	1	1	0
+6	73	factconsolidation_sh_64k	J-pop	/3	jazz	1	1	0	0
+6	74	factconsolidation_sh_64k	San Salvador	/12	San Salvador	1	1	1	0
+6	75	factconsolidation_sh_64k	University of Edinburgh	/26	Google	1	1	0	0
+6	76	factconsolidation_sh_64k	Brigham Young University	/5	Brigham Young University	1	1	1	0
+6	77	factconsolidation_sh_64k	John Milton	/13	John Milton	1	1	1	0
+6	78	factconsolidation_sh_64k	Madonna	/25	The Beatles	1	1	0	0
+6	79	factconsolidation_sh_64k	Spanish	/23	English	1	1	0	0
+6	80	factconsolidation_sh_64k	Persian	/33	Persian	1	1	1	1
+6	81	factconsolidation_sh_64k	association football	/28	association football	1	1	1	0
+6	82	factconsolidation_sh_64k	South America	/20	South America	1	1	1	0
+6	83	factconsolidation_sh_64k	basketball	/28	basketball	1	1	1	0
+6	84	factconsolidation_sh_64k	Ireland	/21	United Kingdom	1	1	0	0
+6	85	factconsolidation_sh_64k	James Badge Dale	/34	Ava Phillippe	1	1	0	0
+6	86	factconsolidation_sh_64k	baseball	/28	association football	1	1	0	0
+6	87	factconsolidation_sh_64k	Lady Gaga	/25	Lady Gaga	1	1	1	0
+6	88	factconsolidation_sh_64k	Lutheranism	/31	Anglicanism	1	1	0	0
+6	89	factconsolidation_sh_64k	Leo XIII	/13	Leo XIII	1	1	1	0
+6	90	factconsolidation_sh_64k	linebacker	/27	goalkeeper	1	1	0	0
+6	91	factconsolidation_sh_64k	Robert A. Heinlein	/13	Larry McMurtry	1	1	0	0
+6	92	factconsolidation_sh_64k	Pune	/19	Chicago	1	1	0	0
+6	93	factconsolidation_sh_64k	Esperanto	/8	Finnish	1	1	0	0
+6	94	factconsolidation_sh_64k	Denmark	/21	Denmark	1	1	1	0
+6	95	factconsolidation_sh_64k	Google	/32	Apple Inc.	1	1	0	0
+6	96	factconsolidation_sh_64k	Eve Ensler	/13	Eve Ensler	1	1	1	0
+6	97	factconsolidation_sh_64k	field hockey	/28	baseball	1	1	0	0
+6	98	factconsolidation_sh_64k	England	/14	London	1	1	0	0
+6	99	factconsolidation_sh_64k	United States of America	/21	United States of America	1	1	1	0
+3	0	factconsolidation_mh_262k	Philippines	/27/28/16	England	1	1	0	0
+3	1	factconsolidation_mh_262k	atheism	/21/31	Catholic Church	1	1	0	0
+3	2	factconsolidation_mh_262k	Antarctica	/13/24/21/20	Europe	0	0	0	1
+3	3	factconsolidation_mh_262k	Paris	/7/14	New York City	1	1	0	1
+3	4	factconsolidation_mh_262k			Sanskrit	0	0	0	0
+3	5	factconsolidation_mh_262k	Walloon	/9/24/21/8	American English	1	1	0	1
+3	6	factconsolidation_mh_262k	Italian	/29/33	English	1	1	0	0
+3	7	factconsolidation_mh_262k	Arabic	/25/11/21/8	English	1	1	0	0
+3	8	factconsolidation_mh_262k	rhythm and blues	/13/3	King Edward VI School, Stratford-upon-Avon	0	0	0	1
+3	9	factconsolidation_mh_262k	English	/2/8/17/23	Mikael Agricola	0	0	0	1
+3	10	factconsolidation_mh_262k	Africa	/32/9/18/20	Asia	0	0	0	0
+3	11	factconsolidation_mh_262k	Joseph Goebbels	/31/15	Bethlehem	0	0	0	0
+3	12	factconsolidation_mh_262k	Knoxville	/7/2	Donald Trump	1	1	0	1
+3	13	factconsolidation_mh_262k	Gundam	/25/29	Hannah Montana	1	1	0	1
+3	14	factconsolidation_mh_262k	Oceania	/21/20	South America	1	1	0	0
+3	15	factconsolidation_mh_262k	Long Beach	/5/2	Jonathan Rothschild	1	1	0	0
+3	16	factconsolidation_mh_262k	Africa	/28/15/21/20	Asia	0	0	0	1
+3	17	factconsolidation_mh_262k	United Kingdom	/31/15/24/21	Bethlehem	0	0	0	1
+3	18	factconsolidation_mh_262k	Grosseto	/4/15/21/12	Washington, D.C.	0	0	0	0
+3	19	factconsolidation_mh_262k	Singapore	/27/28/16	London	0	0	0	0
+3	20	factconsolidation_mh_262k	Alassane Dramane Ouattara	/28/16/0	United Kingdom	0	0	0	1
+3	21	factconsolidation_mh_262k	Asia	/21/20	Europe	1	1	0	0
+3	22	factconsolidation_mh_262k	Japan	/30/28/16	United States of America	1	1	0	1
+3	23	factconsolidation_mh_262k				0	0	0	0
+3	24	factconsolidation_mh_262k	American football	/27/28	basketball	1	1	0	0
+3	25	factconsolidation_mh_262k	South America	/25/11/21/20	Europe	0	0	0	1
+3	26	factconsolidation_mh_262k	North Charleston	/24/18	Dartford	1	1	0	1
+3	27	factconsolidation_mh_262k	Grosseto	/28/15/21/12	Tokyo	0	0	0	1
+3	28	factconsolidation_mh_262k	La Spezia	/16/6/31/14	United States of America	0	0	0	1
+3	29	factconsolidation_mh_262k	New York City	/13/19	Dublin	1	1	0	0
+3	30	factconsolidation_mh_262k	Spain	/3/16	United States of America	1	1	0	0
+3	31	factconsolidation_mh_262k	Mike Cheston	/26/10	Lawrence S. Bacow	1	1	0	0
+3	32	factconsolidation_mh_262k	Arabic	/25/11/21/8	English	1	1	0	0
+3	33	factconsolidation_mh_262k	Sumerian religion	/5/31	Catholic Church	0	0	0	1
+3	34	factconsolidation_mh_262k	London	/31/15/22	Galilee	1	1	0	0
+3	35	factconsolidation_mh_262k	Grosseto	/28/15/21/12	Tokyo	0	0	0	1
+3	36	factconsolidation_mh_262k	Duluth	/25/11/21/12	London	0	0	0	0
+3	37	factconsolidation_mh_262k	Gérard Blitz	/31/15	Jesus Christ	1	1	0	0
+3	38	factconsolidation_mh_262k	German	/21/8	American English	1	1	0	1
+3	39	factconsolidation_mh_262k	Princeton University	/13/5	University of Salamanca	1	1	0	1
+3	40	factconsolidation_mh_262k	Picard	/31/8	Arabic	1	1	0	1
+3	41	factconsolidation_mh_262k	Narendra Modi	/25/11	Brian Epstein	1	1	0	1
+3	42	factconsolidation_mh_262k	Königsberg	/27/28/16/12	Washington, D.C.	0	0	0	0
+3	43	factconsolidation_mh_262k	English	/10/23	Urdu	1	1	0	1
+3	44	factconsolidation_mh_262k	Rupnagar	/21/12	Hinduism	1	1	0	0
+3	45	factconsolidation_mh_262k	London	/13/19	Zürich	1	1	0	0
+3	46	factconsolidation_mh_262k	Normanton	/32/2	Helsinki	1	1	0	1
+3	47	factconsolidation_mh_262k	Sipirok	/27/28/16/12	Washington, D.C.	0	0	0	0
+3	48	factconsolidation_mh_262k	Spanish	/25/24/21/8	American English	1	1	0	1
+3	49	factconsolidation_mh_262k	Lüftelberg	/17/18	Modesto	1	1	0	1
+3	50	factconsolidation_mh_262k	David Potts	/4/9	Detroit	1	1	0	1
+3	51	factconsolidation_mh_262k	composer	/10/30	politician	1	1	0	0
+3	52	factconsolidation_mh_262k	Africa	/32/9/18/20	Asia	1	1	0	0
+3	53	factconsolidation_mh_262k	Dietlind Grabe	/3/16/1	United States of America	0	0	0	1
+3	54	factconsolidation_mh_262k	Washington, D.C.	/31/15/22	Galilee	1	1	0	0
+3	55	factconsolidation_mh_262k	Oderzo	/7/11/21/12	Washington, D.C.	1	1	0	0
+3	56	factconsolidation_mh_262k	Tadey Eder	/26/11	Gina Haspel	0	0	0	0
+3	57	factconsolidation_mh_262k	Joseph Goebbels	/31/15	Bethlehem	0	0	0	0
+3	58	factconsolidation_mh_262k	Buddhism	/13/31	Thetford	0	0	0	1
+3	59	factconsolidation_mh_262k				0	0	0	0
+3	60	factconsolidation_mh_262k	Lyndon B. Johnson	/31/15	Jesus Christ	1	1	0	0
+3	61	factconsolidation_mh_262k	Mexico City	/13/18	Edinburgh	1	1	0	0
+3	62	factconsolidation_mh_262k	Zygmunt Krasiński	/17/34	Sandip Ray	1	1	0	1
+3	63	factconsolidation_mh_262k	Australia	/7/11/21	United States of America	0	0	0	1
+3	64	factconsolidation_mh_262k	Finnish	/21/8	American English	1	1	0	1
+3	65	factconsolidation_mh_262k	progressive rock	/13/3	science fiction	1	1	0	1
+3	66	factconsolidation_mh_262k	South America	/18/20	Europe	1	1	0	0
+3	67	factconsolidation_mh_262k	Trinity College Dublin	/15/5	École Militaire	1	1	0	1
+3	68	factconsolidation_mh_262k	Silver Lake	/4/14	Detroit	1	1	0	1
+3	69	factconsolidation_mh_262k	Rajanpur	/25/3/16/12	Washington, D.C.	1	1	0	1
+3	70	factconsolidation_mh_262k	Belgium	/13/24/21	United Kingdom	1	1	0	0
+3	71	factconsolidation_mh_262k	Robert James Carlson	/26/10	Lawrence S. Bacow	0	0	0	0
+3	72	factconsolidation_mh_262k	Oderzo	/7/11/21/12	Washington, D.C.	0	0	0	0
+3	73	factconsolidation_mh_262k	Hebrew	/21/8	Donald Trump	1	1	0	1
+3	74	factconsolidation_mh_262k	Ole Johan Vierdal	/21/1	Shinzō Abe	0	0	0	1
+3	75	factconsolidation_mh_262k	South America	/25/11/21/20	Europe	0	0	0	1
+3	76	factconsolidation_mh_262k	Mumbai	/17/18	Greenock	0	0	0	1
+3	77	factconsolidation_mh_262k	Rupnagar	/13/24/21/12	Washington, D.C.	0	0	0	1
+3	78	factconsolidation_mh_262k	Finnish	/21/8	American English	1	1	0	1
+3	79	factconsolidation_mh_262k	Eric Adams	/5/2/1	Eric Garcetti	0	0	0	1
+3	80	factconsolidation_mh_262k	American English	/29/33	English	1	1	0	0
+3	81	factconsolidation_mh_262k	Oceania	/16/20	Europe	1	1	0	0
+3	82	factconsolidation_mh_262k	London	/31/15/22	Galilee	0	0	0	0
+3	83	factconsolidation_mh_262k	singer	/24/30	politician	1	1	0	1
+3	84	factconsolidation_mh_262k	ice hockey	/27/28	Washington, D.C.	0	0	0	0
+3	85	factconsolidation_mh_262k	politician	/13/30	playwright	0	0	0	1
+3	86	factconsolidation_mh_262k	Methodism	/24/31	Catholic Church	1	1	0	0
+3	87	factconsolidation_mh_262k	Ireland	/17/24/21	United States of America	1	1	0	1
+3	88	factconsolidation_mh_262k	Guðni Jóhannesson	/16/0	Donald Trump	0	0	0	1
+3	89	factconsolidation_mh_262k	politician	/7/11/30	Bill de Blasio	0	0	0	1
+3	90	factconsolidation_mh_262k	Gérard Blitz	/31/15	Muhammad	1	1	0	0
+3	91	factconsolidation_mh_262k				0	0	0	0
+3	92	factconsolidation_mh_262k	Lili Bosse	/28/16/1	United States of America	1	1	0	0
+3	93	factconsolidation_mh_262k	Bondi Junction	/27/28/16/12	Washington, D.C.	1	1	0	0
+3	94	factconsolidation_mh_262k	English	/16/8	American English	1	1	1	1
+3	95	factconsolidation_mh_262k	University of Oxford	/17/26	Nintendo	1	1	0	1
+3	96	factconsolidation_mh_262k	American football	/26/28	United States of America	0	0	0	1
+3	97	factconsolidation_mh_262k	sumo	/27/28	basketball	1	1	0	0
+3	98	factconsolidation_mh_262k	Bachir Gemayel	/31/15	Jesus Christ	0	0	0	0
+3	99	factconsolidation_mh_262k	Joseph Goebbels	/31/15	Bethlehem	0	0	0	0
+7	0	factconsolidation_sh_262k	Federal University of Rio de Janeiro	/5	University of Florida	1	1	0	0
+7	1	factconsolidation_sh_262k	salsa	/3	salsa	1	1	1	0
+7	2	factconsolidation_sh_262k	Israel	/16	Iceland	1	1	0	0
+7	3	factconsolidation_sh_262k	Boeing	/32	Apple Inc.	1	1	0	0
+7	4	factconsolidation_sh_262k	Kannada	/23	English	1	1	0	0
+7	5	factconsolidation_sh_262k	Methodism	/31	Catholic Church	1	1	0	0
+7	6	factconsolidation_sh_262k	English	/23	English	1	1	1	0
+7	7	factconsolidation_sh_262k	placekicker	/27	first baseman	1	1	0	0
+7	8	factconsolidation_sh_262k	William Waynflete	/15	Kūkai	0	0	1	0
+7	9	factconsolidation_sh_262k	Sega AM2	/32	World Wide Web Consortium	1	1	0	0
+7	10	factconsolidation_sh_262k	Russia	/21	United States of America	1	1	0	0
+7	11	factconsolidation_sh_262k	Kingdom of the Netherlands	/21	United Kingdom	1	1	0	0
+7	12	factconsolidation_sh_262k	United Kingdom	/16	United States of America	1	1	0	0
+7	13	factconsolidation_sh_262k	Marc Benioff	/9	Brendan Iribe	1	1	0	0
+7	14	factconsolidation_sh_262k	Ray Bradbury	/17	Matt Groening	1	1	0	0
+7	15	factconsolidation_sh_262k	The Church of Jesus Christ of Latter-day Saints	/31	Catholic Church	1	1	0	0
+7	16	factconsolidation_sh_262k	Graham Linehan	/17	Graham Linehan	1	1	1	0
+7	17	factconsolidation_sh_262k	Dutch	/23	English	1	1	0	0
+7	18	factconsolidation_sh_262k	Raytheon	/4	Microsoft	1	1	0	0
+7	19	factconsolidation_sh_262k	association football	/28	basketball	1	1	0	0
+7	20	factconsolidation_sh_262k	United States of America	/21	United States of America	1	1	1	0
+7	21	factconsolidation_sh_262k	Yale University	/26	Harvard University	1	1	0	0
+7	22	factconsolidation_sh_262k	United Kingdom	/21	United Kingdom	1	1	1	0
+7	23	factconsolidation_sh_262k	United States of America	/21	United Kingdom	1	1	0	0
+7	24	factconsolidation_sh_262k	auto racing	/28	association football	1	1	0	0
+7	25	factconsolidation_sh_262k	United States of America	/16	United States of America	1	1	1	0
+7	26	factconsolidation_sh_262k	United States of America	/21	United States of America	1	1	1	0
+7	27	factconsolidation_sh_262k	Edi Rama	/6	Edi Rama	1	1	1	1
+7	28	factconsolidation_sh_262k	Singapore	/21	United Kingdom	1	1	0	0
+7	29	factconsolidation_sh_262k	baseball	/28	baseball	1	1	1	0
+7	30	factconsolidation_sh_262k	Madonna	/25	Madonna	1	1	1	0
+7	31	factconsolidation_sh_262k	Eric Garcetti	/34	Pebbles Flintstone	1	1	0	0
+7	32	factconsolidation_sh_262k	Berlin	/22	Antwerp	1	1	0	0
+7	33	factconsolidation_sh_262k	Pál Teleki	/15	Giorgio Armani	1	1	0	0
+7	34	factconsolidation_sh_262k	midfielder	/27	midfielder	1	1	1	0
+7	35	factconsolidation_sh_262k	British Broadcasting Corporation	/7	American Broadcasting Company	1	1	0	1
+7	36	factconsolidation_sh_262k	Ford Motor Company	/4	Colt's Manufacturing Company	1	1	0	0
+7	37	factconsolidation_sh_262k	Catholic Church	/31	Catholic Church	1	1	1	0
+7	38	factconsolidation_sh_262k	MSNBC	/7	MSNBC	1	1	1	1
+7	39	factconsolidation_sh_262k	Francis Russell, 4th Earl of Bedford	/34	Salome	1	1	0	0
+7	40	factconsolidation_sh_262k	Stephen Hillenburg	/17	Christopher Nolan	1	1	0	0
+7	41	factconsolidation_sh_262k	Israel	/16	France	1	1	0	0
+7	42	factconsolidation_sh_262k	Ecuador	/21	Denmark	1	1	0	0
+7	43	factconsolidation_sh_262k	post-punk	/3	country music	1	1	0	0
+7	44	factconsolidation_sh_262k	Helsinki	/22	Memphis	1	1	0	0
+7	45	factconsolidation_sh_262k	French	/23	English	1	1	0	0
+7	46	factconsolidation_sh_262k	The Church of Jesus Christ of Latter-day Saints	/31	Catholic Church	1	1	0	0
+7	47	factconsolidation_sh_262k	basketball	/28	basketball	1	1	1	0
+7	48	factconsolidation_sh_262k	France	/21	United Kingdom	1	1	0	0
+7	49	factconsolidation_sh_262k	Ottawa	/22	Providence	0	0	1	0
+7	50	factconsolidation_sh_262k	association football	/28	association football	1	1	1	0
+7	51	factconsolidation_sh_262k	Jainism	/31	Catholic Church	1	1	0	0
+7	52	factconsolidation_sh_262k	University of Mississippi	/5	University of California, Berkeley	1	1	0	0
+7	53	factconsolidation_sh_262k	French	/23	German	1	1	0	0
+7	54	factconsolidation_sh_262k	Walloon	/8	Spanish	1	1	0	0
+7	55	factconsolidation_sh_262k	Denmark	/21	United States of America	1	1	0	0
+7	56	factconsolidation_sh_262k	Asia	/20	Europe	1	1	0	0
+7	57	factconsolidation_sh_262k	basketball	/28	baseball	1	1	0	0
+7	58	factconsolidation_sh_262k	association football	/28	association football	1	1	1	0
+7	59	factconsolidation_sh_262k	Adult Swim	/7	CBS	0	0	0	1
+7	60	factconsolidation_sh_262k	Bridget Jones's Diary	/29	Bridget Jones's Diary	1	1	1	0
+7	61	factconsolidation_sh_262k	WWE	/26	University of Belgrade	1	1	0	0
+7	62	factconsolidation_sh_262k	North America	/20	North America	1	1	1	0
+7	63	factconsolidation_sh_262k	Spanish	/33	English	1	1	0	1
+7	64	factconsolidation_sh_262k	Denmark	/21	Italy	1	1	0	0
+7	65	factconsolidation_sh_262k	Khalifa bin Zayed Al Nahyan	/1	Stephen McNeil	1	1	0	0
+7	66	factconsolidation_sh_262k	Lancaster	/19	Rome	1	1	0	0
+7	67	factconsolidation_sh_262k	Netscape Comunications Corporation	/32	Microsoft	1	1	0	0
+7	68	factconsolidation_sh_262k	British Broadcasting Corporation	/26	Central Intelligence Agency	1	1	0	0
+7	69	factconsolidation_sh_262k	Nepal	/16	United States of America	1	1	0	0
+7	70	factconsolidation_sh_262k	Ireland	/21	United States of America	1	1	0	0
+7	71	factconsolidation_sh_262k	Finnish	/8	Finnish	1	1	1	0
+7	72	factconsolidation_sh_262k	British Broadcasting Corporation	/7	American Broadcasting Company	1	1	0	1
+7	73	factconsolidation_sh_262k	basketball player	/30	politician	1	1	0	0
+7	74	factconsolidation_sh_262k	United Kingdom	/21	United States of America	1	1	0	0
+7	75	factconsolidation_sh_262k	quarterback	/27	goalkeeper	1	1	0	0
+7	76	factconsolidation_sh_262k	United Kingdom	/21	United States of America	1	1	0	0
+7	77	factconsolidation_sh_262k	Muay Thai	/28	association football	1	1	0	0
+7	78	factconsolidation_sh_262k	Nuapada	/2	Seattle	1	1	0	0
+7	79	factconsolidation_sh_262k	defenceman	/27	goalkeeper	1	1	0	0
+7	80	factconsolidation_sh_262k	London	/22	Riyadh Region	0	0	1	0
+7	81	factconsolidation_sh_262k	United States of America	/21	United States of America	1	1	1	0
+7	82	factconsolidation_sh_262k	Russian	/23	Spanish	1	1	0	0
+7	83	factconsolidation_sh_262k	association football	/28	basketball	1	1	0	0
+7	84	factconsolidation_sh_262k	Krysten Ritter	/25	Krysten Ritter	1	1	1	0
+7	85	factconsolidation_sh_262k	Flensburg	/19	London	1	1	0	0
+7	86	factconsolidation_sh_262k	De re militari	/29	Federalist Papers	1	1	0	0
+7	87	factconsolidation_sh_262k	The Wharton School	/5	University of Chile	1	1	0	0
+7	88	factconsolidation_sh_262k				0	0	0	0
+7	89	factconsolidation_sh_262k	L. Ron Hubbard	/32	L. Ron Hubbard	1	1	1	0
+7	90	factconsolidation_sh_262k	Universal City	/2	Ottawa	1	1	0	0
+7	91	factconsolidation_sh_262k	Christopher Monck, 2nd Duke of Albemarle	/34	Chiang Ching-kuo	1	1	0	0
+7	92	factconsolidation_sh_262k	McDonald's	/4	McDonald's	1	1	1	0
+7	93	factconsolidation_sh_262k	Brothers Grimm	/13	Robert Hooke	1	1	0	0
+7	94	factconsolidation_sh_262k	Africa	/20	North America	0	0	0	0
+7	95	factconsolidation_sh_262k	United Kingdom	/21	United States of America	1	1	0	0
+7	96	factconsolidation_sh_262k	A Wrinkle in Time	/29	Charaka Samhita	1	1	0	0
+7	97	factconsolidation_sh_262k	Church of Scotland	/31	Catholic Church	1	1	0	0
+7	98	factconsolidation_sh_262k	shooting guard	/27	point guard	1	1	0	0
+7	99	factconsolidation_sh_262k	Esperanto	/8	Finnish	1	1	0	0

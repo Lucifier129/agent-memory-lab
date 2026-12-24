@@ -1,0 +1,8 @@
+arm	baseline	measure	base	new	wins	setup	netSaved	pass
+6	first	reads	48	49	0	0	-1	false
+6	1	reads	44	49	0	0	-5	false
+6	1	output	1000	938	5	1633	-1571	false
+6	T	reads	44	49	0	0	-5	false
+6	T	output	1025	938	6	2072	-1985	false
+W	6	reads	24	1	4	0	23	true
+W	6	output	461	324	4	543	-406	false

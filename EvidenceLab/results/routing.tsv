@@ -1,0 +1,9 @@
+round	branch	reward	next
+1	one short	0.4988370987864819	delta short
+2	delta short	0.49979122454832237	one long
+3	one long	0.5374627266637652	delta long
+4	delta long	0.5304271663492695	one long
+5	one long	0.5385676289683303	delta long
+6	delta long	0.5454158303568184	delta short
+7	delta short	0.49979117663932077	one short
+8	one short	0.4988813493627681	one long

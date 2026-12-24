@@ -1,0 +1,66 @@
+import {Article,Question,key,path,linksAfter} from "./engine";
+fn index(s:string):number {
+  let i=0;
+  while i<15 {if key(i)==s {return i;} i=i+1;}
+  throw Error("expected K01..K15");
+}
+export fn query(start:string,updates:string[]):Question {
+  const links:number[]=[];
+  while links.length<15 {links.push(-1);}
+  for row in updates {
+    const p=row.split("=");
+    if p.length!=2 {throw Error("expected K01=K02, K01=缺 or K01=原");}
+    links[index(p[0])]=if p[1]=="原" {-1} else if p[1]=="缺" {-2} else {index(p[1])};
+  }
+  Question{id:"cli",start:index(start),links,edit:-1,target:-1}
+}
+// A walk carries no actor, quote or book. Check every edge and first stop
+// against this snapshot and always rebind the result to the current book.
+export fn valid(start:number,map:number[],walk:number[]):boolean {
+  if walk.length<2 || walk[0]!=start {return false;}
+  const seen:number[]=[];
+  let i=0;
+  while i<walk.length-1 {
+    const x=walk[i];
+    if x<0 || seen.includes(x) || map[x]!=walk[i+1] {return false;}
+    seen.push(x);i=i+1;
+  }
+  const end=walk[i];
+  end == -1 || end == -2 || seen.includes(end)
+}
+export data Response {route:string[],reused:boolean,status:string,terminal:number,action:string,actor:string,ref:string,source:string}
+export fn resolve(q:Question,cache:number[],book:Article,source:string[]):Response {
+  const map=linksAfter(q);
+  const reused=valid(q.start,map,cache);
+  const proof=if reused {cache} else {path(q.start,map)};
+  const route=proof.map((i)=>key(i));
+  const end=proof[proof.length-1];
+  const k=proof[proof.length-2];
+  if end == -1 && k>=0 && k<book.actors.length && k<book.refs.length && k<book.actions.length {
+    const actor=book.actors[k];const ref=book.refs[k];const action=book.actions[k];
+    const lines=source.filter((s)=>s.startsWith(ref ++ " "));
+    if actor.trim()!="" && action.trim()!="" && ref!="" && lines.length==1 && lines[0].trim()!=ref {
+      return Response{route,reused,status:"bound",terminal:k,action,actor,ref,source:lines[0]};
+    }
+  }
+  const status=if end == -2 {"missing"} else if end>=0 {"cycle"} else {"no-evidence"};
+  Response{route,reused,status,terminal:-1,action:"",actor:"X",ref:"-",source:""}
+}
+// Supplement naming context where the local action uses a generic epithet.
+// This explicit mapping is an editorial dependency, not an entailment check.
+export fn identity(book:string,actor:string):string {
+  if book=="B" && actor=="白骨精" {return "B042";}
+  if book=="C" && actor=="红孩儿" {return "B050";}
+  if book=="C" && actor=="观音菩萨" {return "B166";}
+  ""
+}
+export fn consult(name:string,q:Question,cache:number[],book:Article,source:string[]):Response {
+  const hit=resolve(q,cache,book,source);
+  const id=identity(name,hit.actor);
+  if id=="" {return hit;}
+  const anchor=source.filter((s)=>s.startsWith(id ++ " "));
+  if anchor.length!=1 || anchor[0].trim()==id {
+    return Response{route:hit.route,reused:hit.reused,status:"no-context",terminal:-1,action:"",actor:"X",ref:"-",source:""};
+  }
+  Response{route:hit.route,reused:hit.reused,status:hit.status,terminal:hit.terminal,action:hit.action,actor:hit.actor,ref:hit.ref,source:hit.source ++ "\n" ++ anchor[0]}
+}

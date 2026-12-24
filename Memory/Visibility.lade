@@ -1,0 +1,68 @@
+// Each row is one equally weighted branch. The prediction target is Wukong's
+// status after 27.5.3. Gold, branch name and row order are never in the view.
+export data Sample {
+  gold: string,
+  end: string,
+  steps: number,
+  trace: string[],
+  source: string
+}
+
+export data Ceiling {
+  view: string,
+  groups: number,
+  forcedChoice: number,
+  unambiguous: number,
+  total: number
+}
+
+// Per view, choose the largest class for forced choice. For a zero-error
+// answer with no guessing, only count groups that contain a single class.
+fn score(rows: Sample[], view: string, read: (r: Sample) => string): Ceiling {
+  const labels = ["离队", "受伤", "被擒", "同行"];
+  const keys: string[] = [];
+  const obs = rows.map((row) => read(row));
+  for key in obs {
+    if !keys.includes(key) { keys.push(key); }
+  }
+  let forcedChoice = 0;
+  let unambiguous = 0;
+  for key in keys {
+    let best = 0;
+    let classes = 0;
+    for label in labels {
+      let count = 0;
+      let i = 0;
+      for row in rows {
+        if obs[i] == key && row.gold == label { count = count + 1; }
+        i = i + 1;
+      }
+      if count > 0 { classes = classes + 1; }
+      if count > best { best = count; }
+    }
+    forcedChoice = forcedChoice + best;
+    if classes == 1 { unambiguous = unambiguous + best; }
+  }
+  Ceiling { view, groups: keys.length, forcedChoice, unambiguous, total: rows.length }
+}
+
+fn hidePair(row: Sample): string {
+  let i = 0;
+  const kept: string[] = [];
+  for op in row.trace {
+    if i != 321 && i != 368 { kept.push(op); }
+    i = i + 1;
+  }
+  kept.join("\n")
+}
+
+export fn experiment(rows: Sample[]): Ceiling[] {
+  [
+    score(rows, "terminal", (r) => r.end),
+    score(rows, "terminal + step count", (r) => r.end ++ String(r.steps)),
+    score(rows, "all deltas except 27.5.3 and 31.5.4", (r) => hidePair(r)),
+    score(rows, "only 27.5.3 and 31.5.4", (r) => r.trace[321] ++ "\n" ++ r.trace[368]),
+    score(rows, "full deltas as text", (r) => r.trace.join("\n")),
+    score(rows, "Rust edit source as text", (r) => r.source)
+  ]
+}

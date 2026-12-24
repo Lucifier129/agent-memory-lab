@@ -1,0 +1,60 @@
+// Score the actual tool responses without reading the answering agents' verdicts.
+export fn mechanical(keys: string[], outputs: string[]): string[] {
+  const table = ["id\tgold\tLade_reject\tendpoint_type_reject\tLade_plus_type_reject\tLean_eval_reject_including_type\tLean_proven_reject_including_type\tproved_Bool"];
+  for row in keys {
+    const fields = row.split("\t");
+    const id = fields[0];
+    const matches = outputs.filter((s) => s.startsWith(id ++ " "));
+    if matches.length != 1 { throw Error("no unique tool result " ++ id); }
+    const line = matches[0];
+    const c = line.includes("前綴庫存通過=false");
+    const t = line.includes("類型=不通過");
+    const v = line.includes("規則求值=false");
+    const truth = line.includes("規則求值=true");
+    const proved = line.includes("通過Lean內核證明");
+    if c == line.includes("前綴庫存通過=true") || t == line.includes("類型=通過") || t == proved || (v || truth) != proved || (v && truth) { throw Error("ill formed tool output " ++ id); }
+    const verdict = if t { "-" } else { String(truth) };
+    table.push([id,fields[2],String(c),String(t),String(c || t),String(t || v),String(t || (v && proved)),verdict].join("\t"));
+  }
+  table
+}
+export fn coverage(keys: string[], text: string, group: string): string[] {
+  const rows: string[] = [];
+  for key in keys {
+    const f = key.split("\t");
+    let present = true;
+    for any in f[3].split("&") {
+      let found = false;
+      for alternative in any.split("/") {
+        if text.includes("B" ++ alternative) { found = true; }
+      }
+      if !found { present = false; }
+    }
+    rows.push(group ++ "\t" ++ f[0] ++ "\t" ++ String(present));
+  }
+  rows
+}
+
+// Post-hoc matched-rule control. Only the verb/source/destination triples
+// are checked here. Stock results come from the unmodified live C runs.
+fn badRoute(steps: string): boolean {
+  for step in steps.split(" ") {
+    const prefix = step.slice(0,3);
+    if prefix != "摘BS" && prefix != "落BE" && prefix != "復EB" { return true; }
+  }
+  false
+}
+export fn matchedRoutes(requests: string[], captured: string[]): string[] {
+  const table = ["id\tLade_route_reject\tLean_route_reject\tLade_inventory_plus_runtime_route_reject\tLade_inventory_plus_Lean_type_reject\tsame_route_verdict"];
+  for trace in requests {
+    const fields = trace.split("\t");
+    const dynamic = badRoute(fields[2]);
+    const matches = captured.filter((s) => s.startsWith(fields[0] ++ "\t"));
+    if matches.length != 1 { throw Error("missing mechanical result " ++ fields[0]); }
+    const recorded = matches[0].split("\t");
+    const stock = recorded[2] == "true";
+    const typed = recorded[3] == "true";
+    table.push([fields[0], String(dynamic), String(typed), String(stock || dynamic), String(stock || typed), String(dynamic == typed)].join("\t"));
+  }
+  table
+}

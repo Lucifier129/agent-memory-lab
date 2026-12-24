@@ -1,0 +1,51 @@
+export data Trial {leaf:string, reward:number}
+export data Mark {ok:number, count:number,normalized:string[]}
+export fn score(raw:string,key:string[]):Mark {
+ const rows=raw.trim().split("\n").filter((x)=>x.trim()!="" && !x.trim().startsWith("```"));
+ const normalized=rows.map((s)=>s.trim().split("\t").join(" ").split(" ").filter((x)=>x!="").join(" "));
+ let ok=0;
+ let i=0;
+ for gold in key {
+   if i<normalized.length && normalized[i]==gold {ok=ok+1;}
+   i=i+1;
+ }
+ if normalized.length>key.length {ok=0;}
+ Mark{ok,count:key.length,normalized}
+}
+export fn rollout(leaf:string,pOK:number,tOK:number,p:number,t:number):Trial {
+ Trial{leaf,reward:0.5+0.32*(pOK-tOK)/8+0.18*(t-p)/Math.max(p,t)}
+}
+fn value(list:Trial[],n:number,explore:boolean):number {
+ if list.length==0 {return 100;}
+ let s:number=0;
+ for row in list {s=s+row.reward;}
+ s/list.length + (if explore {0.32*Math.sqrt(Math.log(n)/list.length)} else {0})
+}
+export fn choose(all:Trial[],explore:boolean):string {
+ const same=all.filter((r)=>r.leaf.startsWith("same"));
+ const next=all.filter((r)=>r.leaf.startsWith("next"));
+ let family="";
+ if explore {family=if value(same,all.length,true)>=value(next,all.length,true) {"same"} else {"next"};}
+ const prefix=family;const pool=all.filter((r)=>r.leaf.startsWith(prefix));
+ let best:number=-1;
+ let selected="";
+ for leaf in ["same plain","same minus","next plain","next minus"] {
+   if leaf.startsWith(family) {
+     const m=value(pool.filter((r)=>r.leaf==leaf),pool.length,explore);
+     if m>best {best=m;selected=leaf;}
+   }
+ }
+ selected
+}
+export fn tree(all:Trial[]):string[] {
+ const out:string[]=[];
+ for family in ["same","next"] {
+   const subset=all.filter((r)=>r.leaf.startsWith(family));
+   for leaf in [family,family ++ " plain",family ++ " minus"] {
+     const part=subset.filter((r)=>r.leaf.startsWith(leaf));
+     const n=if leaf==family {all.length} else {subset.length};
+     out.push([leaf,String(part.length),String(value(part,n,false)),String(value(part,n,true))].join("\t"));
+   }
+ }
+ out
+}

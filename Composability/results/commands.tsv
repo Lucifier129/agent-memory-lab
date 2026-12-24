@@ -1,0 +1,318 @@
+id	cmd#	status	directAsk	DSL	rankOp	stdoutBytes	commandExcerpt
+buildD	1	0	0	0	0	3711	/bin/zsh -lc 'ls; ls mem training; head -c 2400 training/past.txt; head -c 1200 mem/index.md; wc -l source.txt'
+buildD	2	0	0	0	0	3777	/bin/zsh -lc "grep '"'^原文'"' training/past.txt |cut -d 。 -f5-6; head -c 1100 training/notes.md; grep 'fn ' training/old.lade; head -c 500 ask; head -c 200 sourc
+buildD	3	0	0	0	0	3294	/bin/zsh -lc 'tail -19 training/past.txt; cat training/old.lade; grep ''^原文 training/past.txt|cut -d 。 -f7'
+buildD	4	0	0	0	0	2	./ask"
+buildD	5	0	0	0	0	189	./ask tsv|stat|ids|text LO HI 'expr' 'row' ...\";} const mode=args[0]; const rows=blocks(raw,bound(args[1]),bound(args[2])); if rows.length==0 {return \"E
+buildD	6	0	1	0	0	172	./ask tsv B002 B074 'A B &' '八戒|獃子 去|來'; grep -n '"'^B'"' training/past.txt"
+buildD	7	0	1	1	0	530	./ask tsv $(sed -n '"'12p' training/past.txt) 'A B &' \""'$(sed -n '"'3,9p' training/past.txt)\" | diff - <(sed -n '12,19p' training/past.txt) ./ask tsv "'$(sed
+buildD	8	0	1	1	0	117	./ask ids 1 3 'A' '山 水 空空空' ./ask stat 1 3 'A @-2:-1' '山' ./ask ids 1 3 'A &' '山'"
+buildD	9	0	1	1	0	63	./ask 模式 下界 上界 '"'后缀表达式' '一行词组' '另一行词组' ..."'`。表达式和数据都用单引号。先查情节锚点，读原文核实边界，再贴入整张词表。 ```sh ./ask text 1 999 '"'=猴王 =山 &' ./ask tsv B002 B074 'A B &' '八戒|獃子 去|來 妖
+editcountD	1	0	0	0	0	3211	/bin/zsh -lc 'ls mem; head -60 mem/index.md; wc -l source.txt'
+editcountD	2	0	1	1	0	126	./ask stat 1 102 'A @1:3:2' '妖精|妖怪|妖魔|老怪' '馬|行李|擔' '三藏|唐僧|長老' '叫|喊|問' '去|來' head -102 source.txt | cut -c1-5 | tail -4; ls"
+editcountD	3	0	0	0	0	65	/bin/zsh -lc "cat > q.lade <<'EOF' export fn main(raw:string,args:string[]):string { const rows=raw.split(\"\\n\"); const out:string[]=[]; for group in args 
+editrankD	1	0	0	0	0	4287	/bin/zsh -lc 'ls mem; head -60 mem/index.md; head -40 mem/cli.lade'
+editrankD	2	0	0	0	0	3591	/bin/zsh -lc 'cat mem/lib.lade'
+editrankD	3	0	1	0	1	184	./ask stat B006 B095 'A #2:2' '三藏|唐僧|長老' '行者|大聖|悟空|猴王' '沙僧|沙和尚' '山|嶺' '去|來' for term in '三藏|唐僧|長老' '行者|大聖|悟空|猴王' '沙僧|沙和尚' '山|嶺' '去|來'; do sed -n '/"'^B006 /,/''
+buildS	1	0	0	0	0	3980	/bin/zsh -lc 'ls -l; ls -l mem training; cat training/past.txt | cut -c1-250 | head -60'
+buildS	2	0	0	0	0	6365	/bin/zsh -lc 'cat training/old.lade; grep 原文研究 training/past.txt | cut -d。 -f5-; head -10 training/notes.md; tail -1 source.txt; cat ask'
+buildS	3	0	0	0	0	164	./ask same B002 B074 \""'$(sed -n '"'3,9p' training/past.txt)\" | head -20"
+buildS	4	0	1	0	0	682	./ask same B002 B074 \""'$(sed -n '"'3,9p' training/past.txt)\"; grep -n '"'^B'"' training/past.txt; cat run"
+buildS	5	0	1	0	0	324	./ask after 18 92 2 "$(sed -n '"'23,29p' training/past.txt)\" | diff - <(sed -n '32,39p' training/past.txt) ./ask after 9 68 2 \""'$(sed -n '"'43,49p' training/
+buildS	6	0	1	0	0	241	./ask before 51 53 ids 2 '第二八回 忍氣' ./ask offset 51 53 ids -1 '第二八回 忍氣' ./ask none 51 53 1 '忍氣 第二八回' ./ask once 51 53 2 '忍氣 第二八回' ./ask all 51 53 text '第二八回' 'B0
+buildS	7	0	0	0	0	30	./ask 任务 起 终 [ids或text] [距离] '"'查询行…'"'`。默认 TSV 首行是两端块号，之后每项输出块数、首号、末号，零命中为 `0 - -`（制表符分隔）。加 ids 改为每行一组升序块号，空集为 -。加 text 则逐项显示查询、统计和原文。 ```sh ./ask same B002 B
+editcountS	1	0	0	0	0	3265	/bin/zsh -lc 'ls mem; head -40 mem/index.md; head -25 mem/cli.lade'
+editcountS	2	0	0	0	0	2524	/bin/zsh -lc "tail -40 mem/cli.lade; tail -40 mem/blocks.lade; sed -n '102p' source.txt | cut -c1-15"
+editcountS	3	1	0	0	0	336	./ask future 1 74 4 2 '"'山|嶺' '水|河'"'` 每项一列 A，距离参数依次为窗宽 N、下限 M。起点不限，严格后 1 至 N 块内至少 M 个不同块含 A，末尾截窗。支持 ids、text。blocks 导出 `futureAtLeastIds(raw,lo,hi,a,width,mini
+editcountS	4	0	1	0	0	201	./ask future 1 102 3 2 '妖精|妖怪|妖魔|老怪' '馬|行李|擔' '三藏|唐僧|長老' '叫|喊|問' '去|來' for pattern in '妖精|妖怪|妖魔|老怪' '馬|行李|擔' '三藏|唐僧|長老' '叫|喊|問' '去|來'; do head -102 source.txt |
+editcountS	5	0	0	0	0	0	/bin/zsh -lc 'unlink verify.tmp'
+editrankS	1	0	0	0	0	3616	/bin/zsh -lc 'ls mem; head -40 mem/index.md; head -35 mem/cli.lade'
+editrankS	2	0	0	0	0	1917	/bin/zsh -lc "tail -31 mem/cli.lade; grep 'fn ' mem/blocks.lade; for p in '三藏|唐僧|長老' '行者|大聖|悟空|猴王' '沙僧|沙和尚' '山|嶺' '去|來'; do sed -n '6,95p' source.txt | grep -E 
+editrankS	3	0	1	0	0	659	./ask even 1 74 '"'松|柏' '雨 山'"'` 每项先按 all 找出区间内全部匹配块，再取第 2、4、6… 项。odd 取第 1、3、5… 项。可从 blocks 导入 rankedIds(ids,first,step)，按传入顺序从第 first 项起每隔 step 个位置取一项，返回块号数组。若
+buildT	1	0	0	0	0	3732	/bin/zsh -lc 'ls -la; ls -l mem training; head -c 2000 training/past.txt; head -c 1000 mem/index.md; wc -l source.txt'
+buildT	2	0	0	0	0	5053	/bin/zsh -lc "cat training/old.lade; grep '"'^原文'"' training/past.txt | sed 's/.*不扩展同义词。//;s/ 列按.*//'; grep '"'^最终'"' training/past.txt|sort -u; head -c 250 sou
+buildT	3	0	0	0	0	2512	/bin/zsh -lc "tail -18 training/past.txt; which rg; sed -n '1,6p' source.txt|cut -c1-70; sed -n '2,74p' source.txt | grep -F -e 八戒 -e 獃子 | grep -F -e 去 -e 來|cut
+buildT	4	0	0	0	0	646	/bin/zsh -lc "sed -n '24,31p' training/past.txt paste <(sed -n '2,99p' source.txt) <(sed -n '3,99p' source.txt) | rg '"'^[''^'"\\t]*(師父|師傅)' | rg '"'^[''^'"\\t]
+buildT	5	0	0	0	0	113	/bin/zsh -lc "sed -n '32,39p' training/past.txt; sed -n '2,6p' source.txt|rg '去|來'|cut -d' ' -f1; sed -n '2,6p' source.txt|rg '八戒|獃子'|cut -d' ' -f1"
+buildT	6	0	0	0	0	40	/bin/zsh -lc "paste <(sed -n '18,92p' source.txt) <(sed -n '19,92p' source.txt) <(sed -n '20,92p' source.txt) | rg '"'^[''^'"\\t]*(師父|師傅)' | rg -v '"'^[''^'"\\t
+buildT	7	0	0	0	0	206	/bin/zsh -lc "cat > mem/index.md <<'EOF' # 按块查原文 每次只认当次 "'`source.txt`。少量同块题直接筛行，多行组合题建议把题表一次粘进临时 Lade 查询，先求每项的有序块号集合，再按题意输出集合或统计。本文的例子只演示方法，块号不能沿用。 ## 先定闭区间 
+editcountT	1	0	0	0	0	2029	/bin/zsh -lc 'wc -l source.txt mem/index.md; head -c 1800 mem/index.md; head -c 160 source.txt; ls mem'
+editcountT	2	0	0	0	0	2805	/bin/zsh -lc 'tail -34 mem/index.md; tail -3 source.txt | cut -c1-10'
+editcountT	3	0	0	0	0	65	/bin/zsh -lc "cat > q.lade <<'EOF' export fn main(raw:string,args:string[]):string { const rows=raw.split(\"\\n\"); const out:string[]=[]; for g in args { 
+editcountT	4	0	0	0	0	689	/bin/zsh -lc "cat >> mem/index.md <<'EOF' ## 后 k 块至少 m 个不同块命中同一组 起点无需命中时，遍历区间全部起点。每块的标记 h 只取 0 或 1。令 P(t) 为 L 至 t 的标记总和，P(L−1)=0。起点 i 的后窗计数为 P(min(R,i+k)) − P
+editrankT	1	0	0	0	0	3900	/bin/zsh -lc "ls mem; head -45 mem/index.md; sed -n '6p;95p' source.txt | cut -c1-60"
+editrankT	2	0	0	0	0	2334	/bin/zsh -lc "tail -12 mem/index.md sed -n '6,95p' source.txt | grep -E '三藏|唐僧|長老' | cut -c1-4 | paste -sd, - sed -n '6,95p' source.txt | grep -E '行者|大聖|悟空|猴王' 
+editrankT	3	0	0	0	0	39	/bin/zsh -lc "cat >> mem/index.md <<'EOF' ## 按匹配名次取块 每题独立，先截区间，再把指定阶段的命中块按原顺序编号为第 1、2、3…项。偶位可两两配对取右列，奇位取左列。下例假设词不会匹配编号，末对缺右项时删空行。 sed -n '8,60p' source.t
+1baseD	1	0	0	0	0	722	/bin/zsh -lc "sed -n '14p;95p' source.txt | cut -c1-40; head -c 500 mem/index.md"
+1baseD	2	0	1	1	0	1533	./ask tsv 14 95 'A B @1:2 & C @1:3 &' '師父|師傅 馬|行李|擔 去|來 馬|行李|擔 八戒|獃子 見|看 師父|師傅 去|來 妖精|妖怪|妖魔|老怪 師父|師傅 沙僧|沙和尚 山|嶺 吃|飯|齋 見|看 去|來'"
+1baseS	1	0	0	0	0	638	/bin/zsh -lc 'head -c 100 source.txt; ls; head -c 500 mem/index.md'
+1baseS	2	0	0	0	0	1701	/bin/zsh -lc 'head -c 1700 mem/index.md'
+1baseS	3	0	0	0	0	33	./ask after 14 95 ids 2 '師父|師傅 馬|行李|擔' '馬|行李|擔 八戒|獃子' '師父|師傅 去|來' '師父|師傅 沙僧|沙和尚' '吃|飯|齋 見|看') <(./ask after 14 95 ids 3 '師父|師傅 去|來' '馬|行李|擔 見|看' '師父|師傅 妖精|妖怪|妖魔
+1baseS	4	0	1	0	0	455	./ask after 14 95 ids 2 '"'師父|師傅 馬|行李|擔' '馬|行李|擔 八戒|獃子' '師父|師傅 去|來' '師父|師傅 沙僧|沙和尚' '吃|飯|齋 見|看') b="'$(./ask after 14 95 ids 3 '"'師父|師傅 去|來' '馬|行李|擔 見|看' '師父|師傅 
+1baseT	1	0	0	0	0	1482	/bin/zsh -lc "head -c 1200 mem/index.md; sed -n '14p;95p' source.txt | cut -c1-50"
+1baseT	2	0	0	0	0	64	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+2baseD	1	0	0	0	0	782	/bin/zsh -lc "sed -n '10p;101p' source.txt | cut -c1-50; head -c 500 mem/index.md"
+2baseD	2	0	0	0	0	1107	/bin/zsh -lc "sed -n '11,25p' mem/index.md"
+2baseD	3	0	1	1	0	244	./ask stat 10 101 'A B C @1:3 & @1:2 &' '師父|師傅 三藏|唐僧|長老 不|沒 棒|打 師父|師傅 三藏|唐僧|長老 沙僧|沙和尚 道|說 馬|行李|擔 去|來 師父|師傅 妖精|妖怪|妖魔|老怪 棒|打 見|看 八戒|獃子'"
+2baseS	1	0	0	0	0	659	/bin/zsh -lc 'head -c 120 source.txt; ls; head -c 500 mem/index.md'
+2baseS	2	0	0	0	0	1985	/bin/zsh -lc "cat mem/index.md | head -35; sed -n '10p;101p' source.txt | cut -c1-5"
+2baseS	3	0	0	0	0	1508	/bin/zsh -lc 'tail -20 mem/index.md'
+2baseS	4	0	0	0	0	65	/bin/zsh -lc "cat > q.lade <<'EOF' import {followingIds,allIds,stats} from \"./mem/blocks\"; export fn main(raw:string,args:string[]):string { const out:string
+2baseT	1	0	0	0	0	1113	/bin/zsh -lc "sed -n '1p;10p;101p' source.txt | cut -c1-60; head -c 600 mem/index.md"
+2baseT	2	0	0	0	0	65	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,col:string):boolean { for word in col.split(\"|\") {if row.slice(4).includes(word) {return true;}} false 
+3baseD	1	0	0	0	0	255	/bin/zsh -lc "head -c 180 source.txt; echo; sed -n '6p;94p' source.txt | cut -c1-15"
+3baseD	2	0	0	0	0	339	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+3baseS	1	0	0	0	0	701	/bin/zsh -lc 'head -c 100 source.txt; head -c 600 mem/index.md'
+3baseS	2	0	0	0	0	74	/bin/zsh -lc "cat > q.lade <<'EOF' fn hasWord(s:string,w:string):boolean { for t in w.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(ra
+3baseT	1	0	0	0	0	1242	/bin/zsh -lc "sed -n '6p;94p' source.txt | cut -c1-60; head -c 900 mem/index.md"
+3baseT	2	0	0	0	0	339	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+4baseD	1	0	0	0	0	833	/bin/zsh -lc 'head -3 source.txt | cut -c1-40; head -c 500 mem/index.md'
+4baseD	2	0	1	1	0	310	./ask ids 2 100 'A D - B C @1:3 & @1:2 &' '見|看 八戒|獃子 妖精|妖怪|妖魔|老怪 山|嶺 師父|師傅 妖精|妖怪|妖魔|老怪 道|說 沙僧|沙和尚 棒|打 不|沒 叫|喊|問 師父|師傅 棒|打 八戒|獃子 妖精|妖怪|妖魔|老怪 吃|飯|齋 山|嶺 三藏|唐僧|長老 沙
+4baseS	1	0	0	0	0	1275	/bin/zsh -lc 'head -3 source.txt | cut -c1-60; head -12 mem/index.md; wc -l source.txt'
+4baseS	2	0	0	0	0	1018	/bin/zsh -lc "grep -nE '链|後|后|chain' mem/index.md | head -15"
+4baseS	3	0	0	0	0	948	/bin/zsh -lc "sed -n '41,50p' mem/index.md"
+4baseS	4	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' import {stats,containsAny} from \"./mem/blocks\"; export fn main(raw:string,args:string[]):string { const rows=raw.split(\"\
+4baseT	1	0	0	0	0	2006	/bin/zsh -lc 'head -3 source.txt | cut -c1-60; head -15 mem/index.md; ls'
+4baseT	2	0	0	0	0	323	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+5baseD	1	0	0	0	0	719	/bin/zsh -lc 'head -c 180 source.txt; ls; head -c 500 mem/index.md'
+5baseD	2	0	0	0	0	3164	/bin/zsh -lc 'cat mem/index.md'
+5baseD	3	0	1	1	0	60	./ask stat 15 93 'A D - B E & C @1:3 & @1:2 &' '山|嶺 馬|行李|擔 道|說 師父|師傅 叫|喊|問 道|說 去|來 叫|喊|問 三藏|唐僧|長老 師父|師傅 棒|打 八戒|獃子 去|來 山|嶺 三藏|唐僧|長老 見|看 馬|行李|擔 三藏|唐僧|長老 妖精|妖怪|妖魔|
+5baseS	1	0	0	0	0	1459	/bin/zsh -lc 'head -c 1300 mem/index.md; head -c 120 source.txt; ls'
+5baseS	2	0	0	0	0	162	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,col:string):boolean { for w in col.split(\"|\") {if row.slice(4).includes(w) {return true;}} false } expo
+5baseT	1	0	0	0	0	674	/bin/zsh -lc "head -c 500 mem/index.md; head -c 100 source.txt; sed -n '15p;93p' source.txt | cut -c1-15"
+5baseT	2	0	0	0	0	60	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.slice(4).includes(t) {return true;}} false } export fn ma
+6baseD	1	0	0	0	0	1189	/bin/zsh -lc 'head -c 150 source.txt; head -c 1000 mem/index.md; ls'
+6baseD	2	0	1	1	0	64	./ask stat 11 99 'A B @1:2 & C E & @1:3 &' '山|嶺 師父|師傅 八戒|獃子 * 不|沒 行者|大聖|悟空|猴王 沙僧|沙和尚 道|說 * 師父|師傅 三藏|唐僧|長老 棒|打 八戒|獃子 * 師父|師傅 去|來 馬|行李|擔 見|看 * 沙僧|沙和尚 道|說 妖精|妖怪|妖魔
+6baseS	1	0	0	0	0	754	/bin/zsh -lc "head -c 150 source.txt; head -c 500 mem/index.md; sed -n '11p;99p' source.txt | cut -c1-20"
+6baseS	2	0	0	0	0	64	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+6baseT	1	0	0	0	0	229	/bin/zsh -lc "sed -n '11p;99p' source.txt | cut -c1-35; ls"
+6baseT	2	0	0	0	0	334	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+11baseD	1	0	0	0	0	704	/bin/zsh -lc "head -c 150 source.txt; head -c 450 mem/index.md; sed -n '8p;90p' source.txt | cut -c1-20"
+11baseD	2	0	0	0	0	1751	/bin/zsh -lc 'cat mem/index.md | head -30'
+11baseD	3	0	1	1	0	61	./ask stat 8 90 'A E & B F - @1:2 & C @1:3 &' '去|來 師父|師傅 三藏|唐僧|長老 * 馬|行李|擔 妖精|妖怪|妖魔|老怪 三藏|唐僧|長老 沙僧|沙和尚 不|沒 * 馬|行李|擔 行者|大聖|悟空|猴王 山|嶺 不|沒 三藏|唐僧|長老 * 吃|飯|齋 棒|打 吃|飯
+11baseS	1	0	0	0	0	561	/bin/zsh -lc 'head -c 120 source.txt; ls; head -c 400 mem/index.md'
+11baseS	2	0	0	0	0	201	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} return false; } export fn mai
+11baseT	1	0	0	0	0	1338	/bin/zsh -lc 'head -c 1200 mem/index.md; head -c 100 source.txt; ls'
+11baseT	2	0	0	0	0	61	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+12baseD	1	0	0	0	0	1742	/bin/zsh -lc 'head -5 source.txt | cut -c1-70; head -c 700 mem/index.md; ls'
+12baseD	2	0	1	1	0	1143	./ask stat 4 171 'A E & B F - @1:2 & C @1:3 &' '山|洞 師父|師傅 菩薩|觀音 * 火|煙|風 三藏|唐僧|長老 菩薩|觀音 行者|大聖|悟空|猴王 見|看 * 火|煙|風 沙僧|沙和尚 菩薩|觀音 刀|槍|棒 師父|師傅 * 山|洞 妖精|妖怪|妖王|妖魔 火|煙|風 
+12baseS	1	0	0	0	0	1392	/bin/zsh -lc 'head -5 source.txt | cut -c1-60; head -c 500 mem/index.md; ls'
+12baseS	2	0	0	0	0	196	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+12baseT	1	0	0	0	0	1014	/bin/zsh -lc "sed -n '1p;4p;171p' source.txt | cut -c1-60; head -c 500 mem/index.md"
+12baseT	2	0	0	0	0	196	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.slice(4).includes(t) {return true;}} false } export fn ma
+13baseD	1	0	0	0	0	878	/bin/zsh -lc "sed -n '1p;17p;102p' source.txt | cut -c1-45; head -c 500 mem/index.md"
+13baseD	2	0	0	0	0	1230	/bin/zsh -lc "sed -n '12,28p' mem/index.md"
+13baseD	3	0	1	1	0	62	./ask stat 17 102 'A B E & @1:2 & C F - @1:3 &' '吃|飯|齋 見|看 道|說 * 師父|師傅 妖精|妖怪|妖魔|老怪 妖精|妖怪|妖魔|老怪 山|嶺 八戒|獃子 * 不|沒 吃|飯|齋 妖精|妖怪|妖魔|老怪 八戒|獃子 不|沒 * 見|看 馬|行李|擔 見|看 去|來 
+13baseS	1	0	0	0	0	854	/bin/zsh -lc "head -c 120 source.txt; head -c 600 mem/index.md; sed -n '17p;102p' source.txt | cut -c1-25"
+13baseS	2	0	0	0	0	62	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+13baseT	1	0	0	0	0	505	/bin/zsh -lc "sed -n '17,18p;102p' source.txt | cut -c1-55; ls"
+13baseT	2	0	0	0	0	222	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} return false; } export fn mai
+14baseD	1	0	0	0	0	798	/bin/zsh -lc 'head -c 160 source.txt; head -c 600 mem/index.md; ls'
+14baseD	2	0	1	1	0	305	./ask ids 13 170 'A B E & @1:2 & C F - @1:3 &' '水|雨|海 山|洞 行者|大聖|悟空|猴王 * 妖精|妖怪|妖王|妖魔 沙僧|沙和尚 三藏|唐僧|長老 叫|喊|問 沙僧|沙和尚 * 師父|師傅 火|煙|風 去|來 菩薩|觀音 沙僧|沙和尚 * 師父|師傅 妖精|妖怪|妖王
+14baseS	1	0	0	0	0	1038	/bin/zsh -lc 'head -c 100 source.txt; head -c 900 mem/index.md; ls'
+14baseS	2	0	0	0	0	318	/bin/zsh -lc "sed -n '13,170p' source.txt | cut -c1-4 | diff - <(printf 'B%03d\\n' {13..170}) cat > q.lade <<'EOF' fn has(row:string, pat:string):boolean { for
+14baseT	1	0	0	0	0	639	/bin/zsh -lc 'head -c 100 source.txt; ls; head -c 500 mem/index.md'
+14baseT	2	0	0	0	0	73	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+15baseD	1	0	0	0	0	1625	/bin/zsh -lc 'head -c 1200 mem/index.md; head -n 11 source.txt | cut -c1-15; ls mem'
+15baseD	2	0	1	1	0	526	./ask stat 9 101 'A B F - @1:2 & C E & @1:3 &' '叫|喊|問 馬|行李|擔 師父|師傅 * 妖精|妖怪|妖魔|老怪 見|看 不|沒 山|嶺 三藏|唐僧|長老 * 去|來 吃|飯|齋 見|看 吃|飯|齋 沙僧|沙和尚 * 馬|行李|擔 山|嶺 棒|打 山|嶺 三藏|唐僧|長老
+15baseS	1	0	0	0	0	999	/bin/zsh -lc "ls; sed -n '9p;101p' source.txt | cut -c1-80; head -c 500 mem/index.md"
+15baseS	2	1	0	0	0	1328	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):bool { for x in p.split(\"|\") {if s.includes(x) {return true;}} false } export fn main(raw:strin
+15baseS	3	0	0	0	0	211	/bin/zsh -lc "sed -i '' 's/:bool /:boolean /' q.lade ./run '叫|喊|問 馬|行李|擔 師父|師傅 * 妖精|妖怪|妖魔|老怪 見|看' '不|沒 山|嶺 三藏|唐僧|長老 * 去|來 吃|飯|齋' '見|看 吃|飯|齋 沙僧|沙和尚 * 馬|行李|擔 山|嶺'
+15baseT	1	0	0	0	0	869	/bin/zsh -lc 'head -c 180 source.txt; head -c 650 mem/index.md; ls'
+15baseT	2	0	0	0	0	221	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+16baseD	1	0	0	0	0	738	/bin/zsh -lc 'head -c 100 source.txt; head -c 600 mem/index.md; ls'
+16baseD	2	0	0	0	0	1900	/bin/zsh -lc 'head -c 1900 mem/index.md'
+16baseD	3	0	1	1	0	73	./ask tsv 5 169 'A B F - @1:2 & C E & @1:3 &' '叫|喊|問 沙僧|沙和尚 道|說 * 行者|大聖|悟空|猴王 刀|槍|棒 師父|師傅 八戒|獃子 三藏|唐僧|長老 * 道|說 菩薩|觀音 見|看 山|洞 去|來 * 火|煙|風 道|說 火|煙|風 去|來 刀|槍|棒 * 水
+16baseS	1	0	0	0	0	476	/bin/zsh -lc "head -c 300 mem/index.md; head -c 120 source.txt; sed -n '5p;169p' source.txt | cut -c1-12"
+16baseS	2	0	0	0	0	248	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+16baseT	1	0	0	0	0	1185	/bin/zsh -lc "sed -n '5,7p;169p' source.txt | cut -c1-60; head -c 500 mem/index.md"
+16baseT	2	0	0	0	0	63	/bin/zsh -lc "cat >q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} return false; } export fn main
+17baseD	1	0	0	0	0	651	/bin/zsh -lc 'head -c 500 mem/index.md; head -c 100 source.txt; head -100 source.txt | cut -c1-4 | tail'
+17baseD	2	0	0	0	0	1900	/bin/zsh -lc 'head -c 1900 mem/index.md'
+17baseD	3	0	1	1	0	62	./ask stat 1 100 'A E & B @1:2 & C F & @1:3 &' '不|沒 三藏|唐僧|長老 妖精|妖怪|妖魔|老怪 * 去|來 山|嶺 山|嶺 馬|行李|擔 棒|打 * 妖精|妖怪|妖魔|老怪 沙僧|沙和尚 叫|喊|問 去|來 三藏|唐僧|長老 * 山|嶺 八戒|獃子 馬|行李|擔 見|看
+17baseS	1	0	0	0	0	868	/bin/zsh -lc 'head -c 130 source.txt; head -c 700 mem/index.md; ls'
+17baseS	2	0	0	0	0	253	/bin/zsh -lc "sed -n '100p' source.txt | cut -c1-10 cat > q.lade <<'EOF' fn hasWord(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {ret
+17baseT	1	0	0	0	0	722	/bin/zsh -lc "head -c 100 source.txt; head -c 600 mem/index.md; sed -n '100p' source.txt | cut -c1-10"
+17baseT	2	0	0	0	0	62	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+18baseD	1	0	0	0	0	743	/bin/zsh -lc "head -c 100 source.txt; head -c 600 mem/index.md; sed -n '14p;168p' source.txt | cut -c1-10"
+18baseD	2	0	0	0	0	949	/bin/zsh -lc "sed -n '13,24p' mem/index.md"
+18baseD	3	0	1	1	0	209	./ask stat 14 168 'A E & B @1:2 & C F & @1:3 &' '道|說 叫|喊|問 刀|槍|棒 * 火|煙|風 妖精|妖怪|妖王|妖魔 叫|喊|問 菩薩|觀音 三藏|唐僧|長老 * 山|洞 道|說 菩薩|觀音 水|雨|海 行者|大聖|悟空|猴王 * 道|說 八戒|獃子 八戒|獃子 師父
+18baseS	1	0	0	0	0	1409	/bin/zsh -lc "head -2 source.txt | cut -c1-80; sed -n '14p;168p' source.txt | cut -c1-60; head -8 mem/index.md"
+18baseS	2	0	0	0	0	130	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+18baseT	1	0	0	0	0	783	/bin/zsh -lc "sed -n '14p;168p' source.txt | cut -c1-50; head -c 500 mem/index.md"
+18baseT	2	0	0	0	0	60	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,w:string):boolean { for x in w.split(\"|\") {if s.slice(4).includes(x) {return true;}} false } export fn ma
+21baseD	1	0	0	0	0	732	/bin/zsh -lc "head -c 180 source.txt; head -c 500 mem/index.md; sed -n '2,98p' source.txt | cut -c1-4 | tail"
+21baseD	2	0	0	0	0	1335	/bin/zsh -lc "sed -n '13,32p' mem/index.md"
+21baseD	3	0	1	1	0	73	./ask tsv 2 98 'A B C & @1:3:2 &' '見|看 妖精|妖怪|妖魔|老怪 吃|飯|齋 吃|飯|齋 見|看 不|沒 師父|師傅 吃|飯|齋 不|沒 行者|大聖|悟空|猴王 山|嶺 妖精|妖怪|妖魔|老怪 不|沒 師父|師傅 棒|打'"
+21baseS	1	0	0	0	0	1441	/bin/zsh -lc 'head -3 source.txt | cut -c1-70; head -c 800 mem/index.md; ls'
+21baseS	2	0	0	0	0	371	/bin/zsh -lc "grep -nE '两个|两块|至少|不同' mem/index.md"
+21baseS	3	0	0	0	0	1185	/bin/zsh -lc "sed -n '34,51p' mem/index.md"
+21baseS	4	0	0	0	0	1131	/bin/zsh -lc "cat >q.lade <<'EOF' import {windowIds,stats} from \"./mem/blocks\"; export fn main(raw:string,args:string[]):string { const out:string[]=[]; for
+21baseT	1	0	0	0	0	1330	/bin/zsh -lc 'head -3 source.txt | cut -c1-80; head -c 600 mem/index.md; ls'
+21baseT	2	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' fn has(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+21countD	1	0	0	0	0	39	/bin/zsh -lc "cut -c1-5 source.txt | head -4; sed -n '98p' source.txt | cut -c1-8"
+21countD	2	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+21countS	1	0	0	0	0	1230	/bin/zsh -lc 'head -3 source.txt | cut -c1-80; head -c 500 mem/index.md; ls'
+21countS	2	0	0	0	0	333	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+21countT	1	0	0	0	0	2081	/bin/zsh -lc "head -3 source.txt | cut -c1-80; head -12 mem/index.md; sed -n '98p' source.txt | cut -c1-80"
+21countT	2	0	0	0	0	333	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+22baseS	1	0	0	0	0	1284	/bin/zsh -lc "sed -n '15,17p;166p' source.txt | cut -c1-60; head -c 600 mem/index.md"
+22baseS	2	0	0	0	0	351	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+22baseT	1	0	0	0	0	595	/bin/zsh -lc "head -c 120 source.txt; sed -n '15p;166p' source.txt | cut -c1-15; head -c 400 mem/index.md"
+22baseT	2	0	0	0	0	351	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+22countD	1	0	0	0	0	819	/bin/zsh -lc 'head -c 180 source.txt; head -c 600 mem/index.md; ls'
+22countD	2	0	0	0	0	878	/bin/zsh -lc 'cat mem/index.md | tail -16'
+22countD	3	0	1	1	0	71	./ask tsv B015 B166 'A B C & @1:3:2 &' '八戒|獃子 去|來 叫|喊|問 山|洞 菩薩|觀音 行者|大聖|悟空|猴王 山|洞 行者|大聖|悟空|猴王 道|說 妖精|妖怪|妖王|妖魔 沙僧|沙和尚 火|煙|風 菩薩|觀音 火|煙|風 八戒|獃子'"
+22countS	1	0	0	0	0	674	/bin/zsh -lc "head -c 150 source.txt; head -c 450 mem/index.md; sed -n '15p;166p' source.txt | cut -c1-15"
+22countS	2	0	0	0	0	61	/bin/zsh -lc "cat > q.lade <<'EOF' fn has(s:string,words:string):boolean { for w in words.split(\"|\") { if s.includes(w) {return true;} } false } export fn m
+22countT	1	0	0	0	0	903	/bin/zsh -lc "sed -n '15p;166p' source.txt | cut -c1-70; head -c 500 mem/index.md"
+22countT	2	0	0	0	0	61	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+23baseD	1	0	0	0	0	159	/bin/zsh -lc 'head -c 120 source.txt; ls'
+23baseD	2	0	0	0	0	73	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,words:string):boolean { for w in words.split(\"|\") {if s.includes(w) {return true;}} false } export fn mai
+23baseT	1	0	0	0	0	1406	/bin/zsh -lc "head -c 150 source.txt; head -c 1200 mem/index.md; sed -n '11p;97p' source.txt | cut -c1-12"
+23baseT	2	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+23countD	1	0	0	0	0	982	/bin/zsh -lc 'head -c 180 source.txt; head -c 800 mem/index.md'
+23countD	2	0	0	0	0	800	/bin/zsh -lc 'sed -n "14,27p" mem/index.md'
+23countD	3	0	1	1	0	63	./ask stat 11 97 'A B C @1 C @2 & C @1 C @3 & + C @2 C @3 & + & @1:2 &' '行者|大聖|悟空|猴王 不|沒 沙僧|沙和尚 馬|行李|擔 去|來 吃|飯|齋 三藏|唐僧|長老 道|說 棒|打 不|沒 山|嶺 三藏|唐僧|長老 馬|行李|擔 行者|大聖|
+23countS	1	0	0	0	0	550	/bin/zsh -lc "sed -n '1p;11p;97p' source.txt | cut -c1-60; ls"
+23countS	2	1	0	0	0	151	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,group:string):number { for word in group.split(\"|\") {if row.slice(4).includes(word) {return 1;}} 0 } ex
+23countS	3	0	0	0	0	63	/bin/zsh -lc "sed -i '' 's/let n=0/let n:number=0/' q.lade ./run '行者|大聖|悟空|猴王 不|沒 沙僧|沙和尚' '馬|行李|擔 去|來 吃|飯|齋' '三藏|唐僧|長老 道|說 棒|打' '不|沒 山|嶺 三藏|唐僧|長老' '馬|行李|擔 行者|大聖
+23countT	1	0	0	0	0	645	/bin/zsh -lc "head -c 150 source.txt; echo; sed -n '11p;97p' source.txt | cut -c1-12; ls; head -c 400 mem/index.md"
+23countT	2	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,col:string):boolean { for word in col.split(\"|\") {if row.slice(4).includes(word) {return true;}} return
+24baseD	1	0	0	0	0	906	/bin/zsh -lc "head -c 150 source.txt; head -c 700 mem/index.md; sed -n '7p;165p' source.txt | cut -c1-12"
+24baseD	2	0	0	0	0	855	/bin/zsh -lc "grep -E '@|至少' mem/index.md | head -12"
+24baseD	3	0	1	1	0	62	./ask stat 7 165 'A B C @1:3:2 & @1:2 &' '師父|師傅 去|來 水|雨|海 菩薩|觀音 去|來 火|煙|風 刀|槍|棒 菩薩|觀音 行者|大聖|悟空|猴王 菩薩|觀音 師父|師傅 沙僧|沙和尚 道|說 菩薩|觀音 山|洞'"
+24baseS	1	0	0	0	0	490	/bin/zsh -lc "head -1 source.txt | cut -c1-60; sed -n '7p;165p' source.txt | cut -c1-50; ls"
+24baseS	2	0	0	0	0	232	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,words:string):boolean { for w in words.split(\"|\") {if row.slice(4).includes(w) {return true;}} false } 
+24baseS	3	0	0	0	0	0	/bin/zsh -lc "sed -n '7,165p' source.txt | cut -c1-4 | diff - <(printf 'B%03d\\n' {7..165})"
+24baseT	1	0	0	0	0	2714	/bin/zsh -lc "head -c 130 source.txt; head -30 mem/index.md; sed -n '7p;165p' source.txt | cut -c1-20"
+24baseT	2	0	0	0	0	232	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+24countD	1	0	0	0	0	836	/bin/zsh -lc "head -c 180 source.txt; head -c 600 mem/index.md; sed -n '7p;165p' source.txt | cut -c1-12"
+24countD	2	0	0	0	0	2202	/bin/zsh -lc 'head -35 mem/index.md'
+24countD	3	0	1	1	0	62	./ask stat 7 165 'A B C @1:3:2 & @1:2 &' '師父|師傅 去|來 水|雨|海 菩薩|觀音 去|來 火|煙|風 刀|槍|棒 菩薩|觀音 行者|大聖|悟空|猴王 菩薩|觀音 師父|師傅 沙僧|沙和尚 道|說 菩薩|觀音 山|洞'"
+24countS	1	0	0	0	0	738	/bin/zsh -lc 'head -c 100 source.txt; head -c 600 mem/index.md; ls'
+24countS	2	0	0	0	0	1991	/bin/zsh -lc "cat mem/index.md | head -35; sed -n '7p;165p' source.txt | cut -c1-6"
+24countS	3	0	0	0	0	62	/bin/zsh -lc "cat > q.lade <<'EOF' fn has(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+24countT	1	0	0	0	0	1068	/bin/zsh -lc 'head -c 900 mem/index.md; head -c 130 source.txt; ls'
+24countT	2	0	0	0	0	74	/bin/zsh -lc "sed -n '7p;165p' source.txt | cut -c1-5 cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.slice(4).includes(
+25baseD	1	0	0	0	0	992	/bin/zsh -lc "head -c 120 source.txt; sed -n '3,96p' source.txt | cut -c1-4 | paste -sd ' ' -; head -c 400 mem/index.md"
+25baseD	2	0	0	0	0	2202	/bin/zsh -lc 'cat mem/index.md | head -35'
+25baseD	3	0	1	1	0	61	./ask stat 3 96 'A D - B C @1:2 & @1:3:2 &' '八戒|獃子 山|嶺 三藏|唐僧|長老 沙僧|沙和尚 師父|師傅 棒|打 見|看 八戒|獃子 八戒|獃子 叫|喊|問 道|說 妖精|妖怪|妖魔|老怪 見|看 叫|喊|問 棒|打 馬|行李|擔 去|來 吃|飯|齋 師父|師傅 八戒|獃
+25baseS	1	0	0	0	0	1426	/bin/zsh -lc 'head -4 source.txt | cut -c1-60; head -12 mem/index.md'
+25baseS	2	0	0	0	0	371	/bin/zsh -lc "grep -nE '两个|至少|chain' mem/index.md | head -10"
+25baseS	3	0	0	0	0	61	/bin/zsh -lc "cat > q.lade <<'EOF' fn hasword(s:string,w:string):boolean { for t in w.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(ra
+25baseT	1	0	0	0	0	958	/bin/zsh -lc 'head -c 220 source.txt; head -c 700 mem/index.md; ls'
+25baseT	2	0	0	0	0	141	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,col:string):boolean { for w in col.split(\"|\") {if row.includes(w) {return true;}} false } export fn mai
+25countD	1	0	0	0	0	789	/bin/zsh -lc 'head -c 150 source.txt; head -c 600 mem/index.md; ls'
+25countD	2	0	0	0	0	3164	/bin/zsh -lc 'cat mem/index.md'
+25countD	3	0	1	1	0	71	./ask tsv 3 96 'A D - B C @1:2 & @1:3:2 &' '八戒|獃子 山|嶺 三藏|唐僧|長老 沙僧|沙和尚 師父|師傅 棒|打 見|看 八戒|獃子 八戒|獃子 叫|喊|問 道|說 妖精|妖怪|妖魔|老怪 見|看 叫|喊|問 棒|打 馬|行李|擔 去|來 吃|飯|齋 師父|師傅 八戒|獃子
+25countS	1	0	0	0	0	1171	/bin/zsh -lc 'head -4 source.txt | cut -c1-60; head -c 450 mem/index.md; ls'
+25countS	2	0	0	0	0	61	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+25countT	1	0	0	0	0	1501	/bin/zsh -lc "head -4 source.txt | cut -c1-40; sed -n '96p' source.txt | cut -c1-40; head -8 mem/index.md"
+25countT	2	0	0	0	0	141	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} return false; } export fn mai
+26baseD	1	0	0	0	0	1002	/bin/zsh -lc "ls; sed -n '16,17p;177p' source.txt | cut -c1-70; head -c 500 mem/index.md"
+26baseD	2	0	0	0	0	3164	/bin/zsh -lc 'cat mem/index.md'
+26baseD	3	0	1	1	0	63	./ask stat 16 177 'A D - B C @1:2 & @1:3:2 &' '行者|大聖|悟空|猴王 妖精|妖怪|妖王|妖魔 火|煙|風 師父|師傅 見|看 火|煙|風 去|來 八戒|獃子 師父|師傅 妖精|妖怪|妖王|妖魔 火|煙|風 見|看 八戒|獃子 行者|大聖|悟空|猴王 道|說 刀|槍|棒 菩
+26baseS	1	0	0	0	0	771	/bin/zsh -lc "sed -n '16p;177p' source.txt | cut -c1-60; head -c 500 mem/index.md; ls"
+26baseS	2	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string, words:string):boolean { for w in words.split(\"|\") {if row.includes(w) {return true;}} false } export f
+26baseT	1	0	0	0	0	883	/bin/zsh -lc "head -c 500 mem/index.md; sed -n '16,17p;177p' source.txt | cut -c1-50; ls"
+26baseT	2	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+26countD	1	0	0	0	0	620	/bin/zsh -lc "head -c 300 mem/index.md; echo; grep '"'^B0'"\\(16\\|17\\)' source.txt | cut -c1-50; ls"
+26countD	2	0	0	0	0	3164	/bin/zsh -lc 'cat mem/index.md'
+26countD	3	0	1	1	0	63	./ask stat 16 177 'A D - B C @1:2 & @1:3:2 &' '行者|大聖|悟空|猴王 妖精|妖怪|妖王|妖魔 火|煙|風 師父|師傅 見|看 火|煙|風 去|來 八戒|獃子 師父|師傅 妖精|妖怪|妖王|妖魔 火|煙|風 見|看 八戒|獃子 行者|大聖|悟空|猴王 道|說 刀|槍|棒 菩
+26countS	1	0	0	0	0	1592	/bin/zsh -lc "head -c 180 source.txt; head -c 600 mem/index.md; sed -n '16,177p' source.txt | cut -c1-4 | paste -sd' ' -"
+26countS	2	0	0	0	0	383	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+26countT	1	0	0	0	0	938	/bin/zsh -lc 'head -c 100 source.txt; head -c 800 mem/index.md; ls'
+26countT	2	0	0	0	0	73	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} false } export fn main(raw:st
+31baseD	1	0	0	0	0	1101	/bin/zsh -lc "head -5 source.txt | cut -c1-65; sed -n '101p' source.txt | cut -c1-60"
+31baseD	2	0	0	0	0	275	/bin/zsh -lc "sed -n '4,101p' source.txt | grep -E '妖精|妖怪|妖魔|老怪' | grep -E '去|來' | sed -n '2~2p' 2>/dev/null | grep -Ev '棒|打' | cut -c1-4 echo ---; sed -n '4,10
+31baseD	3	0	0	0	0	135	/bin/zsh -lc "sed -n '/"'^B004 /,/''^B101 /p'"' source.txt | grep -E '妖精|妖怪|妖魔|老怪' | grep -E '去|來' | sed '1d;n;d' | grep -Ev '棒|打' | cut -c1-4 | paste -sd ' ' -
+31baseS	1	0	0	0	0	1026	/bin/zsh -lc "head -5 source.txt | cut -c1-60; sed -n '101p' source.txt | cut -c1-60"
+31baseS	2	0	0	0	0	385	/bin/zsh -lc "while read -r a b c; do sed -n '4,101p' source.txt | grep -E \""'$a" | grep -E "$b" | sed -n '"'n;p' | grep -Ev \""'$c" | cut -c1-4 | tee >(wc -l)
+31baseT	1	0	0	0	0	1378	/bin/zsh -lc 'head -2 source.txt | cut -c1-60; head -10 mem/index.md | cut -c1-140'
+31baseT	2	0	0	0	0	356	/bin/zsh -lc "sed -n '4p;101p' source.txt | cut -c1-5 sed -n '4,101p' source.txt | grep -E '妖精|妖怪|妖魔|老怪' | grep -E '去|來' | sed -n 'n;p' | grep -Ev '棒|打' | cut -
+31rankD	1	0	0	0	0	1137	/bin/zsh -lc "head -5 source.txt | cut -c1-60; sed -n '101,102p' source.txt | cut -c1-50"
+31rankD	2	0	0	0	0	324	/bin/zsh -lc "for terms in '妖精|妖怪|妖魔|老怪 去|來 棒|打' '師父|師傅 行者|大聖|悟空|猴王 叫|喊|問' '馬|行李|擔 吃|飯|齋 山|嶺' '道|說 叫|喊|問 妖精|妖怪|妖魔|老怪' '馬|行李|擔 師父|師傅 道|說'; do echo \""'$terms" | 
+31rankT	1	0	0	0	0	227	/bin/zsh -lc "head -c 150 source.txt; echo; sed -n '4p;101p' source.txt | cut -c1-12; wc -l source.txt"
+31rankT	2	0	0	0	0	135	/bin/zsh -lc "for row in '妖精|妖怪|妖魔|老怪 去|來 棒|打' '師父|師傅 行者|大聖|悟空|猴王 叫|喊|問' '馬|行李|擔 吃|飯|齋 山|嶺' '道|說 叫|喊|問 妖精|妖怪|妖魔|老怪' '馬|行李|擔 師父|師傅 道|說'; do echo \""'$row" | whil
+31rankT	3	0	0	0	0	9	/bin/zsh -lc "sed -n '4,101p' source.txt | grep -E '馬|行李|擔' | grep -E '師父|師傅' | sed -n 'n;p' | grep -Ev '道|說' | wc -l"
+32baseD	1	0	0	0	0	324	/bin/zsh -lc "head -3 source.txt | cut -c1-30; sed -n '171p' source.txt | cut -c1-30"
+32baseD	2	0	0	0	0	720	/bin/zsh -lc "while read -r a b c; do sed -n '2,171p' source.txt | grep -E \""'$a" | grep -E "$b" | sed -n '"'2,"'$ {p;n;}'"' | grep -Ev \""'$c" | cut -c1-4 | p
+32baseS	1	0	0	0	0	1168	/bin/zsh -lc 'head -3 source.txt | cut -c1-60; head -10 mem/index.md'
+32baseS	2	0	0	0	0	245	/bin/zsh -lc "sed -n '171p' source.txt | cut -b1-4 while read -r first second excluded; do sed -n '2,171p' source.txt | grep -E \""'$first" | grep -E "$second" 
+32baseT	1	0	0	0	0	1785	/bin/zsh -lc "head -3 source.txt | cut -c1-60; head -10 mem/index.md; sed -n '171p' source.txt | cut -c1-40"
+32baseT	2	0	0	0	0	240	/bin/zsh -lc "sed -n '2,171p' source.txt | rg '行者|大聖|悟空|猴王' | rg '八戒|獃子' | sed -n 'n;p' | rg -v '水|雨|海' | cut -c1-4 | paste -sd ' ' - sed -n '2,171p' source.txt
+32rankD	1	0	0	0	0	1148	/bin/zsh -lc "head -3 source.txt | cut -c1-60; sed -n '171p' source.txt | cut -c1-60; head -10 mem/index.md"
+32rankD	2	0	0	0	0	240	/bin/zsh -lc "for row in '行者|大聖|悟空|猴王 八戒|獃子 水|雨|海' '沙僧|沙和尚 道|說 去|來' '道|說 叫|喊|問 火|煙|風' '妖精|妖怪|妖王|妖魔 刀|槍|棒 山|洞' '水|雨|海 八戒|獃子 山|洞'; do read -r a b c <<< \""'$row" 
+32rankS	1	0	0	0	0	1169	/bin/zsh -lc "head -3 source.txt | cut -c1-50; sed -n '171p' source.txt | cut -c1-50; head -8 mem/index.md"
+32rankS	2	0	0	0	0	240	/bin/zsh -lc "sed -n '2,171p' source.txt | grep -E '行者|大聖|悟空|猴王' | grep -E '八戒|獃子' | sed -n 'n;p' | grep -Ev '水|雨|海' | cut -c1-4 | paste -sd' ' - sed -n '2,171p
+32rankT	1	0	0	0	0	645	/bin/zsh -lc "head -3 source.txt | cut -c1-50; sed -n '171,172p' source.txt | cut -c1-40"
+32rankT	2	0	0	0	0	240	/bin/zsh -lc "while read -r a b c; do sed -n '2,171p' source.txt | grep -E \""'$a" | grep -E "$b" | sed -n '"'n;p' | grep -Ev \""'$c" | cut -c1-4 | paste -sd '"
+33baseD	1	0	0	0	0	1339	/bin/zsh -lc "head -c 1000 mem/index.md; sed -n '13p;102p' source.txt | cut -c1-60"
+33baseD	2	0	0	0	0	664	/bin/zsh -lc "grep -E '偶|@1' mem/index.md"
+33baseD	3	0	0	0	0	1029	/bin/zsh -lc "sed -n '12,22p' mem/index.md"
+33baseD	4	0	0	0	0	882	/bin/zsh -lc "sed -n '23,37p' mem/index.md"
+33baseD	5	0	0	0	0	731	/bin/zsh -lc 'tail -14 mem/index.md'
+33baseD	6	0	0	0	0	226	/bin/zsh -lc "cat > q.lade <<'EOF' import {query,stats} from \"./mem/lib\"; export fn main(raw:string,args:string[]):string { const out:string[]=[]; for arg i
+33baseS	1	0	0	0	0	939	/bin/zsh -lc 'head -c 100 source.txt; head -c 800 mem/index.md; ls'
+33baseS	2	0	0	0	0	450	/bin/zsh -lc "rg '偶|even' mem/index.md; sed -n '13,102p' source.txt | cut -c1-4 | paste -sd' ' -"
+33baseS	3	0	0	0	0	166	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,w:string):boolean { for x in w.split(\"|\") {if s.includes(x) {return true;}} false } export fn main(raw:st
+33baseT	1	0	0	0	0	669	/bin/zsh -lc "sed -n '13p;102p' source.txt | cut -c1-70; head -c 300 mem/index.md"
+33baseT	2	0	0	0	0	166	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,words:string):boolean { for w in words.split(\"|\") {if row.includes(w) {return true;}} false } export fn
+33rankS	1	0	0	0	0	964	/bin/zsh -lc "head -c 150 source.txt; head -c 650 mem/index.md; rg '"'^B(013|102)'"' source.txt | cut -c1-30"
+33rankS	2	0	0	0	0	166	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,col:string):boolean { for w in col.split(\"|\") {if row.slice(4).includes(w) {return true;}} false } expo
+33rankS	3	0	0	0	0	450	/bin/zsh -lc "sed -n '13,102p' source.txt | cut -c1-4 | paste -sd' ' -"
+33rankT	1	0	0	0	0	608	/bin/zsh -lc "head -c 100 source.txt; echo; head -c 450 mem/index.md; echo; sed -n '13p;102p' source.txt | cut -c1-12"
+33rankT	2	0	0	0	0	166	/bin/zsh -lc "cat >q.lade <<'EOF' fn hit(row:string,p:string):boolean { for w in p.split(\"|\") {if row.includes(w){return true;}} return false; } export fn m
+34baseD	1	0	0	0	0	842	/bin/zsh -lc "sed -n '11p;172p' source.txt | cut -c1-60; head -c 500 mem/index.md"
+34baseD	2	0	0	0	0	2100	/bin/zsh -lc 'head -c 2100 mem/index.md'
+34baseD	3	1	0	0	0	0	/bin/zsh -lc "rg '偶|even' mem/index.md"
+34baseD	4	0	0	0	0	63	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string,words:string):boolean { for w in words.split(\"|\") {if row.slice(4).includes(w) {return true;}} false } 
+34baseS	1	0	0	0	0	689	/bin/zsh -lc 'ls; head -c 150 source.txt; head -c 500 mem/index.md'
+34baseS	2	0	0	0	0	833	/bin/zsh -lc "grep -nE '偶|后.*块' mem/index.md"
+34baseS	3	0	0	0	0	243	/bin/zsh -lc "cat >q.lade <<'EOF' fn has(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:str
+34baseT	1	0	0	0	0	689	/bin/zsh -lc "sed -n '1p;11p;172p' source.txt | cut -c1-35; head -c 400 mem/index.md"
+34baseT	2	0	0	0	0	243	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+34rankD	1	0	0	0	0	722	/bin/zsh -lc "sed -n '11p;172p' source.txt | cut -c1-40; head -c 500 mem/index.md"
+34rankD	2	0	0	0	0	493	/bin/zsh -lc "grep -E '偶|even|tsv|rank' mem/index.md"
+34rankD	3	0	1	1	1	63	./ask stat 11 172 'A #2:2 C - B @1:2 &' '妖精|妖怪|妖王|妖魔 見|看 行者|大聖|悟空|猴王 水|雨|海 道|說 火|煙|風 菩薩|觀音 妖精|妖怪|妖王|妖魔 沙僧|沙和尚 山|洞 妖精|妖怪|妖王|妖魔 叫|喊|問 三藏|唐僧|長老 水|雨|海 妖精|妖怪|妖王|妖魔'"
+34rankS	1	0	0	0	0	972	/bin/zsh -lc "sed -n '11p;172p' source.txt | cut -c1-65; head -c 600 mem/index.md"
+34rankS	2	0	0	0	0	377	/bin/zsh -lc "rg '偶|even' mem/index.md"
+34rankS	3	0	0	0	0	243	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+34rankS	4	0	1	0	0	320	./ask even 11 172 ids '三藏|唐僧|長老' '妖精|妖怪|妖王|妖魔'"
+34rankT	1	0	0	0	0	1159	/bin/zsh -lc "sed -n '11p;172p' source.txt | cut -c1-90; head -c 600 mem/index.md; ls"
+34rankT	2	0	0	0	0	243	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string, words:string):boolean { for w in words.split(\"|\") { if row.slice(4).includes(w) {return true;} } false
+35baseD	1	0	0	0	0	1002	/bin/zsh -lc 'head -c 100 source.txt; head -c 900 mem/index.md'
+35baseD	2	0	0	0	0	955	/bin/zsh -lc 'tail -n +15 mem/index.md | head -20'
+35baseD	3	0	0	0	0	27	/bin/zsh -lc "rg '偶|even' mem/index.md; ls mem"
+35baseD	4	0	0	0	0	566	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for v in p.split(\"|\") {if s.includes(v) {return true;}} false } export fn main(raw:st
+35baseD	5	0	0	0	0	234	/bin/zsh -lc "sed -i '' '23s/ if/ const j=i; if/;23s/>i/>j/;23s/<=i/<=j/;23s/ids.push/ids.push/;s/out.push(ids/out.push(String(ids.length) ++ \" \" ++ ids/' q.l
+35baseS	1	0	0	0	0	846	/bin/zsh -lc "sed -n '9,11p;92p' source.txt | cut -c1-40; head -c 400 mem/index.md"
+35baseS	2	1	0	0	0	648	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+35baseS	3	0	0	0	0	234	/bin/zsh -lc "sed -i '' '23s/ if/ const j=i; if/;23s/t>i/t>j/;23s/t<=i/t<=j/' q.lade ./run '師父|師傅 山|嶺 道|說' '去|來 山|嶺 叫|喊|問' '沙僧|沙和尚 山|嶺 見|看' '見|看 沙僧|沙和尚 道|說' '棒|
+35baseT	1	0	0	0	0	660	/bin/zsh -lc 'head -c 120 source.txt; ls; head -c 500 mem/index.md'
+35baseT	2	0	0	0	0	64	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(row:string, words:string):boolean { for w in words.split(\"|\") {if row.slice(4).includes(w) {return true;}} false }
+35rankD	1	0	0	0	0	819	/bin/zsh -lc "sed -n '9p;92p' source.txt | cut -c1-50; head -c 500 mem/index.md; ls"
+35rankD	2	0	0	0	0	1930	/bin/zsh -lc "sed -n '12,36p' mem/index.md"
+35rankD	3	0	1	1	1	64	./ask stat 9 92 'A B C @1:2 & #2:2 @1:2 &' '師父|師傅 山|嶺 道|說 去|來 山|嶺 叫|喊|問 沙僧|沙和尚 山|嶺 見|看 見|看 沙僧|沙和尚 道|說 棒|打 妖精|妖怪|妖魔|老怪 道|說'"
+35rankS	1	0	0	0	0	659	/bin/zsh -lc 'head -c 120 source.txt; head -c 500 mem/index.md; ls'
+35rankS	2	0	0	0	0	234	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for t in p.split(\"|\") {if s.includes(t) {return true;}} return false; } export fn mai
+35rankT	1	0	0	0	0	589	/bin/zsh -lc 'head -c 100 source.txt; ls; head -c 450 mem/index.md'
+35rankT	2	0	0	0	0	654	/bin/zsh -lc "cat > q.lade <<'EOF' fn hits(s:string,p:string):boolean { for w in p.split(\"|\") {if s.slice(4).includes(w) {return true;}} false } export fn m
+36baseD	1	0	0	0	0	1073	/bin/zsh -lc 'head -c 900 mem/index.md; head -c 150 source.txt; wc -l source.txt'
+36baseD	2	0	0	0	0	1354	/bin/zsh -lc 'tail -n +14 mem/index.md | head -22'
+36baseD	3	0	0	0	0	579	/bin/zsh -lc 'tail -10 mem/index.md'
+36baseD	4	0	0	0	0	404	/bin/zsh -lc "cat > q.lade <<'EOF' import {blocks,evaluate,windowBits,combine,select,stats} from \"./mem/lib\"; export fn main(raw:string,args:string[]):string 
+36baseS	1	0	0	0	0	1119	/bin/zsh -lc 'head -c 180 source.txt; head -c 900 mem/index.md; ls'
+36baseS	2	0	0	0	0	12	/bin/zsh -lc 'grep -nE "偶|even" mem/index.md; sed -n "7p;173p" source.txt | cut -c1-5'
+36baseS	3	0	0	0	0	354	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+36baseT	1	0	0	0	0	639	/bin/zsh -lc 'head -c 100 source.txt; ls; head -c 500 mem/index.md'
+36baseT	2	0	0	0	0	64	/bin/zsh -lc "cat > q.lade <<'EOF' fn hits(row:string,words:string):boolean { for w in words.split(\"|\") {if row.includes(w) {return true;}} return false; } 
+36rankD	1	0	0	0	0	609	/bin/zsh -lc 'head -c 120 source.txt; ls; head -c 450 mem/index.md'
+36rankD	2	0	0	0	0	2001	/bin/zsh -lc 'head -c 2000 mem/index.md'
+36rankD	3	0	1	1	1	404	./ask "$mode" 7 173 '"'A B C @1:2 & #2:2 @1:2 &' '三藏|唐僧|長老 道|說 刀|槍|棒 火|煙|風 見|看 八戒|獃子 三藏|唐僧|長老 去|來 山|洞 行者|大聖|悟空|猴王 火|煙|風 八戒|獃子 水|雨|海 山|洞 刀|槍|棒'; done"
+36rankS	1	0	0	0	0	1194	/bin/zsh -lc "head -2 source.txt | cut -c1-70; sed -n '7p;173p' source.txt | cut -c1-60; head -c 450 mem/index.md"
+36rankS	2	0	0	0	0	64	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} false } export fn main(raw:st
+36rankT	1	0	0	0	0	1655	/bin/zsh -lc 'head -2 source.txt | cut -c1-80; head -12 mem/index.md'
+36rankT	2	1	0	0	0	528	/bin/zsh -lc "cat > q.lade <<'EOF' fn hit(s:string,p:string):boolean { for w in p.split(\"|\") {if s.includes(w) {return true;}} return false; } export fn mai
+36rankT	3	0	0	0	0	64	/bin/zsh -lc "sed -i '' 's/if targets.filter((t)=>t>i \\&\\& t<=i+2)/const j=i; if targets.filter((t)=>t>j \\&\\& t<=j+2)/' q.lade ./run"

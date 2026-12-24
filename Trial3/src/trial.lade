@@ -1,0 +1,99 @@
+import { origin, Chain } from "./chain";
+export codata Kernel {
+  initial: unknown, root: unknown,
+  encode: (name: string, n: number) => unknown,
+  plain: (x: unknown, a: unknown) => unknown,
+  push: (x: unknown, a: unknown) => unknown,
+  show: (x: unknown) => string,
+  blocked: (x: unknown) => boolean,
+  value: (x: unknown) => number,
+  time: () => number
+}
+export codata Corpus { ops: unknown[], labels: string[], end: Chain }
+export fn encode(k: Kernel, label: string): unknown {
+  const name = if label.startsWith("復") { "rise" } else { if label.startsWith("落") { "drop" } else { "pick" } };
+  k.encode(name, Number(label.slice(3)))
+}
+export fn make(k: Kernel, seed: number, n: number): Corpus {
+  let r: number = seed;
+  let state = origin("查數");
+  const ops: unknown[] = [];
+  const labels: string[] = [];
+  while ops.length < n {
+    r = (r * 48271) % 2147483647;
+    const pick = state.b > 1 && state.b + state.e > 15 && r % 11 == 0;
+    const rise = !pick && (state.b == 0 || (state.e > 0 && r % 2 == 0));
+    const available = if rise {state.e} else {state.b};
+    const qty = if pick {1} else {1 + Math.floor(r / 23) % Math.min(available,9)};
+    const label = (if rise {"復EB"} else {if pick {"摘BS"} else {"落BE"}}) ++ String(qty);
+    state = state.call(label);
+    ops.push(encode(k,label));
+    labels.push(label);
+  }
+  impl Corpus {ops: ops,labels: labels,end:state}
+}
+export fn expected(state: Chain): string {
+  [String(state.b),String(state.e),String(30-state.b-state.e)].join("/")
+}
+export fn fold(k: Kernel, p: boolean, ops: unknown[], n: number): unknown {
+  let x = if p {k.root} else {k.initial};
+  const step = if p {k.push} else {k.plain};
+  let i = 0;
+  while i < n {
+    x = step(x,ops[i]);
+    if k.blocked(x) {return x;}
+    i = i + 1;
+  }
+  x
+}
+export fn request(k: Kernel, mode: string, xs: unknown[], n: number, live: unknown, a: unknown): unknown {
+  if mode == "P" {return k.push(live,a);}
+  if mode == "I" {return k.plain(live,a);}
+  const x = fold(k,false,xs,n);
+  if k.blocked(x) {return x;}
+  k.plain(x,a)
+}
+export fn lengths(): number[] { [16,64,256,1024,4096,16384,65536] }
+export fn seeds(): number[] { [107,859,2027] }
+export fn choices(s: Chain): string[] {
+  const labels: string[] = [];
+  let j = 0;
+  while j < 16 {
+    const rise = s.b == 0 || (s.e > 0 && j % 2 == 0);
+    const amount = 1 + j % (if rise {s.e} else {s.b});
+    labels.push((if rise {"復EB"} else {if j % 3 == 0 {"摘BS"} else {"落BE"}}) ++ String(amount));
+    j = j + 1;
+  }
+  labels
+}
+export data Timing { count: number, nanos: number, checksum: number }
+export fn measure(k: Kernel, mode: string, task: string, c: Corpus, live: unknown, inputs: unknown[], count: number): Timing {
+  const n = c.ops.length;
+  let check: number = 0;
+  let i = 0;
+  const start = k.time();
+  if task == "append" {
+    while i < count {
+      const x = request(k,mode,c.ops,n,live,inputs[i % inputs.length]);
+      check = check + k.value(x);
+      i = i + 1;
+    }
+  } else {
+    while i < count {
+      const x = fold(k,mode == "P",c.ops,n);
+      check = check + k.value(x);
+      i = i + 1;
+    }
+  }
+  const elapsed = k.time() - start;
+  Timing {count, nanos:elapsed, checksum:check}
+}
+export fn repetitions(n: number, m: string, task: string): number {
+  if task == "append" && m != "R" {return 32768;}
+  Math.max(1, Math.floor(32768/n))
+}
+export fn order(i: number): string[] {
+  if i % 3 == 0 {return ["R","I","P"];}
+  if i % 3 == 1 {return ["I","P","R"];}
+  return ["P","R","I"];
+}

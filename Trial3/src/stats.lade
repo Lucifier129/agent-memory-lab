@@ -1,0 +1,21 @@
+import {lengths} from "./trial";
+export fn summarize(lines: string[]): string[] {
+  const out = ["n\tmode\ttask\tmeasurements\tp25_ns\tmedian_ns\tp75_ns"];
+  for n in lengths() {
+    for mode in ["R","I","P"] {
+      for task in ["append","restore"] {
+        const values: number[] = [];
+        for row in lines {
+          const f = row.split("\t");
+          if f[0] == String(n) && f[3] == mode && f[4] == task {
+            values.push(Number(f[6]) / Number(f[5]));
+          }
+        }
+        if values.length != 27 {throw Error("missing timing");}
+        values.sort((a,b) => a-b);
+        out.push([String(n),mode,task,"27",String(Math.round(values[6]*10)/10),String(Math.round(values[13]*10)/10),String(Math.round(values[20]*10)/10)].join("\t"));
+      }
+    }
+  }
+  out
+}

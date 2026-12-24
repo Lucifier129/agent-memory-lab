@@ -1,0 +1,26 @@
+import {Use,mean,count} from "./cost";
+import {Obs} from "./summary";
+fn pc(x:number):string {String(Math.round(x*10000)/100) ++ "%"}
+fn move(x:number):string {if x>0 {"+" ++ String(Math.round(x*10000)/100)} else {String(Math.round(x*10000)/100)}}
+fn bars(a:number,b:number,span:number,labelA:string,labelB:string):string {
+ "<div class='bar'><span style='width:" ++ pc(a/span) ++ "'></span><b>" ++ labelA ++ "</b></div><div class='bar alt'><span style='width:" ++ pc(b/span) ++ "'></span><b>" ++ labelB ++ "</b></div>"
+}
+fn row(xs:Obs[],cs:Use[],lo:number,hi:number,id:number,drop:boolean):string {
+ const t=xs.filter((x)=>x.scan>=lo && x.scan<=hi && (id<0 || x.i==id) && (!drop || x.scan%15!=1));
+ const a=mean(t.filter((x)=>x.a=="A").map((x)=>x.reward));
+ const b=mean(t.filter((x)=>x.a=="B").map((x)=>x.reward));
+ const u=cs.filter((x)=>(id<0 || x.i==id) && x.k*15+1>=lo && x.k*15+1<=hi);
+ const ca=u.filter((x)=>x.a!="B");const cb=u.filter((x)=>x.a!="A");
+ const oa=count(ca,"output");const ob=count(cb,"output");
+ const span=Math.max(oa,ob);
+ const m=if hi-lo>14 {"<strong>全程</strong>"} else {String(lo) ++ "–" ++ String(hi)};
+ const cost=if oa==0 {"—"} else {pc(1-ob/oa)};
+ "<tr><td>" ++ m ++ "</td><td>" ++ bars(a,b,1,pc(a),pc(b)) ++ "</td><td>" ++ move(b-a) ++ "</td><td>" ++ bars(oa,ob,span,String(oa),String(ob)) ++ "</td><td>" ++ cost ++ "</td><td>" ++ String(count(cb,"same")) ++ "</td></tr>"
+}
+export fn panel(xs:Obs[],cs:Use[],id:number,drop:boolean):string {
+ let html="<table><thead><tr><th>扫描</th><th>可用频谱 IoU</th><th>Δ 百分点</th><th>输出 token</th><th>节省</th><th>原样沿用</th></tr></thead><tbody>";
+ let i=1;
+ while i<=90 {html=html ++ row(xs,cs,i,i+14,id,drop);i=i+15;}
+ html ++ "</tbody><tfoot>" ++ row(xs,cs,1,90,id,drop) ++ "</tfoot></table>"
+}
+export fn legend(id:number):string {if id<0 {"全部顺序"} else {"顺序 " ++ String(id)}}

@@ -1,0 +1,28 @@
+export data SqlSession {arm:string,k:number,templatesIn:number,templatesOut:number,output:number,input:number,cached:number,suboutput:number,calls:number,wall:number,official:number}
+export data Action {arm:string,k:number,done:boolean,reward:number,ok:boolean,regret:number,queries:number,used:boolean,persistent:boolean,late:boolean}
+fn sample(ss:SqlSession[],xs:Action[],a:string,lo:number,hi:number,name:string):string {
+ const s=ss.filter((r)=>(r.arm==a || r.arm=="S") && r.k>=lo && r.k<=hi);
+ const actions=xs.filter((r)=>(r.arm==a || r.arm=="S") && r.k>=lo && r.k<=hi);
+ const completed=actions.filter((r)=>r.done);
+ if completed.length!=10*(hi-lo+1) {throw Error("Incomplete SQL run");}
+ let q:number=0;let loss:number=0;
+ for ev in completed {q=q+ev.queries;loss=loss+ev.regret;}
+ let ot:number=0;let inp:number=0;let unc:number=0;let sub:number=0;let calls:number=0;let w:number=0;let avail:number=0;let made:number=0;
+ for r in s {
+  ot=ot+r.output;inp=inp+r.input;unc=unc+r.input-r.cached;sub=sub+r.suboutput;calls=calls+r.calls;w=w+r.wall;avail=avail+r.templatesIn;made=made+r.templatesOut;
+ }
+ let earned:number=0;for ev in completed {earned=earned+ev.reward;}
+ const metric=earned/completed.length;
+ if lo==0 && hi==3 && Math.abs(metric-s[s.length-1].official)>0.0001 {throw Error("Official score mismatch");};
+ [a,name,String(completed.length),String(metric),String(completed.filter((x)=>x.ok).length),String(q),String(loss),String(actions.filter((x)=>x.late).length),String(avail),String(made),String(actions.filter((x)=>x.used).length),String(actions.filter((x)=>x.persistent).length),String(ot),String(sub),String(inp),String(unc),String(calls),String(w)].join("\t")
+}
+export fn dbStats(ss:SqlSession[],xs:Action[],n:number):string[] {
+ const t=["arm\tperiod\tn\tscore\tcorrect\tqueries\tregret\ttimeouts\ttemplatesIn\ttemplatesEnd\tviaFile\tfromPriorFileUnchanged\toutput\tleafOut\tinput\tuncached\tcalls\twallMs"];
+ for a in ["A","B"] {
+  t.push(sample(ss,xs,a,0,n-1,"all"));
+  if n==4 {t.push(sample(ss,xs,a,0,1,"pre"));t.push(sample(ss,xs,a,2,3,"post"));}
+  let i=0;
+  while i<n {t.push(sample(ss,xs,a,i,i,"window_" ++ String(i+1)));i=i+1;}
+ }
+ t
+}

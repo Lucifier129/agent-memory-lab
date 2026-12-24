@@ -1,0 +1,65 @@
+{
+ "start": 1798074466457,
+ "end": 1798074583434,
+ "events": [
+  {
+   "type": "turn.started"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_0",
+    "type": "error",
+    "message": "Falling back from WebSockets to HTTPS transport. workspace routing discovery failed",
+    "severity": "warning"
+   }
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 1/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+  },
+  {
+   "type": "error",
+   "message": "workspace routing discovery failed"
+  },
+  {
+   "type": "turn.failed",
+   "error": {
+    "message": "workspace routing discovery failed"
+   }
+  }
+ ],
+ "request": "Goal per-scan IoU of complement of persistent transmitter intervals in 0-168 MHz. No feedback. Current policy assumes exact 7 identical blocks: occupied [24k,24k+15] and [24k+17,24k+22]. Last 163.5 center never seen through scan 46. Assess grid especially final channel vs omission and whether adjust widths given jitter, noise, absences. Data scan center width power:\n1\t53.7\t13.7\t-45.4\n1\t103.5\t12.7\t-38.6\n1\t151.3\t14.7\t-45.6\n2\t56.5\t13.9\t-31.9\n2\t80.3\t16.3\t-40.4\n2\t151.7\t14.0\t-32.6\n3\t30.5\t11.6\t-47.6\n3\t80.0\t15.2\t-48.7\n3\t92.6\t6.3\t-48.1\n3\t153.0\t4.7\t-53.3\n4\t38.5\t3.7\t-56.0\n4\t65.6\t5.7\t-45.2\n4\t79.7\t15.2\t-38.0\n4\t153.1\t19.0\t-40.8\n5\t19.0\t5.0\t-46.2\n5\t40.5\t3.6\t-57.1\n5\t42.7\t4.6\t-41.4\n5\t101.1\t15.7\t-49.3\n5\t129.3\t13.2\t-30.4\n6\t54.8\t18.5\t-37.5\n6\t92.4\t5.0\t-41.4\n6\t101.8\t12.2\t-44.1\n7\t8.4\t12.1\t-33.2\n7\t10.8\t1.9\t-54.7\n7\t11.3\t3.1\t-53.2\n8\t15.7\t2.8\t-40.1\n8\t30.4\t17.4\t-38.6\n8\t83.7\t1.8\t-44.3\n8\t91.8\t5.1\t-41.6\n8\t116.0\t5.6\t-37.0\n9\t9.0\t16.3\t-42.9\n9\t56.4\t19.1\t-37.4\n9\t116.3\t5.2\t-36.3\n10\t5.8\t18.7\t-43.7\n10\t54.9\t19.6\t-35.1\n10\t116.8\t6.0\t-40.5\n10\t152.1\t12.6\t-29.4\n11\t68.1\t5.0\t-38.8\n11\t79.8\t14.7\t-33.9\n11\t103.5\t14.9\t-42.4\n12\t31.4\t16.6\t-41.6\n12\t103.6\t12.9\t-40.3\n13\t5.1\t10.6\t-45.5\n13\t54.8\t13.2\t-41.4\n14\t22.4\t2.9\t-54.5\n14\t55.4\t13.5\t-42.2\n14\t79.3\t15.4\t-31.6\n15\t30.8\t15.8\t-45.2\n15\t96.4\t2.6\t-42.9\n15\t108.0\t2.8\t-54.6\n16\t8.1\t15.7\t-42.2\n16\t63.9\t4.3\t-55.7\n16\t79.0\t14.1\t-48.5\n16\t139.4\t5.4\t-39.3\n17\t33.4\t16.9\t-34.6\n17\t43.3\t3.0\t-37.6\n18\t102.1\t16.1\t-37.3\n19\t30.4\t12.7\t-41.3\n19\t80.0\t15.9\t-41.0\n19\t129.8\t3.0\t-56.2\n20\t7.2\t17.2\t-42.1\n20\t55.8\t16.5\t-31.2\n20\t118.9\t1.8\t-40.1\n21\t32.3\t14.8\t-39.0\n21\t79.8\t16.7\t-39.0\n22\t8.8\t17.4\t-43.0\n22\t42.1\t5.1\t-34.5\n22\t104.9\t13.4\t-40.8\n23\t32.0\t18.4\t-47.1\n24\t31.0\t15.0\t-34.6\n24\t54.0\t16.4\t-42.4\n25\t30.5\t12.9\t-36.4\n26\t7.4\t15.6\t-41.9\n26\t18.1\t5.0\t-40.8\n26\t54.8\t14.4\t-41.4\n26\t85.3\t1.3\t-54.6\n26\t92.7\t4.7\t-43.9\n26\t140.7\t5.2\t-36.0\n27\t31.3\t13.1\t-37.0\n28\t8.0\t13.9\t-40.9\n28\t102.4\t15.2\t-38.2\n28\t102.4\t2.2\t-49.3\n29\t6.7\t13.6\t-37.4\n29\t43.8\t3.7\t-42.5\n29\t55.4\t17.6\t-33.7\n30\t6.6\t18.3\t-32.4\n30\t31.1\t11.4\t-51.5\n30\t42.6\t4.5\t-46.7\n30\t128.4\t15.0\t-42.5\n31\t44.2\t3.6\t-45.3\n31\t56.1\t11.7\t-39.7\n31\t90.1\t4.7\t-34.8\n32\t53.8\t12.6\t-39.7\n32\t103.0\t13.8\t-32.4\n33\t19.6\t6.0\t-43.2\n33\t57.2\t16.3\t-44.8\n33\t89.6\t4.9\t-37.4\n33\t130.1\t16.8\t-43.6\n34\t2.9\t0.8\t-41.9\n34\t6.8\t16.2\t-42.6\n34\t8.8\t1.2\t-44.7\n34\t17.1\t2.0\t-54.8\n34\t44.1\t5.3\t-48.4\n34\t54.4\t17.2\t-31.0\n35\t30.1\t12.8\t-44.3\n35\t79.3\t16.4\t-31.8\n35\t103.6\t18.5\t-36.9\n36\t17.3\t4.1\t-36.4\n36\t54.8\t14.9\t-41.1\n36\t67.3\t5.9\t-40.6\n37\t67.7\t5.6\t-43.3\n37\t92.0\t5.0\t-39.6\n37\t104.3\t15.6\t-41.8\n38\t24.9\t2.0\t-42.8\n38\t29.8\t13.3\t-35.9\n38\t67.3\t6.1\t-41.9\n38\t78.5\t1.0\t-50.7\n38\t79.5\t15.6\t-33.5\n39\t43.8\t5.7\t-47.8\n39\t68.2\t5.1\t-38.9\n39\t84.2\t4.4\t-54.6\n39\t90.1\t3.9\t-36.2\n39\t140.7\t5.7\t-41.4\n40\t16.5\t2.5\t-50.9\n40\t35.8\t2.9\t-48.1\n40\t55.7\t13.3\t-38.8\n40\t81.4\t3.3\t-56.4\n40\t103.2\t15.6\t-38.7\n41\t7.1\t15.1\t-36.1\n41\t43.6\t3.9\t-37.7\n41\t80.2\t18.5\t-36.1\n42\t31.7\t12.5\t-40.8\n42\t55.2\t13.0\t-44.3\n42\t103.6\t17.9\t-31.5\n43\t19.7\t4.4\t-42.3\n43\t68.8\t6.0\t-45.7\n43\t102.0\t14.8\t-33.9\n43\t126.9\t15.1\t-36.8\n44\t65.1\t4.7\t-32.6\n44\t81.0\t13.5\t-35.9\n44\t91.8\t6.4\t-35.7\n45\t9.2\t16.9\t-38.4\n45\t31.2\t15.9\t-44.8\n45\t103.1\t13.4\t-40.0\n46\t31.2\t16.1\t-33.2\n46\t42.3\t5.3\t-40.4\n46\t79.0\t12.9\t-30.6\n46\t139.0\t5.3\t-36.7\n"
+}

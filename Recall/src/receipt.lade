@@ -1,0 +1,21 @@
+import {tag} from "./text";
+export data Evidence {rule:string,pairs:string,refs:string[]}
+export fn justify(turns:string[],jobs:string[],answers:string[]):Evidence[] {
+ if answers.length!=jobs.length {throw Error("wrong row count");}
+ const out:Evidence[]=[];let i=0;
+ for answer in answers {
+  const refs:string[]=[];const fields=jobs[i].split("\t");
+  let last:number=0;
+  if answer!="-" {
+   for pair in answer.split(",") {
+    const ids=pair.split("-");
+    if ids.length!=2 {throw Error("expected Qnnn-Qnnn");}
+    const a=Number(ids[0].slice(1));const b=Number(ids[1].slice(1));
+    if !(a>=Number(fields[0]) && a>last && a<b && b<=Number(fields[1]) && b-a<=Number(fields[4]) && ids[0]==tag(a) && ids[1]==tag(b) && a%1==0 && b%1==0) {throw Error("invalid pair " ++ pair);}
+    refs.push(turns[a-1]);refs.push(turns[b-1]);last=a;
+   }
+  }
+  out.push(Evidence{rule:jobs[i],pairs:answer,refs});i=i+1;
+ }
+ out
+}

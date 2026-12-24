@@ -1,0 +1,60 @@
+import {mean} from "./cost";
+export data EvalRow {i:number,label:string,k:number,score:number,inner:number,last:number,output:number,child:number,input:number,uncached:number,ms:number,late:number,calls:number,same:number}
+export data Outcome {i:number,label:string,k:number,scan:number,reward:number}
+fn total(v:number[]):number {
+ let t:number=0;for n in v {t=t+n;}t
+}
+fn row(xs:EvalRow[],label:string,ref:string):string {
+ const z=xs.filter((x)=>x.label==label);
+ const b=xs.filter((x)=>x.label==ref);
+ if z.length!=5 || b.length!=5 {throw Error("Five schedules required");}
+ const base=mean(b.map((x)=>x.score));
+ const score=mean(z.map((x)=>x.score));
+ const out=total(z.map((x)=>x.output));
+ const sent=total(z.map((x)=>x.input));
+ const uncached=total(z.map((x)=>x.uncached));
+ const saved=1-out/total(b.map((x)=>x.output));
+ let wins=0;let cheaper=0;
+ for e in z {
+  const orig=b.filter((x)=>x.i==e.i)[0];
+  if e.score>orig.score+0.00000001 {wins=wins+1;}
+  if e.output<orig.output {cheaper=cheaper+1;}
+ }
+ const avgInner=mean(z.map((x)=>x.inner));
+ const avgLast=mean(z.map((x)=>x.last));
+ const sub=total(z.map((x)=>x.child));
+ const calls=total(z.map((x)=>x.calls));
+ const paid=total(z.map((x)=>x.k));
+ const late=total(z.map((x)=>x.late));
+ const ms=total(z.map((x)=>x.ms));
+ [label,ref,String(score),String(score-base),String(wins),String(cheaper),String(out),String(saved),String(out-sub),String(sub),String(sent),String(uncached),String(paid),String(calls-paid),String(ms),String(late),String(avgInner),String(avgLast),z.map((x)=>String(x.k)).join(",")].join("\t")
+}
+export fn overview(xs:EvalRow[]):string[] {
+ const lines=["case\treference\tIoU\tdelta\twins\tcheaper\toutput\tfractionSaved\trootOut\tchildOut\tinput\tuncached\trootCalls\tchildCalls\ttotalAgentMs\tlate\tinnerIoU\tlast45IoU\tpaidWindows"];
+ for name in ["A","B","rule","A_evidence"] {lines.push(row(xs,name,"A"));}
+ for name in ["rule","B3","B4","B5","B_evidence"] {lines.push(row(xs,name,"B"));}
+ lines.push(row(xs,"repeat","rule"));
+ lines.push(row(xs,"B_noDeadline","A_noDeadline"));
+ lines.push(row(xs,"rule_noDeadline","B_noDeadline"));
+ lines
+}
+export fn stages(xs:Outcome[]):string[] {
+ const t=["scope\tA\tB\trule\trepeat\tA_checked\tB_checked\tA_noDeadline\tB_noDeadline\trule_noDeadline"];
+ for i in [-1,5,6,7,8,9] {
+  for k in [0,1,2,3,4,5,6] {
+   const s=xs.filter((x)=>(i<0 || x.i==i) && (k==0 || (x.scan>15*(k-1) && x.scan<=15*k)));
+   const fields=[(if i<0 {"all"} else {String(i)}) ++ "/" ++ (if k==0 {"all"} else {String(k)})];
+   for a in ["A","B","rule","repeat","A_evidence","B_evidence","A_noDeadline","B_noDeadline","rule_noDeadline"] {
+    const y=s.filter((x)=>x.label==a);
+    if y.length==0 {throw Error("Missing scan block");}
+    fields.push(String(mean(y.map((x)=>x.reward))));
+   }
+   t.push(fields.join("\t"));
+  }
+ }
+ t
+}
+export data Clock {i:number,ms:number,visited:number}
+export fn clockLine(rows:Clock[],extra:number[],already:number[]):string {
+ ["checks","decisionMs","originalCompileAndRunMs","continuationMs"].join("\t") ++ "\n" ++ [String(total(rows.map((r)=>r.visited))),String(total(rows.map((r)=>r.ms))),String(total(already)),String(total(extra))].join("\t")
+}

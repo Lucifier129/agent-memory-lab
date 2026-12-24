@@ -1,0 +1,12 @@
+b610b9ef80cbf042b946f9840adcd51d5dddc54f0139f2868c60db00c88b3c21  final_results/runs/ace-gpt-5.4/tasks/blind_spectrum_monitoring.json.gz
+20b1a5c494a5e9fdb3bfe0bfa218ba0665722bab33cd511e51a47f354d2b8f0a  final_results/runs/claude-code-sonnet-4.6/tasks/blind_spectrum_monitoring.json.gz
+bc96b4b1a5305e337d4c9596722775a318c1fbaa1cf62d1f49789f98202c72a5  final_results/runs/codex-gpt-5.4/tasks/blind_spectrum_monitoring.json.gz
+e11c5f1e8fd14512fa540f8b8a105ee1dbafea92f55ebcbae50df05dfdd62330  final_results/runs/icl-claude-opus-4.7/tasks/blind_spectrum_monitoring.json.gz
+0da76a3d5e94a4f55c1a39218f7c3c6205357eeddd090469091bd8f7388e1e88  final_results/runs/icl-claude-sonnet-4.6/tasks/blind_spectrum_monitoring.json.gz
+044631458dceb1892fa7ff4ec2cbbc3d132e15925d72e5f1c5b43152ebde0d63  final_results/runs/icl-gemini-3-flash/tasks/blind_spectrum_monitoring.json.gz
+db8974687cbfce71c41d6b18c51414b934bd8f4d23acffff984e557434fd0a47  final_results/runs/icl-gemini-3.1-pro-preview/tasks/blind_spectrum_monitoring.json.gz
+8bad23eb79849d04e299a1a9a13eb96703d7e8dc0fd75fb0ab390eb315580f69  final_results/runs/icl-gpt-5.4/tasks/blind_spectrum_monitoring.json.gz
+9d49c590b13d782637b5bf55962cf6bc065bdd55e64ee25586f3a4a23f77ed6e  final_results/runs/icl-notepad-claude-sonnet-4-6/tasks/blind_spectrum_monitoring.json.gz
+72b41236c825643955961f7268534730303bee13f93dcd7ad771395aa31fe67b  final_results/runs/icl-notepad-gemini-3.1-pro-preview/tasks/blind_spectrum_monitoring.json.gz
+e5e4f31394bcc03be68a7985a5323266c109a1758337b5b379004dcd49650140  final_results/runs/icl-notepad-gpt-5.4/tasks/blind_spectrum_monitoring.json.gz
+1abdb823dcef5a7da0a813bee240b6d43c7f3223e30734f82e7182bfcf0e0dd6  final_results/runs/mem0-gpt-5.4/tasks/blind_spectrum_monitoring.json.gz

@@ -1,0 +1,2 @@
+/bin/zsh -lc "grep -n '個果\\\\|个果\\\\|十個\\\\|十个\\\\|枚\\\\|二十\\\\|三十\\\\|打下' memory.txt"	0	194
+/bin/zsh -lc 'cat memory.txt'	0	7163

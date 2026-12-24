@@ -1,0 +1,27 @@
+// Post-hoc output ablation. Only keep intervals with an observed peak center,
+// using observations up through this scan. No labels or hardcoded frequencies.
+import {Entry} from "./input";
+import {mean} from "./cost";
+fn witness(e:Entry,peaks:number[]):boolean {
+ for f in peaks {if Math.abs(e.center_freq-f)<=e.bandwidth/2 {return true;}}
+ false
+}
+export fn restrict(es:Entry[],prefix:string[]):Entry[] {
+ const peaks=prefix.map((s)=>Number(s.split("\t")[1]));
+ es.filter((e)=>witness(e,peaks))
+}
+export data MatchPair {i:number,a:string,t:number,base:number,ablation:number,removed:number}
+fn portion(xs:MatchPair[],a:string,name:string):string {
+ const s=xs.filter((x)=>x.a==a);
+ const x=mean(s.map((r)=>r.base));const y=mean(s.map((r)=>r.ablation));
+ [a,name,String(s.length),String(x),String(y),String(y-x),String(s.filter((r)=>r.removed>0).length),String(s.filter((r)=>r.ablation>r.base).length),String(s.filter((r)=>r.ablation<r.base).length)].join("\t")
+}
+export fn contrast(xs:MatchPair[]):string[] {
+ const z=["arm\tscope\tn\tasReported\tobservedOnly\tdelta\tchanged\tbetter\tworse"];
+ for a in ["A","B"] {
+  z.push(portion(xs,a,"all"));
+  for k in [1,2,3,4,5,6] {z.push(portion(xs.filter((r)=>r.t>15*(k-1) && r.t<=k*15),a,"window_" ++ String(k)));}
+  for i in [0,1,2,3,4] {z.push(portion(xs.filter((r)=>r.i==i && r.t>75),a,"last_order_" ++ String(i)));}
+ }
+ z
+}

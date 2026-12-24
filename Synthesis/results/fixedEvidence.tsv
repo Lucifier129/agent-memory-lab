@@ -1,0 +1,25 @@
+task	book	leaf	code	wrong1	wrong2	wrong3	wrongFixed	wrongSelected	probeId	partitions
+1	B	two rich	35607	0	0	0	0	0	0	0
+1	B	one rich	3506	0	0	0	0	0	0	0
+2	B	two rich	46083	0	0	0	0	0	0	0
+2	B	one rich	4603	0	0	0	0	0	1	1
+3	B	two rich	15983	0	0	0	0	0	0	0
+3	B	one rich	1528	0	0	0	0	0	0	0
+4	B	two rich	25176	0	0	0	0	0	1	1
+4	B	one rich	2517	0	0	0	0	0	0	0
+5	B	two rich	60348	24	0	0	1	0	11	14
+5	B	one rich	6034	24	0	0	1	0	11	14
+6	B	two rich	84129	12	0	0	2	0	37	7
+6	B	one rich	8412	0	0	0	0	0	1	1
+11	B	two rich	35680	0	0	0	0	0	2	2
+11	B	one rich	3560	6	0	0	3	0	3	7
+12	C	two rich	24671	0	0	0	0	0	1	1
+12	C	one rich	2461	0	0	0	0	0	0	0
+13	B	two rich	07583	0	0	0	0	0	0	0
+13	B	one rich	0563	0	0	0	0	0	0	0
+14	C	two rich	57360	1	0	0	1	0	5	2
+14	C	one rich	5630	4	0	0	2	0	3	3
+15	B	two rich	15297	3	0	0	3	0	64	3
+15	B	one rich	1527	0	0	0	0	0	0	0
+16	C	two rich	73165	0	0	0	0	0	1	1
+16	C	one rich	7315	0	0	0	0	0	1	1

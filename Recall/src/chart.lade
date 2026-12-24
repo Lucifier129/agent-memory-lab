@@ -1,0 +1,73 @@
+import {Row,sum} from "./costs";
+fn value(rows:Row[],a:string,k:string,mode:string,n:number):number {
+ const part=rows.filter((r)=>{
+  if mode=="extra" || mode=="repeat" {return r.arm==a && r.stage==mode;}
+  if r.stage=="confirm" {return r.arm==a && (mode!="unique" || r.i!=25);}
+  if r.stage=="pilot" {return mode=="pilot" && r.arm==a;}
+  if r.stage!="build" || mode=="cold" || mode=="v2" || mode=="v3" {return false;}
+  if a=="F" {return mode!="free" && r.id=="M1";}
+  r.arm==a
+ });
+ if mode=="v2" || mode=="v3" {
+  const version=Number(mode.slice(1));
+  const cost=if a=="F" {0} else {sum(rows.filter((x)=>x.id==a ++ String(version)),k)};
+  return cost+sum(part.filter((x)=>x.v==version).slice(0,n),k);
+ }
+ sum(part.filter((x)=>x.stage=="build" || x.stage=="pilot"),k)+sum(part.filter((x)=>x.i>6).slice(0,n),k)
+}
+fn pct(a:number,b:number):string {
+ if b==0 {"—"} else {(if a>b {"多 "} else {"少 "}) ++ String(Math.round(Math.abs(a-b)*1000/b)/10) ++ "%"}
+}
+export fn points(rows:Row[]):string[] {
+ const out=["mode\tmetric\tbatch\tretained\ttext\tfrozen"];
+ for mode in ["main","unique","pilot","free","cold","v2","v3","repeat","extra"] {
+  const count=if mode=="unique" {11} else if mode=="repeat" {4} else if mode=="extra" || mode=="v2" || mode=="v3" {6} else {12};
+  const names=if mode=="extra" {["E","D","P"]} else {["M","T","F"]};
+  for k in ["out","input","uncached","calls","ms"] {
+   let i=0;
+   while i<=count {
+    const n=i;const vals=names.map((a)=>String(value(rows,a,k,mode,n)));
+    out.push([mode,k,String(n),vals.join("\t")].join("\t"));
+    i=i+1;
+   }
+  }
+ }
+ out
+}
+export fn display(raw:string[],mode:string,metric:string,batch:number):string {
+ const lines=raw.filter((s)=>s.startsWith(mode ++ "\t" ++ metric ++ "\t"));
+ const max=lines.length-1;const last=lines[max].split("\t");
+ const count=Math.min(batch,max);
+ const h=Math.max(1,Math.max(Number(last[3]),Math.max(Number(last[4]),Number(last[5]))));
+ const w=620/max;
+ const labels=if mode=="extra" {["专门维护","保留首份文本组脚本","保留首份旧版修复"]} else {["专门维护","强文本","旧版逐批修复"]};
+ const colors=["#006858","#b4502e","#646095"];
+ const scale=lines[count].split("\t");
+ const info:string[]=[];const graph:string[]=[];
+ for j in [0,1,2,3,4] {
+  const y=244-53*j;
+  graph.push("<path d='M62 " ++ String(y) ++ "h620' stroke='#deded8'/><text x='54' y='" ++ String(y+4) ++ "' text-anchor='end'>" ++ String(Math.round(h*j/4)) ++ "</text>");
+ }
+ let z=0;
+ while z<=max {
+  if z==count {graph.push("<path d='M" ++ String(62+w*z) ++ " 18v230' stroke='#292d31' stroke-dasharray='3 5'/>");}
+  graph.push("<text x='" ++ String(62+w*z) ++ "' y='268' text-anchor='middle'>" ++ String(z) ++ "</text>");
+  z=z+1;
+ }
+ for j in [1,2,0] {
+  const c=colors[j];
+  const values=lines.map((s)=>Number(s.split("\t")[3+j]));
+  const dots:string[]=[];const xy:string[]=[];
+  let i=0;
+  for v in values {
+   const x=String(62+i*w);const y=String(244-212*v/h);
+   xy.push(x ++ "," ++ y);
+   dots.push("<circle cx='" ++ x ++ "' cy='" ++ y ++ "' r='" ++ (if i==count {"5.8"} else {"2.8"}) ++ "' fill='" ++ c ++ "' stroke='white'/>");
+   i=i+1;
+  }
+  graph.push("<polyline points='" ++ xy.join(" ") ++ "' stroke='" ++ c ++ "' fill='none' stroke-width='2.8'/>" ++ dots.join(""));
+  const note=if j==0 {"截至第 " ++ String(count) ++ " 批"} else {"专门维护比该组" ++ pct(Number(scale[3]),values[count])};
+  info.push("<article style='color:" ++ c ++ "'>" ++ labels[j] ++ "<strong>" ++ String(values[count]) ++ "</strong><small>" ++ note ++ "</small></article>");
+ }
+ "<section>" ++ info[2] ++ info[0] ++ info[1] ++ "</section><svg viewBox='0 0 710 284' aria-label='累计消耗随任务批次变化'>" ++ graph.join("") ++ "</svg>"
+}

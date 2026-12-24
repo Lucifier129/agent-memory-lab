@@ -1,0 +1,6 @@
+group	n	unique	unsafe	firstWrong	unsafeAfterProbe	multipleAfterProbe
+one few	12	6	3	2	0	5
+one rich	12	7	0	0	0	5
+two few	12	4	5	3	0	5
+two rich	12	7	0	0	0	5
+all	48	24	8	5	0	20

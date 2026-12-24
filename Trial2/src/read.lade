@@ -1,0 +1,13 @@
+import { materialize, readText } from "./bridge";
+export fn read(arm: string, rows: string[]): string {
+  const header = readText().split("原著變動表")[1];
+  if arm == "F" { return header; }
+  const out = [header,"歷史試算（不含 f 和 g），樹/土/已摘。"];
+  for row in rows {
+    const m = materialize(row).summary;
+    if arm == "C" { out.push(m); }
+    else if arm == "E" { out.push(m.split(" 前綴")[0]); }
+    else { throw Error(arm); }
+  }
+  out.join("\n")
+}

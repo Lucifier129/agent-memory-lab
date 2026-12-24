@@ -1,0 +1,32 @@
+import {Use,mean,count,included} from "../core/cost";
+import {Trial,choose} from "../core/tree";
+export data Point {i:number,arm:string,k:number,value:number}
+export fn sensitivity(ps:Point[],us:Use[],original:Trial[],lambda:number):string[] {
+ const extra:Trial[]=[];
+ const selected=choose(original,lambda);
+ const table=["arm\tpaidWindows\tvisits\ttrainIoU\ttrainUtility\tselected21\tselected27"];
+ for p in ps {
+  if p.i<3 {
+   const out=count(included(us,p.arm,p.i,p.k),"output");
+   const ref=count(included(us,"A",p.i,6),"output");
+   extra.push(Trial{arm:p.arm,k:p.k,index:p.i,score:p.value,output:out,reference:ref});
+  }
+ }
+ if extra.length!=27 {throw Error("Need all training cells");}
+ for q in original {
+  const hits=extra.filter((x)=>x.index==q.index && x.arm==q.arm && x.k==q.k && x.score==q.score && x.output==q.output && x.reference==q.reference);
+  if hits.length!=1 {throw Error("Mismatch");}
+ }
+ const full=choose(extra,lambda);
+ for a in ["A","B"] {
+  for k in [1,2,3,4,5] {
+   const s=extra.filter((x)=>x.arm==a && x.k==k);
+   if s.length==3 {
+    const n=original.filter((x)=>x.arm==a && x.k==k).length;
+    const id=a ++ String(k);
+    table.push([a,String(k),String(n),String(mean(s.map((x)=>x.score))),String(mean(s.map((x)=>x.score-lambda*x.output/x.reference))),String(id==selected),String(id==full)].join("\t"));
+   }
+  }
+ }
+ table
+}

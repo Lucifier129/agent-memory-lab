@@ -1,0 +1,24 @@
+{
+  "batch": 3,
+  "arm": "C",
+  "start_ms": 1798019520006,
+  "end_ms": 1798019534774,
+  "usage": {
+    "input_tokens": 36436,
+    "cached_input_tokens": 17973,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 159,
+    "reasoning_output_tokens": 50
+  },
+  "calls": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'node read.mjs'",
+      "aggregated_output": "，依次為樹上/入土/摘走 的增量\ninit B010 30/0/0\nopen B013 B048 -2/0/2\noffer B025 -2/0/2\ndrop B037 B041 -1/1/0\ntake B042 -3/0/3\nfell B048 B057 B058 -22/22/0\nheal B157 B158 23/-23/0\nfeast B158 B160 -10/0/10\n歷史試算（不含 f 和 g），樹/土/已摘。\nD101 22/1/7→15/7/8 前綴庫存通過=false\nD102 25/1/4→12/9/9 前綴庫存通過=false\nD103 0/23/7→14/5/11 前綴庫存通過=true\nD104 13/0/17→3/10/17 前綴庫存通過=true\nD105 25/1/4→8/13/9 前綴庫存通過=true\nD106 23/0/7→8/11/11 前綴庫存通過=false\nD107 23/0/7→17/3/10 前綴庫存通過=true\nD108 23/0/7→7/11/12 前綴庫存通過=true\nD109 13/0/17→9/4/17 前綴庫存通過=true\nD110 0/23/7→5/17/8 前綴庫存通過=true\nD111 13/0/17→7/6/17 前綴庫存通過=true\nD112 22/1/7→15/5/10 前綴庫存通過=false\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "answer": "D101 X\nD102 X\nD103 A\nD104 B\nD105 B\nD106 X\nD107 Y\nD108 Y\nD109 A\nD110 A\nD111 Y\nD112 X"
+}
